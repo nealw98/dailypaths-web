@@ -18,13 +18,26 @@ To see exactly what changed, compare the first commit on this branch (the untouc
 
 ## Patterns found
 
-- **Closing one-liners that restate the point**: "Surrender means giving up the unwinnable fight—a battle that was never yours to begin with." / "The blanket asked her to give neither her back nor her night's rest—just a little kindness." / "The day held more than its hardest moment." Cut, so the section ends on its last concrete sentence.
 - **"It's not X, it's Y" constructions**: "Recognizing this doesn't mean you no longer love them. It means…" / "doesn't mean anything goes… What it does is…". Rewritten as plain statements.
-- **Slogan-style fragments**: "The Worry Loop. A familiar cycle. A heavy cost."
 - **Inflated or stock wording**: "a different lens", "total authority", "your best alarm systems", "subtle metamorphosis", "unshakeable source of inner security", "Finding Universal Connection", "Utilizing", "Explore how…", "A practical guide to…", "A welcoming, practical introduction…".
 - **Emphasis by capitals and absolutes**: "Boundaries are NOT ultimatums", "Resentment almost always signals…".
 - **Title Case headings** in the Boundaries guide only; changed to sentence case like the other guides.
 - **The Twelve Steps cards** had the most of this (the "Label: inflated sentence" pattern on all 36 points). All 36 were rewritten in plain words with the same meaning.
+
+## Slogans and one-liners: kept, with placement suggestions
+
+Neal's call (December 14): slogan-style lines and pithy one-liners are a deliberate style, in keeping with Al-Anon's slogans, so they stay word for word. The only suggestion is where each sits. A line set apart, or used to open a section, reads like a slogan; the same line at the end of a paragraph that has just said the same thing reads like a recap.
+
+| Page | Line | Now | Suggested spot |
+|---|---|---|---|
+| Surrender | "Surrender means giving up the unwinnable fight—a battle that was never yours to begin with." | Its own paragraph after the Three Cs list | Pull quote between the Three Cs and "What changes when you let go" |
+| Detachment | "The blanket asked her to give neither her back nor her night's rest—just a little kindness." | Last line of the blanket story | Pull quote right after the story; keep "She had found a way…" as the story's last line |
+| Letting Go | "Letting go doesn't leave me with nothing to do. It brings me back to what's actually mine." | Under the Mine/Theirs box | Leave as is: it closes the box, which works like a pull quote already |
+| Letting Go | "The Worry Loop. A familiar cycle. A heavy cost." | Label on the worry-loop graphic | Leave as is: a graphic's label is the natural home for a slogan |
+| Letting Go | "The loop promises control. What it produces is vigilance, guilt, and exhaustion." | Under the graphic, after its caption | Drop the caption or this line, since both sum up the graphic; keep whichever you like better |
+| Finding Help | "That moment is where practice begins." | End of a paragraph | Leave as is: it needs the sentence before it, so it can't stand alone as a pull quote |
+| Finding Help | "The day held more than its hardest moment." | End of the evening questions | Leave as is: it's the last line of the evening routine and lands there |
+| Voices from the Grave | "This is a path to peace." | Last line of the article | Leave as is; Lance's closing line |
 
 ## Plain fixes made along the way
 

@@ -65,3 +65,5 @@ Practice this one day at a time. Each time you recognize an old haunting, you ca
 ## A loving map of daily living
 
 The Al-Anon program is a loving map of daily living. Along with the Steps and the help of others, it offers a way toward peace and a clearer view of your own life. As [From Survival to Recovery](https://ecomm.al-anon.org/ItemDetail?iProductCode=B21) expresses it: “Our sight, once clouded and confused, will clear and we will be able to perceive reality and recognize truth.”
+
+This is a path to peace.

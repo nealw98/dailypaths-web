@@ -123,13 +123,13 @@ Other members can tell you what prayer, meditation, and a Higher Power mean in t
 
 ### Taking the program into an ordinary day
 
-An idea that made sense at a meeting is harder to remember during an argument the next afternoon. That afternoon is when you practice it.
+The work doesn’t end when a meeting closes. An idea you understood there is harder to remember during an argument the next afternoon. That moment is where practice begins.
 
 In the morning: Read a [Daily Reflection](/reflections/) or a passage from Al-Anon literature. Choose one principle to carry into the day. A prayer for guidance or a short gratitude list can help you hold on to that principle.
 
 When something happens: Pause and ask, “What am I feeling? What’s my part? What choice is mine?” Call a sponsor or another member before returning to a familiar argument. A short note about what happened may help you see the pattern later.
 
-In the evening: Look back honestly. What disturbed your serenity? Do you owe anyone amends? What did you do well? What are you grateful for?
+In the evening: Look back honestly. What disturbed your serenity? Do you owe anyone amends? What did you do well? What are you grateful for? The day held more than its hardest moment.
 
 The [Daily Paths app](/#get-the-app) offers reflections, prayers, a gratitude list, a journal, and space for a fuller evening inventory. It also has recordings of popular Al-Anon speakers that you can download and listen to later. You can start the day with a reading and keep these tools within reach all day.
 

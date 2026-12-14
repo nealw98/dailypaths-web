@@ -24,7 +24,7 @@ When something’s already gone wrong, that promise turns into blame and regret.
 
 > “No amount of reviewing the past can give you control in the present.”
 
-The worry loop
+The Worry Loop. A familiar cycle. A heavy cost.
 
 What if? — Scanning the future.
 
@@ -36,7 +36,7 @@ Still awake. Still stuck.
 
 *Caption:* Regret feeds the next round of worry, and the loop continues.
 
-The loop promises control but produces vigilance, guilt, and exhaustion.
+The loop promises control. What it produces is vigilance, guilt, and exhaustion.
 
 ## The impossible assignment
 
@@ -59,6 +59,8 @@ Letting go respects another person’s dignity—their right to make decisions. 
 What’s Mine. What’s Theirs. What’s mine: My choices, My behavior, My boundaries, My safety, The truth I need to face, The help I need to ask for, What I do with my own day.
 
 What’s theirs: Their choices, Their drinking, Their recovery, Whether they accept help, Their consequences, What they think about my decisions.
+
+Letting go doesn’t leave me with nothing to do. It brings me back to what’s actually mine.
 ## Let go and let God
 
 Even when that distinction is clear, you may still want to check one more time, make one more call, or offer one more warning. Stepping back can feel frightening when staying involved has been your way of feeling safe.

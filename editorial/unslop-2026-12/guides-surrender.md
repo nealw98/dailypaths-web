@@ -52,6 +52,9 @@ You come to recognize the Three Cs:
 - You didn't cause another person's drinking.
 - You can't control it.
 - You can't cure it.
+
+Surrender means giving up the unwinnable fight—a battle that was never yours to begin with.
+
 ## What changes when you let go
 
 At first, surrender often shows up in the jobs you stop doing. You stop looking for another piece of proof when you already know drinking is a problem. You stop repeating advice the other person has heard. You stop calling an employer to explain a missed shift or watching their recovery meeting schedule as if attendance were yours to enforce. These habits can feel like care even when they keep you in charge of a life that is not yours.
