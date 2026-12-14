@@ -357,3 +357,31 @@ export function readingCard({ href, date, title, className = '', tone = 'white' 
                 <span class="reading-card-title">${title}</span>
               </a>`;
 }
+
+/** Teal title band used by every page in the new design. crumbs: [[label, href], ...] */
+export function dpBand({ title, sub = '', crumbs = [], id = 'page-title' }) {
+  const trail = [['Daily Paths', bp('/')], ...crumbs].map(([l, h]) => `<a href="${h}">${l}</a>`).join(' &nbsp;/&nbsp; ');
+  return `<section class="dp-band" aria-labelledby="${id}"><div class="dp-wrap">
+    ${crumbs.length ? `<p class="dp-crumbs">${trail}</p>` : ''}
+    <h1 id="${id}">${title}</h1>
+    ${sub ? `<p class="dp-sub">${sub}</p>` : ''}
+  </div></section>`;
+}
+
+/**
+ * Sets a plain text page (About, Support, Privacy, Terms, email pages) in the
+ * new design: its h1 and lead line move into the teal band and the rest is one
+ * reading column. The page's own wording is untouched.
+ */
+export function designPlainPage(html, { crumbs = [] } = {}) {
+  let title = '', sub = '';
+  html = html.replace(/<h1\b[^>]*class="page-title"[^>]*>([\s\S]*?)<\/h1>/, (_, t) => { title = t.trim(); return ''; });
+  html = html.replace(/<p\b[^>]*class="page-description"[^>]*>([\s\S]*?)<\/p>/, (m, t) => {
+    if (/data-/.test(m)) return m; // keep a lead the page's script updates
+    sub = t.trim(); return '';
+  });
+  return `${dpBand({ title, sub, crumbs })}
+  <section class="dp-page dp-plain"><div class="dp-wrap"><div class="dp-col dp-prose">
+${html}
+  </div></div></section>`;
+}

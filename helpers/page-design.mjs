@@ -78,3 +78,24 @@ export function designCmsPage(html, pathname) {
 `;
   return html.replace(mainMatch[0], () => mainMatch[0].replace(mainMatch[1], () => newMain));
 }
+
+// A Step essay published from the Story Room arrives in the old Step page
+// markup. Its approved text is set into the current guide-chapter page that the
+// build generated for that Step (base), so it gets the same layout as the rest.
+export function keepStepChapter(base, html) {
+  if (!base || !/<div class="dp-essay">/.test(base)) return html;
+  const article = html.match(/<article\b[^>]*class=["'][^"']*\brd-article\b[^"']*["'][^>]*>([\s\S]*?)<\/article>/i);
+  if (!article) return html;
+  const essay = article[1]
+    .replace(/<a\b[^>]*class="step-return-link"[^>]*>[\s\S]*?<\/a>/gi, '')
+    .replace(/<blockquote\b[^>]*class="tg-thesis"[^>]*>[\s\S]*?<\/blockquote>/i, '')
+    .replace(/<div class="step-body-section">/g, '<div>')
+    .trim();
+  const start = base.indexOf('<div class="dp-essay">');
+  const pagerAt = base.indexOf('<p class="dp-about">', start);
+  const close = base.lastIndexOf('</div>', pagerAt);
+  if (start < 0 || pagerAt < 0 || close < start) return html;
+  const shell = base.slice(0, start) + `<div class="dp-essay">\n${essay}\n      ` + base.slice(close);
+  const title = html.match(/<title>[\s\S]*?<\/title>/i)?.[0];
+  return title ? shell.replace(/<title>[\s\S]*?<\/title>/i, () => title) : shell;
+}

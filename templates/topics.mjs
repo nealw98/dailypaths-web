@@ -7,7 +7,7 @@ import {
   TOPICS, TOPIC_THEME_TAGS, TOPIC_PULL_QUOTES,
   TOPIC_INSIGHT_PROMPTS,
 } from '../helpers/theme-data.mjs';
-import { photoHero, readingCard, terminalBand } from './ui.mjs';
+import { photoHero, readingCard, terminalBand, dpBand } from './ui.mjs';
 import { LETTING_GO_ARTICLE } from './theme-guides/letting-go.mjs';
 import { renderSurrenderGuide } from './theme-guides/surrender.mjs';
 import { renderBoundariesGuide } from './theme-guides/boundaries.mjs';
@@ -21,51 +21,27 @@ export { TOPICS };
  * Render the Topics index page — all twelve topics as cards.
  */
 export function renderTopicsIndexPage() {
-  const cards = TOPICS.filter(topic => !CONSOLIDATED_THEMES.has(topic.slug) && !['higher-power','focus-on-yourself','the-disease'].includes(topic.slug)).map(topic => `
-          <a href="${bp(themePath(topic.slug))}" class="card-elevated theme-index-card">
-            <span class="theme-index-title">${topic.name}</span>
-            <span class="theme-index-line">${topic.shortDescription}</span>
-            <span class="theme-index-cta">Explore</span>
-          </a>`).join('');
-
-  const lettingGo = TOPICS.find(topic => topic.slug === 'letting-go');
+  const items = TOPICS.filter(topic => !CONSOLIDATED_THEMES.has(topic.slug) && !['higher-power','focus-on-yourself','the-disease'].includes(topic.slug)).map(topic => `
+          <li><a href="${bp(themePath(topic.slug))}">${topic.name}</a><span>${topic.shortDescription}</span></li>`).join('');
   const bodyContent = `
-${photoHero({
-    image: bp('/assets/articles/topics-index-hero.jpg'),
-    alt: 'An open country road toward a spreading tree under clearing skies',
-    title: 'Topics',
-    subtitle: 'Original essays and daily reflections for the questions that follow us into recovery.',
-    size: 'sm',
-  })}
-
-    <section class="wrap section--md">
-      <p class="eyebrow">Explore the topics</p>
-      <h2 class="section-title">A place to follow an idea further</h2>
-      <p class="lede theme-index-intro">The daily readings meet us in a moment. These pages gather related readings into a fuller exploration of the patterns, choices, and spiritual principles that shape recovery.</p>
-
-      <a href="${bp(themePath(lettingGo.slug))}" class="theme-feature">
-        <div class="theme-feature-copy">
-          <span class="eyebrow">Featured article</span>
-          <span class="theme-feature-title">${lettingGo.name}</span>
-          <span class="theme-feature-line">${lettingGo.shortDescription}</span>
-          <span class="theme-index-cta">Read the article</span>
-        </div>
-        <img src="${bp(`/assets/${lettingGo.image}`)}" alt="${lettingGo.imageAlt}" loading="lazy">
-      </a>
-
-      <h2 class="section-title theme-index-all-title">Explore all topics</h2>
-      <div class="theme-index-grid">${cards}
-      </div>
-    </section>
-
-    ${terminalBand()}`;
+  ${dpBand({ title: 'Topics', sub: 'Original essays and daily reflections for the questions that follow us into recovery.' })}
+  <section class="dp-page"><div class="dp-wrap">
+    <div class="dp-col dp-prose">
+      <p>The daily readings meet us in a moment. These pages gather related readings into a fuller exploration of the patterns, choices, and spiritual principles that shape recovery.</p>
+      <ul class="dp-topics">${items}
+      </ul>
+    </div>
+    <aside class="dp-side" aria-label="More to read">
+      <div class="dp-box"><h2>More to read</h2><ul><li><a href="${bp('/articles/')}">Articles</a><span>Stories and longer pieces</span></li><li><a href="${bp('/guides/')}">Guides</a><span>Short introductions to one idea</span></li></ul></div>
+    </aside>
+  </div></section>`;
 
   return wrapInLayout({
     title: 'Recovery Topics — Essays & Daily Reflections | Daily Paths',
     description: 'Explore original recovery essays and connected daily reflections on letting go, detachment, boundaries, powerlessness, honesty, fellowship, and more.',
     canonicalPath: '/topics/',
     bodyContent,
-    bodyClass: 'page-topics-index',
+    bodyClass: 'page-topics-index dp-only',
     navSection: 'topics',
     hasAppPanel: true,
   });

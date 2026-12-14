@@ -1,5 +1,5 @@
 import { wrapInLayout } from './base.mjs';
-import { storeButtons } from './ui.mjs';
+import { storeButtons, designPlainPage } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 
 /**
@@ -100,7 +100,7 @@ export function renderAboutProjectPage() {
     title: 'About Daily Paths | Al-Anon Daily Paths',
     description: 'Daily Paths is an independent collection of daily reflections, articles and guides for people affected by someone else\'s drinking, created by Neal W. and published by Daily Growth, LLC.',
     canonicalPath: '/about-project/',
-    bodyContent,
-    bodyClass: 'page-about-project',
+    bodyContent: designPlainPage(bodyContent),
+    bodyClass: 'page-about-project dp-only',
   });
 }

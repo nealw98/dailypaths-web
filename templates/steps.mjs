@@ -487,7 +487,9 @@ export function renderStepPage(step) {
   <section class="dp-page"><div class="dp-wrap">
     <article class="dp-col dp-prose dp-chapter">
       <figure class="dp-quote"><blockquote><p>“${step.text.replace(/\.$/, '')}.”</p></blockquote><figcaption>Step ${stepWord}</figcaption></figure>
+      <div class="dp-essay">
 ${bodySections.replace(/<div class="step-body-section">/g, '<div>').replace(/ class="step-body-heading"/g, '')}
+      </div>
       ${step.number === 4 ? `<aside class="dp-about">
         <p><a href="https://ecomm.al-anon.org/ItemDetail?CATEGORY=BOOKS&amp;iProductCode=P91" target="_blank" rel="noopener noreferrer"><em>Blueprint for Progress: 4th Step Inventory</em></a> is Al-Anon&rsquo;s workbook for taking an in-depth personal inventory.</p>
       </aside>` : ''}

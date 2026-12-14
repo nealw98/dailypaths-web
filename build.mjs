@@ -49,6 +49,7 @@ import { renderFavoriteReadingsPage } from './templates/favorite-readings.mjs';
 import { renderStartPage } from './templates/start.mjs';
 import { renderAdminPage } from './templates/admin.mjs';
 import { wrapInLayout } from './templates/base.mjs';
+import { designPlainPage } from './templates/ui.mjs';
 import {getPublished,syncCatalog,applyPublished} from './helpers/story-room.mjs';
 import {ARTICLES,GUIDES} from './helpers/content-catalog.mjs';
 import {ARTICLE_PLACEHOLDERS,renderArticlePlaceholder} from './templates/article-placeholders.mjs';
@@ -382,13 +383,16 @@ const notFoundHtml = wrapInLayout({
   title: 'Page Not Found | Al-Anon Daily Paths',
   description: 'The page you are looking for could not be found.',
   canonicalPath: '/404.html',
-  bodyContent: `
-    <div class="error-page">
-      <h1>404</h1>
-      <p>The page you're looking for isn't here.</p>
-      <a href="${bp('/')}" class="btn-primary">Go Home</a>
-    </div>`,
-  bodyClass: 'page-404',
+  bodyContent: designPlainPage(`
+        <h1 class="page-title">Page not found</h1>
+        <p class="page-description">The page you’re looking for isn’t here.</p>
+        <p>It may have moved when the site was reorganized. These are good places to start:</p>
+        <ul>
+          <li><a href="${bp('/')}">Today’s reading</a></li>
+          <li><a href="${bp('/reflections/')}">All reflections</a></li>
+          <li><a href="${bp('/guides/')}">Guides</a> and <a href="${bp('/articles/')}">articles</a></li>
+        </ul>`),
+  bodyClass: 'page-404 dp-only',
   noindex: true,
 });
 writePage(join(outDir, '404.html'), notFoundHtml);
