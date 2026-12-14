@@ -20,6 +20,15 @@
       setText('[data-today-title]', reading.title);
       setText('[data-today-date]', reading.date);
       if (reading.excerpt) setText('[data-today-excerpt]', reading.excerpt.length > 155 ? reading.excerpt.slice(0, 155).replace(/\s+\S*$/, '') + '…' : reading.excerpt);
+      // Homepage built on an earlier day: the full preview, quote, Step and reminder
+      // belong to that day, so show the new day's short excerpt in their place.
+      var preview = document.querySelector('[data-today-preview]');
+      if (preview && preview.getAttribute('data-slug') !== reading.slug) {
+        var para = document.createElement('p');
+        para.textContent = (reading.excerpt || '') + '…';
+        preview.replaceChildren(para);
+        document.querySelectorAll('[data-today-quote], [data-today-step], [data-today-reminder]').forEach(function (el) { el.hidden = true; });
+      }
       var hero = document.querySelector('[data-today-hero]');
       if (hero && reading.hero && hero.getAttribute('src') !== reading.hero) {
         var nextHero = new Image();

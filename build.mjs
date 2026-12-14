@@ -612,6 +612,7 @@ for (const name of ['soft-daylight.css', 'editorial-home.css', 'boundaries.css',
   writeFileSync(join(outDir, 'css', name), readFileSync(join(ROOT, 'css', name), 'utf8'));
 }
 cpSync(join(ROOT, 'css', 'site-system.css'), join(outDir, 'css', 'site-system.css'));
+cpSync(join(ROOT, 'css', 'paths.css'), join(outDir, 'css', 'paths.css'));
 mkdirSync(join(outDir, 'css', 'tokens'), { recursive: true });
 cpSync(join(ROOT, 'css', 'tokens', 'fonts.css'), join(outDir, 'css', 'tokens', 'fonts.css'));
 cpSync(join(ROOT, 'assets', 'fonts'), join(outDir, 'assets', 'fonts'), { recursive: true });

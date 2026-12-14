@@ -1,5 +1,6 @@
 import {applyEditorialPolicy} from './editorial-policy.mjs';
 import {syncNewsletter} from './site-chrome.mjs';
+import {designCmsPage} from './page-design.mjs';
 import {LAUNCH_REVIEW} from './launch-review.mjs';
 import {syncHeroSocialImage} from './social-image.mjs';
 import {loadStoryRoomCache,saveStoryRoomCache} from './story-room-cache.mjs';
@@ -83,6 +84,7 @@ export async function applyPublished(outDir,{production=false,origin=PREVIEW_ORI
   html=applyEditorialPolicy(html,item.path);
   html=syncNewsletter(html,homePage);
   html=restorePublishedArticle(html,item.cmsPath&&item.cmsPath!==item.path?item.html.replaceAll(item.cmsPath,item.path):item.html);
+  html=designCmsPage(html,item.path);
   html=html.replaceAll(PREVIEW_ORIGIN,origin);if(production)html=html.replace(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/gi,'');mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,html);
  }
  return items;

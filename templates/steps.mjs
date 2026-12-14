@@ -1,6 +1,6 @@
 import { wrapInLayout } from './base.mjs';
 import { bp } from '../helpers/config.mjs';
-import { readingSlug, stepRecordSlug } from '../helpers/slug-utils.mjs';
+import { readingSlug, stepRecordSlug, dayToMonthIndex } from '../helpers/slug-utils.mjs';
 import { markdownToHtml } from '../helpers/markdown.mjs';
 import { themePath } from '../helpers/theme-pages.mjs';
 import {
@@ -290,110 +290,65 @@ export const STEPS = [
  * Generate the reflection collection index using the established Steps cards.
  */
 export function renderReflectionsIndexPage(todayReading, allReadings = []) {
-  // 63 of the 366 readings belong to a Tradition or a Concept rather than a Step.
-  // Their pages exist and are complete, but the hub listed only the twelve Steps,
-  // so those readings were reachable from a reflection and from nowhere else. Each
-  // card opens the whole collection, which is how they are written: a Tradition
-  // holds two to four readings, too few to deserve a card of its own.
-  const collectionCards = COLLECTION_PAGES.map(page => {
-    const count = allReadings.filter(r => (r.step_theme || '').startsWith(page.stepTag)).length;
-    return `
-          <a href="${bp(page.path)}" class="card-elevated step-card">
-            <span>
-              <h3 class="step-card-keyword">${page.title.replace(/^The Twelve /, '')}</h3>
-              <span class="step-card-hook">${page.description}</span>
-              <span class="step-card-cta">${count ? `View ${count} reflections` : 'View reflections'} <span aria-hidden="true">&rarr;</span></span>
-            </span>
-          </a>`;
-  }).join('');
-
-  // Themes are counted from the same Step-tagged readings shown on each
-  // collection page. Normalize case so spelling variants do not split a theme.
-  const commonThemes = stepNumber => {
-    const counts = new Map();
-    for (const reading of allReadings) {
-      if ((reading.step_theme || '').trim() !== `Step ${stepNumber}`) continue;
-      const theme = (reading.secondary_theme || '').trim();
-      if (!theme) continue;
-      const key = theme.toLocaleLowerCase('en');
-      const entry = counts.get(key) || { label: theme, count: 0 };
-      entry.count++;
-      counts.set(key, entry);
-    }
-    return [...counts.values()]
-      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
-      .slice(0, 3)
-      .map(entry => entry.label);
-  };
-  const escapeTheme = value => String(value).replace(/[&<>"']/g,
+  const esc = value => String(value ?? '').replace(/[&<>"']/g,
     char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+  const plainText = value => String(value || '').replace(/<[^>]*>/g, '').replace(/\\n/g, ' ').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim();
+  // Counts are the readings tagged to each Step, not the days in its month:
+  // every month also carries a few readings on its Tradition and Concept.
+  const stepCount = n => allReadings.filter(r => (r.step_theme || '').trim() === `Step ${n}`).length;
+  const todayMonth = dayToMonthIndex(todayReading.day_of_year);
+  const todaySlug = readingSlug(todayReading.day_of_year, todayReading.title);
+  const thought = plainText(todayReading.thought_for_day);
 
-  const gridCards = STEPS.map(step => {
-    const themes = commonThemes(step.number);
-    return `
-          <article class="card-elevated step-card">
-            <span>
-              <h3 class="step-card-heading"><a class="step-card-primary" href="${bp(`/months/${step.monthSlug}/`)}" aria-label="Step ${step.number}: ${step.principle} reflections"><span class="step-card-label">Step ${step.number}</span><span class="step-card-keyword">${step.principle}</span></a></h3>
-              <span class="step-card-statement">${step.text}</span>
-              ${themes.length ? `<span class="step-card-themes"><span class="step-card-themes-label">Common themes</span>${themes.map(theme => `<a href="${bp('/reflections/')}?theme=${encodeURIComponent(theme)}#reflection-search-results">${escapeTheme(theme)}</a>`).join(' · ')}</span>` : ''}
-              <span class="step-card-cta">View reflections <span aria-hidden="true">&rarr;</span></span>
-            </span>
-          </article>`;
-  }).join('');
+  const stepRows = STEPS.map((step, i) => {
+    const count = stepCount(step.number);
+    return `<li${i === todayMonth ? ' class="dp-now"' : ''}><span class="dp-num">${step.number}</span><div><a class="dp-t" href="${bp(`/months/${step.monthSlug}/`)}">Step ${step.number}: ${step.principle}</a><p class="dp-d">${step.text}</p></div><span class="dp-meta">${step.month}${count ? `, ${count} readings` : ''}</span></li>`;
+  }).join('\n');
+
+  const collectionRows = COLLECTION_PAGES.map(page => {
+    const count = allReadings.filter(r => (r.step_theme || '').startsWith(page.stepTag)).length;
+    return `<li><div><a class="dp-t" href="${bp(page.path)}">${page.title}</a><p class="dp-d">${page.description}</p></div><span class="dp-meta">${count ? `${count} readings` : ''}</span></li>`;
+  }).join('\n');
 
   const bodyContent = `
-    <section class="wrap section--md">
-      <header class="reflection-index-heading" style="margin-bottom:28px">
-        <h1 class="type-page-title" style="margin:0 0 14px">Daily Reflections</h1>
-        <p class="type-lede">A year of readings shaped by the Twelve Steps</p>
-      </header>
-      <div class="reflection-index-lead">
-        <p>Explore readings by Step, Tradition, or Concept.</p>
-        <div class="reflection-index-actions">
-          <a class="btn" data-today-link href="${bp(`/${readingSlug(todayReading.day_of_year, todayReading.title)}/`)}">Read today&rsquo;s reflection <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-      <form class="reflection-search" role="search" data-reflection-search>
-        <label for="reflection-search-input">Search reflections</label>
-        <p>Find a reading by title, words in the reflection, or theme.</p>
-        <div class="reflection-search-field">
-          <input id="reflection-search-input" type="search" name="q" autocomplete="off" placeholder="Try boundaries, letting go, or hope" aria-controls="reflection-search-results">
-          <button type="submit">Search</button>
-        </div>
-      </form>
-      <section id="reflection-search-results" class="reflection-search-results" aria-label="Search results" data-reflection-results hidden tabindex="-1">
-        <p class="reflection-search-status" data-reflection-status role="status" aria-live="polite"></p>
-        <a class="reflection-search-clear" data-reflection-clear href="${bp('/reflections/')}" hidden>Clear theme filter</a>
-        <div class="reflection-search-list" data-reflection-list></div>
-      </section>
-      <div data-reflection-browse>
-      <section class="reflection-index-section" aria-labelledby="reflection-steps-heading">
-        <h2 id="reflection-steps-heading" class="reflection-index-section-title">The Twelve Steps</h2>
-        <div class="step-card-grid step-card-grid--index">${gridCards}
-        </div>
-      </section>
-      <section class="reflection-index-section" aria-labelledby="reflection-legacies-heading">
-        <h2 id="reflection-legacies-heading" class="reflection-index-section-title">Traditions and Concepts</h2>
-        <div class="step-card-grid step-card-grid--collections">${collectionCards}
-        </div>
-      </section>
-      </div>
-    </section>
-
-    <div class="wrap section--md">
-      <p class="fine-print">The Twelve Steps are adapted from Alcoholics Anonymous and used by Al-Anon Family Groups. For the official Al-Anon perspective on the Steps, visit <a href="https://al-anon.org/for-members/the-legacies/the-twelve-steps/" target="_blank" rel="noopener noreferrer">al-anon.org</a>.</p>
-    </div>
-
-    ${terminalBand()}`;
+<section class="dp-band" aria-labelledby="hub-title"><div class="dp-wrap">
+  <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; Reflections</p>
+  <h1 id="hub-title">Daily reflections</h1>
+  <p class="dp-sub">366 readings, one for every day of the year. Each month follows one of the Twelve Steps, with a few readings on that month’s Tradition and Concept.</p>
+  <form class="dp-search" role="search" data-reflection-search>
+    <label class="sr-only" for="reflection-search-input">Search reflections</label>
+    <input id="reflection-search-input" type="search" name="q" autocomplete="off" placeholder="Search by title, word or theme" aria-controls="reflection-search-results">
+    <button type="submit">Search</button>
+  </form>
+</div></section>
+<section class="dp-hub"><div class="dp-wrap">
+  <section id="reflection-search-results" class="dp-results reflection-search-results" aria-label="Search results" data-reflection-results hidden tabindex="-1">
+    <p class="reflection-search-status" data-reflection-status role="status" aria-live="polite"></p>
+    <a class="reflection-search-clear" data-reflection-clear href="${bp('/reflections/')}" hidden>Clear theme filter</a>
+    <div class="reflection-search-list" data-reflection-list></div>
+  </section>
+  <div data-reflection-browse>
+  <div class="dp-lead"><div><p class="dp-k">Today, <span data-today-date>${esc(todayReading.display_date)}</span></p><h2><a data-today-link data-today-title href="${bp(`/${todaySlug}/`)}">${esc(todayReading.title)}</a></h2>${thought ? `<p data-today-excerpt>${esc(thought)}</p>` : ''}</div>
+    <div class="dp-lead-side"><a class="dp-btn" data-today-cta href="${bp(`/${todaySlug}/`)}">Read today’s reflection</a><br><a href="${bp('/reflections/favorites/')}">Readers’ favorites</a></div></div>
+  <section class="dp-part" aria-labelledby="reflection-steps-heading"><header><h2 id="reflection-steps-heading">The Twelve Steps</h2><p>One Step for each month of the year. Counts are the readings on that Step.</p></header>
+    <ol class="dp-toc">
+${stepRows}
+    </ol></section>
+  <section class="dp-part" aria-labelledby="reflection-legacies-heading"><header><h2 id="reflection-legacies-heading">Traditions and Concepts</h2><p>Each month also has a few readings on its Tradition and Concept: Tradition One and Concept One in January, and so on.</p></header>
+    <ul class="dp-toc dp-nonum">
+${collectionRows}
+    </ul></section>
+  </div>
+  <p class="dp-fine">The Twelve Steps are adapted from Alcoholics Anonymous and used by Al-Anon Family Groups. For the official Al-Anon perspective on the Steps, visit <a href="https://al-anon.org/for-members/the-legacies/the-twelve-steps/" target="_blank" rel="noopener noreferrer">al-anon.org</a>.</p>
+</div></section>`;
 
   return wrapInLayout({
     title: 'Daily Reflections by Step — Al-Anon Daily Paths',
     description: 'Explore 366 daily reflections organized around the Twelve Steps and their spiritual principles, or begin with today’s reading.',
     canonicalPath: '/reflections/',
     bodyContent,
-    bodyClass: 'page-steps-index page-reflections-index',
+    bodyClass: 'page-steps-index page-reflections-index dp-only',
     navSection: 'reflection',
-    hasAppPanel: true,
   });
 }
 

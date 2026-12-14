@@ -1,4 +1,5 @@
 import { wrapInLayout } from './base.mjs';
+import { storeButtons } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 import { readingSlug, stepRecordSlug, MONTHS, DAYS_IN_MONTH } from '../helpers/slug-utils.mjs';
 import { STEPS, STEP_HOOKS } from './steps.mjs';
@@ -69,14 +70,7 @@ ${readingColumns}
         <div class="ma-engine-cta-inner">
           <h2 class="ma-engine-cta-heading">Take your reflections with you</h2>
           <p class="ma-engine-cta-text">Get all 366 daily reflections and personal journaling tools in the Al-Anon Daily Paths App.</p>
-          <div class="ma-engine-cta-badges">
-            <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" class="ma-engine-cta-badge">
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="ma-engine-cta-badge ma-engine-cta-badge-play">
-            </a>
-          </div>
+          ${storeButtons()}
         </div>
       </section>
     </div>`;
