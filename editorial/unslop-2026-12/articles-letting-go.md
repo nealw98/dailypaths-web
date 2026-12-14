@@ -46,7 +46,7 @@ You may call it helping without asking what you expect it to accomplish. After a
 
 The January 7 reading, [Impossible Responsibilities](/january-7-impossible-responsibilities/), describes the relief of putting down responsibilities that were never ours to carry.
 
-You didn’t create another person’s choices, and you can’t think, plead, plan, or suffer enough to change them. You can recognize this and still love them; loving them just doesn’t give you the power to change them.
+You didn’t create another person’s choices, and you can’t think, plead, plan, or suffer enough to change them. Recognizing this doesn’t mean you no longer love them. It means loving them doesn’t give you the power to change them.
 
 ## Caring without carrying
 
