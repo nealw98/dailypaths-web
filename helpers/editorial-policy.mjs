@@ -105,3 +105,15 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
  if(!html.includes('href="/css/inserts.css'))html=html.replace('</head>','<link rel="stylesheet" href="/css/inserts.css?v=20260924">\n</head>');
  return html;
 }
+
+// Small corrections Neal asked for in approved Story Room prose. They run after
+// the approved article is restored, so they reach the published text itself.
+// Each one is a no-op once the same fix is made in the Story Room.
+export const TEXT_CORRECTIONS = {
+  '/articles/the-line-i-kept-moving/': [['alongside Jeff’s story', 'alongside Lance’s story']],
+  '/articles/understanding-the-disease/': [['<p>of us grew up thinking', '<p>Many of us grew up thinking']],
+};
+export function correctPublishedText(html, pathname, corrections = TEXT_CORRECTIONS) {
+  for (const [from, to] of corrections[pathname] || []) html = html.replaceAll(from, to);
+  return html;
+}
