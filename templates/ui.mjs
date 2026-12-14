@@ -134,6 +134,7 @@ export function appSection() {
     ['Speaker talks', 'A library of Al-Anon speakers to listen to'],
     ['Private journal', 'A place for your own thoughts'],
     ['Spot check', 'A quick pause when the day gets hard'],
+    ['Gratitude list', 'Note what you’re grateful for each day'],
     ['Nightly review', 'Look back on the day before bed'],
     ['Prayers', 'Familiar prayers, ready when you need them'],
   ];
