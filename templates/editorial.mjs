@@ -153,12 +153,6 @@ function hubBand(title, sub) {
 </div></section>`;
 }
 
-function hubLead({ kicker, item, cta, extra }) {
-  if (!item) return '';
-  return `<div class="dp-lead" data-cms-path="${esc(item.path)}"><div><p class="dp-k">${kicker}</p><h2><a href="${bp(item.path)}">${esc(item.title)}</a></h2><p>${esc(item.description)}</p></div>
-    <div class="dp-lead-side"><a class="dp-btn" href="${bp(item.path)}">${cta}</a><br>${extra}</div></div>`;
-}
-
 function hubPart(id, heading, line, rows, numbered = false) {
   if (!rows.length) return '';
   const tag = numbered ? 'ol' : 'ul';
@@ -171,15 +165,14 @@ const byline = item => item.author && item.author !== 'Daily Paths' ? `By ${esc(
 export function renderArticlesPage() {
   const articles = launchItems(ARTICLES, IS_PREVIEW);
   const guides = launchItems(GUIDES, IS_PREVIEW);
-  const leadPath = '/articles/your-first-al-anon-meeting/';
-  const basics = ['/articles/understanding-the-disease/'];
-  const lead = articles.find(a => a.path === leadPath);
-  const understanding = articles.filter(a => basics.includes(a.path));
-  const stories = articles.filter(a => a.path !== leadPath && !basics.includes(a.path));
+  // The homepage carries the newcomer block; here the first-meeting article is
+  // simply the first of the basics, with no "start here" box.
+  const basics = ['/articles/your-first-al-anon-meeting/', '/articles/understanding-the-disease/'];
+  const understanding = basics.map(p => articles.find(a => a.path === p)).filter(Boolean);
+  const stories = articles.filter(a => !basics.includes(a.path));
   return wrapInLayout({ title:'Articles — Daily Paths', description:'Personal stories and articles about living with the effects of someone else’s drinking.', canonicalPath:'/articles/', bodyClass:'page-editorial page-articles-hub dp-only', navSection:'articles',
     bodyContent:`${hubBand('Articles', 'Personal stories and articles about living with the effects of someone else’s drinking.')}
 <section class="dp-hub"><div class="dp-wrap">
-  ${hubLead({ kicker: 'New to Al-Anon? Start here', item: lead, cta: 'Read the article', extra: `<a href="${bp('/guides/finding-help/')}">Could Al-Anon be for you?</a>` })}
   ${hubPart('articles-basics', 'Understanding Al-Anon', 'The basics, in plain words.', understanding.map(a => ({ ...a, meta: byline(a) })))}
   ${hubPart('articles-stories', 'Stories and reflections', 'Members writing about what changed for them.', stories.map(a => ({ ...a, meta: byline(a) })))}
   ${hubPart('articles-guides', 'Looking for practical help?', 'Guides walk through one skill, step by step.', [{ title: 'See all guides', href: '/guides/', description: 'Surrender, detachment with love, setting boundaries, and finding help.', meta: `${guides.length} guides` }])}
@@ -191,17 +184,17 @@ export function renderGuidesPage() {
   const articles = launchItems(ARTICLES, IS_PREVIEW);
   const leadPath = '/guides/finding-help/';
   const stepsPath = '/guides/twelve-steps/';
-  const lead = guides.find(g => g.path === leadPath);
+  const findingHelp = guides.filter(g => g.path === leadPath);
   const order = [themePath('powerlessness'), themePath('detachment'), themePath('boundaries')];
   const skills = guides.filter(g => g.path !== leadPath && g.path !== stepsPath)
-    .sort((a, b) => (order.indexOf(a.path) + 99) % 100 - (order.indexOf(b.path) + 99) % 100);
+    .sort((a, b) => (order.indexOf(a.path) + 1 || 99) - (order.indexOf(b.path) + 1 || 99));
   const steps = guides.filter(g => g.path === stepsPath).map(g => ({ ...g, meta: '12 Steps' }));
   const related = [themePath('letting-go'), '/articles/the-line-i-kept-moving/'].map(p => articles.find(a => a.path === p)).filter(Boolean)
     .map(a => ({ ...a, meta: a.author && a.author !== 'Daily Paths' ? `Article, by ${esc(String(a.author).replace(/\.+$/, ''))}` : 'Article' }));
   return wrapInLayout({ title:'Guides — Daily Paths', description:'Practical help with boundaries, detachment, surrender, and finding support.', canonicalPath:'/guides/', bodyClass:'page-editorial page-guides-hub dp-only', navSection:'guides',
     bodyContent:`${hubBand('Guides', 'Practical help with boundaries, detachment, surrender, and finding support.')}
 <section class="dp-hub"><div class="dp-wrap">
-  ${hubLead({ kicker: 'Start here', item: lead, cta: 'Read the guide', extra: `<a href="${bp('/articles/your-first-al-anon-meeting/')}">Your first meeting: what to expect</a>` })}
+  ${hubPart('guides-help', 'Finding help', 'Whether Al-Anon might be for you, and how to find a meeting.', findingHelp)}
   ${hubPart('guides-skills', 'Working the program', 'Three skills most of us come back to again and again.', skills, true)}
   ${hubPart('guides-steps', 'The Twelve Steps', 'A short guide to every Step.', steps)}
   ${hubPart('guides-related', 'Related reading', 'Articles that pair well with these guides.', related)}

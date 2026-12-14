@@ -55,7 +55,6 @@ export function designCmsPage(html, pathname) {
     contents ? `<div class="dp-box dp-contents">${contents}</div>` : '',
     box(isGuide ? 'Other guides' : 'Guides for this', guides),
     sideReadings.length ? box(themeName ? `Readings on ${themeName.toLowerCase()}` : 'Related readings', sideReadings.map(r => [r.href, r.title, r.date])) : '',
-    isGuide && path === '/guides/finding-help/' ? '' : `<div class="dp-box"><h2>New to Al-Anon?</h2><p>If someone else’s drinking is affecting your life, <a href="/guides/finding-help/">start here</a>.</p></div>`,
   ].filter(Boolean).join('\n        ');
 
   const section = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];
