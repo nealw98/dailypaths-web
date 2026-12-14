@@ -28,7 +28,7 @@
         para.textContent = (reading.excerpt || '') + '…';
         preview.replaceChildren(para);
         document.querySelectorAll('[data-today-quote], [data-today-step]').forEach(function (el) { el.hidden = true; });
-        var tease = document.querySelector('[data-today-reminder] p');
+        var tease = document.querySelector('[data-today-reminder]');
         if (tease && reading.thought) tease.textContent = reading.thought; else document.querySelectorAll('[data-today-reminder]').forEach(function (el) { el.hidden = true; });
       }
       var hero = document.querySelector('[data-today-hero]');

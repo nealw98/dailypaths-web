@@ -36,8 +36,9 @@ export function renderHomePage(reading, allReadings = []) {
   const preview = paras.slice(0, 2).map(p => `<p>${p}</p>`).join('\n        ')
     + (third ? `\n        <p class="dp-fade">${esc(third.length > 150 ? third.slice(0, 150).replace(/\s+\S*$/, '') + '…' : third)}</p>` : '');
   const { paragraphs: quoteParas, citation } = parseQuote(reading.quote);
-  const quote = quoteParas.length ? `<figure class="dp-quote" data-today-quote><p>${quoteParas.join(' ')}</p>${citation ? `<figcaption>${citation}</figcaption>` : ''}</figure>` : '';
   const thought = reading.thought_for_day ? plain(reading.thought_for_day) : '';
+  const quote = quoteParas.length ? `<div class="dp-tease" data-today-quote><h3>From Al-Anon literature</h3><p>${quoteParas.join(' ')}</p>${citation ? `<p class="dp-cite">${citation}</p>` : ''}</div>` : '';
+  const reminder = thought ? `<p class="dp-lead-remind" data-today-reminder>${esc(thought)}</p>` : '';
 
   const rack = STEPS.map((step, i) => {
     const now = i === monthIdx;
@@ -61,14 +62,14 @@ export function renderHomePage(reading, allReadings = []) {
         <p class="dp-cover-date">Today, <span data-today-date>${esc(reading.display_date)}</span>${reading.step_theme ? `<span data-today-step> &nbsp;|&nbsp; ${esc(programWords(reading.step_theme))}</span>` : ''}</p>
         <h2 id="today-title"><a data-today-link data-today-title href="${bp(`/${slug}/`)}" style="text-decoration:none">${esc(reading.title)}</a></h2>
       </div>
-      ${thought ? `<div class="dp-tease" data-today-reminder><h3>Today’s reminder</h3><p>${esc(thought)}</p></div>` : ''}
+      ${quote}
     </div>
   </section>
 
   <section class="dp-preview" aria-label="Today’s reading">
     <div class="dp-wrap">
       <div class="dp-col">
-        ${quote}
+        ${reminder}
         <div data-today-preview data-slug="${slug}">
         ${preview}
         </div>
