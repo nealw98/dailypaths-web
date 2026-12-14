@@ -287,7 +287,8 @@ if (IS_PREVIEW) {
 
 // Principles index + individual principle pages
 console.log(`Generating principle pages (${TOPICS.length} principles)...`);
-writePage(join(outDir, 'topics', 'index.html'), renderTopicsIndexPage());
+// /topics/ was an old index over the guides and articles; it forwards to Guides.
+writePage(join(outDir, 'topics', 'index.html'), redirectHtml('/guides/'));
 
 // Build a readings lookup by day_of_year for featured reading resolution
 const readingsByDay = new Map();
@@ -603,7 +604,7 @@ for (const slug of RETIRED_LITERATURE) {
 // of forwarding to an address that forwards again.
 const LEGACY_TOPIC_SLUGS = { 'letting-go': ['letting-go-of-control'] };
 mkdirSync(join(outDir, 'themes'), { recursive: true });
-writeFileSync(join(outDir, 'themes', 'index.html'), redirectHtml('/topics/'), 'utf-8');
+writeFileSync(join(outDir, 'themes', 'index.html'), redirectHtml('/guides/'), 'utf-8');
 for (const topic of TOPICS) {
   const oldSlugs = [topic.slug, ...(LEGACY_TOPIC_SLUGS[topic.slug] || [])];
   for (const oldSlug of oldSlugs) {

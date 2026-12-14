@@ -28,7 +28,6 @@ export function generateSitemap(readings, topics, steps = [], lastmodFor = () =>
   }
 
   // Principles index
-  urls.push({ path: '/topics/', priority: '0.7', changefreq: 'weekly' });
 
   // Individual principle (topic) pages
   for (const topic of topics) {
