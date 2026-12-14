@@ -131,11 +131,11 @@ export function storeButtons({ short = false } = {}) {
 export function appSection() {
   const features = [
     ['Daily reading', 'The same reflection, each morning'],
-    ['Speaker talks', 'A library of Al-Anon speakers to listen to'],
-    ['Private journal', 'A place for your own thoughts'],
-    ['Spot check', 'A quick pause when the day gets hard'],
-    ['Gratitude list', 'Note what you’re grateful for each day'],
-    ['Nightly review', 'Look back on the day before bed'],
+    ['Journal', 'Write freely about what’s on your mind'],
+    ['Gratitude', 'Count your blessings today'],
+    ['Spot Check', 'Work through what’s happening right now'],
+    ['Nightly Review', 'Reflect on your day'],
+    ['Speakers', 'A library of Al-Anon speakers to listen to'],
     ['Prayers', 'Familiar prayers, ready when you need them'],
   ];
   return `<section class="dp-app" id="app" aria-labelledby="app-heading">
