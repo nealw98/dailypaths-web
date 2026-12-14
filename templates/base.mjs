@@ -44,8 +44,8 @@ function navItems() {
   return [
     { id: 'home', label: 'Today', href: bp('/') },
     { id: 'reflection', label: 'Reflections', href: bp('/reflections/') },
-    { id: 'start', label: 'New to Al-Anon', href: bp('/guides/finding-help/') },
-    { id: 'articles', label: 'Articles and guides', href: bp('/articles/'), also: ['guides'] },
+    { id: 'articles', label: 'Articles', href: bp('/articles/') },
+    { id: 'guides', label: 'Guides', href: bp('/guides/') },
     { id: 'app', label: 'The app', href: bp('/#app') },
   ];
 }
