@@ -10,7 +10,7 @@ const TITLE = 'The Twelve Steps of Al-Anon';
 // PLACEHOLDER intro — not approved launch copy. The Step cards below reuse the
 // existing "12 Steps at a glance" key takeaways (helpers/steps-glance.json).
 const SUBTITLE = 'Key takeaways and core principles for each Step, with links to explore each Step and its daily reflections.';
-const INTRO = 'The Twelve Steps are the heart of the Al-Anon program. You do not have to take them in order, or all at once. Each card below summarizes one Step; follow its link to read more, or go straight to the reflections gathered under it.';
+const INTRO = 'The Twelve Steps are Al-Anon’s program of recovery. You do not have to take them in order, or all at once. Each card below summarizes one Step; follow its link to read more, or go straight to the reflections gathered under it.';
 
 const WORDS = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const glance = JSON.parse(readFileSync(new URL('../../helpers/steps-glance.json', import.meta.url), 'utf8'));
