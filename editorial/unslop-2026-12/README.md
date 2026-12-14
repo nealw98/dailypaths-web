@@ -35,5 +35,5 @@ To see exactly what changed, compare the first commit on this branch (the untouc
 
 ## Spotted, not changed
 
-- *The Line I Kept Moving* is by Lance W, but its reflection box says "Questions to consider alongside Jeff's story."
+- *The Line I Kept Moving* is by Lance W, but its reflection box said "Jeff's story." Fixed separately in pull request #2, together with the missing "Many".
 - *Who Am I Behind the Mask?* said "first honest look at myself" twice in a row; the second now reads "Then I told my sponsor what I had written."

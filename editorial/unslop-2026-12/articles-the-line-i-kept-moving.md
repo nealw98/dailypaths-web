@@ -50,7 +50,7 @@ Without Al-Anon, the steps, and the fellowship of the people I met, I would stil
 
 Al-Anon helped me begin to break that cycle. Boundaries are a major part of that help.
 
-*Caption:* Questions to consider alongside Jeff’s story.
+*Caption:* Questions to consider alongside Lance’s story.
 
 *Dropdown:* Read the reflection text
 
