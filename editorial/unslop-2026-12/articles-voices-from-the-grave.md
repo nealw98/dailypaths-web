@@ -2,7 +2,7 @@ Article
 
 # Voices from the Grave
 
-Old family rules can follow you into adult relationships. Explore how Al-Anon helps you release their authority, find your voice, and live in the present.
+Old family rules can follow you into adult relationships. Al-Anon can help you release their authority, find your own voice, and live in the present.
 
 By Lance W
 
@@ -56,7 +56,7 @@ If your sponsor is unavailable, you can turn to other members you have come to k
 
 - Recognize the voice. Whose approval am I still trying to earn?
 - Put its authority back in the past. That person’s judgment does not have to rule your life today.
-- Find your own voice. Learning to trust my own voice.
+- Find your own voice. Learn to trust it.
 - Let go and let God. Ask the God of your understanding for direction, and take time to listen.
 - Reach out. Let the encouragement of someone you trust help you find your way.
 
@@ -65,5 +65,3 @@ Practice this one day at a time. Each time you recognize an old haunting, you ca
 ## A loving map of daily living
 
 The Al-Anon program is a loving map of daily living. Along with the Steps and the help of others, it offers a way toward peace and a clearer view of your own life. As [From Survival to Recovery](https://ecomm.al-anon.org/ItemDetail?iProductCode=B21) expresses it: “Our sight, once clouded and confused, will clear and we will be able to perceive reality and recognize truth.”
-
-This is a path to peace.

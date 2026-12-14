@@ -84,8 +84,6 @@ The response from the group helped her see another possibility: that was detachm
 
 The next time, she still didn't lift him back into bed. But before getting into bed herself, she covered him with a blanket.
 
-She had found a way to stop rescuing him while still showing care. The blanket asked her to give neither her back nor her night's rest—just a little kindness.
-
 You might decline another loan and still invite your sibling to lunch. You might sit beside your adult child while they make a difficult call, leaving them to speak. Help becomes taking over when you arrange the appointment, make the call, and check afterward to see whether they followed through.
 
 There is also room for companionship that has nothing to do with solving a problem. Where contact is safe and welcome, enjoy the meal or the game. Every conversation need not become a discussion about drinking.

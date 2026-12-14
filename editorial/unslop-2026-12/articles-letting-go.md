@@ -20,11 +20,11 @@ The mind moves between prediction and regret, reviewing the past as preparation 
 
 Worry can feel productive. It carries an unspoken promise: if you think hard enough, prepare carefully enough, and make the right choices, you can prevent the next crisis.
 
-When something’s already gone wrong, that promise turns into blame and regret. Blaming yourself keeps alive the belief that you could have changed their drinking or prevented the consequences—if only you’d found the right words or done something differently. That belief is seductive because it gives you something to keep working on. You review the past again, hoping it will show you how to prevent the next crisis.
+When something’s already gone wrong, that promise turns into blame and regret. Blaming yourself keeps alive the belief that you could have changed their drinking or prevented the consequences—if only you’d found the right words or done something differently. That belief is hard to give up because it gives you something to keep working on. You review the past again, hoping it will show you how to prevent the next crisis.
 
 > “No amount of reviewing the past can give you control in the present.”
 
-The Worry Loop. A familiar cycle. A heavy cost.
+The worry loop
 
 What if? — Scanning the future.
 
@@ -36,17 +36,17 @@ Still awake. Still stuck.
 
 *Caption:* Regret feeds the next round of worry, and the loop continues.
 
-The loop promises control. What it produces is vigilance, guilt, and exhaustion.
+The loop promises control but produces vigilance, guilt, and exhaustion.
 
 ## The impossible assignment
 
 The night shift doesn’t end in the morning either. Last night’s thinking becomes today’s actions: checking phones, reading moods, tracking whereabouts, covering mistakes, paying another adult’s overdue bills, and searching for the words that’ll finally make someone understand. Another person’s life has become more important than your own.
 
-You may call it helping without asking what you expect it to accomplish. After all, if I don’t do these things, who will? The painful question to face is whether you’re offering help or trying to force an outcome. Often, it’s control dressed up as caring.
+You may call it helping without asking what you expect it to accomplish. After all, if I don’t do these things, who will? Ask yourself whether you’re offering help or trying to force an outcome. Often it’s control dressed up as caring.
 
 The January 7 reading, [Impossible Responsibilities](/january-7-impossible-responsibilities/), describes the relief of putting down responsibilities that were never ours to carry.
 
-You didn’t create another person’s choices, and you can’t think, plead, plan, or suffer enough to change them. Recognizing this doesn’t mean you no longer love them. It means loving them doesn’t give you the power to change them.
+You didn’t create another person’s choices, and you can’t think, plead, plan, or suffer enough to change them. You can recognize this and still love them; loving them just doesn’t give you the power to change them.
 
 ## Caring without carrying
 
@@ -59,9 +59,6 @@ Letting go respects another person’s dignity—their right to make decisions. 
 What’s Mine. What’s Theirs. What’s mine: My choices, My behavior, My boundaries, My safety, The truth I need to face, The help I need to ask for, What I do with my own day.
 
 What’s theirs: Their choices, Their drinking, Their recovery, Whether they accept help, Their consequences, What they think about my decisions.
-
-Letting go doesn’t leave me with nothing to do. It brings me back to what’s actually mine.
-
 ## Let go and let God
 
 Even when that distinction is clear, you may still want to check one more time, make one more call, or offer one more warning. Stepping back can feel frightening when staying involved has been your way of feeling safe.

@@ -2,7 +2,7 @@ Article
 
 # Your First Al-Anon Meeting: What to Expect
 
-A welcoming, practical introduction to attending a first meeting: whether you belong, what happens, whether you need to speak, and what you might take away.
+An introduction to your first meeting: whether you belong, what happens, whether you need to speak, and what you might take away.
 
 By Daily Paths
 

@@ -2,7 +2,7 @@ Guide
 
 # Surrender
 
-A practical guide to surrendering control over someone else’s drinking: understand powerlessness and unmanageability, recognize what dropping the rope looks like, and decide what remains yours to do.
+How to stop trying to control someone else’s drinking: what powerlessness and unmanageability mean, what dropping the rope looks like, and what remains yours to do.
 
 By Daily Paths
 
@@ -18,7 +18,7 @@ By Daily Paths
 
 ## The Four M’s
 
-You find yourself trying to control your spouse’s, child’s, or friend’s drinking. You search for hidden bottles and make excuses for a missed shift. You might cover your adult child’s rent or car payment, while your plans go out the window as you try to manage to manage the fallout. You might also keep track of where they go and when they’ll be back, or make sure they know what you gave up, hoping they’ll feel guilty or change.
+You find yourself trying to control your spouse’s, child’s, or friend’s drinking. You search for hidden bottles and make excuses for a missed shift. You might cover your adult child’s rent or car payment, while your plans go out the window as you try to manage the fallout. You might also keep track of where they go and when they’ll be back, or make sure they know what you gave up, hoping they’ll feel guilty or change.
 
 Al-Anon describes these patterns as the Four M’s: Mothering, Managing, Manipulating, and Martyrdom.
 
@@ -52,9 +52,6 @@ You come to recognize the Three Cs:
 - You didn't cause another person's drinking.
 - You can't control it.
 - You can't cure it.
-
-Surrender means giving up the unwinnable fight—a battle that was never yours to begin with.
-
 ## What changes when you let go
 
 At first, surrender often shows up in the jobs you stop doing. You stop looking for another piece of proof when you already know drinking is a problem. You stop repeating advice the other person has heard. You stop calling an employer to explain a missed shift or watching their recovery meeting schedule as if attendance were yours to enforce. These habits can feel like care even when they keep you in charge of a life that is not yours.
@@ -79,7 +76,7 @@ Surrender does not remove the consequences of another person's drinking from you
 
 The same distinction applies to guilt. A promise you made needs to be honored or discussed; a hurtful remark calls for an apology. But another person's disappointment because you stopped doing a job for them is not, by itself, a reason to take that job back. You can answer for your conduct without taking responsibility for their drinking.
 
-### Surrender and Safety
+### Surrender and safety
 
 Call 911 if you are in immediate danger in the United States.
 

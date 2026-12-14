@@ -26,7 +26,7 @@ In Al-Anon I heard other people talk about their lives without trying to make ev
 
 My Step Four inventory was the first time I took an honest look at myself. I saw things I regretted. I saw ways I had tried to manage other people and ways I had let fear make choices for me. I also saw how quickly I could turn an honest observation into a judgment about my whole worth.
 
-Telling my sponsor what I had written felt like I was taking my first honest look at myself. I didn't have to leave out the parts I disliked or make them sound better. I could say what was true and have someone hear it.
+Then I told my sponsor what I had written. I didn't have to leave out the parts I disliked or make them sound better. I could say what was true and have someone hear it.
 
 > I wasn't the worst person I feared I might be. I wasn't the best person I had tried to appear to be. I was real.
 

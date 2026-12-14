@@ -2,7 +2,7 @@ Article
 
 # The Stories We Tell Ourselves
 
-Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. An exploration of seeing the facts and letting others help us face them.
+Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them.
 
 By Neal W.
 
