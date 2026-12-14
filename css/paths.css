@@ -353,7 +353,7 @@ body.dp .newsletter-consent input{margin-top:3px}
 .dp-side .dp-contents{position:sticky;top:24px}
 .dp-side .boundary-contents{margin:0;padding:0;border:0;background:none}
 .dp-side .boundary-contents h2{font:600 15px/1.3 var(--dp-sans);margin:4px 0 10px;text-transform:none;letter-spacing:0}
-.dp-side .boundary-contents ul{list-style:none;margin:0;padding:0}
+.dp-side .boundary-contents ul{list-style:none;margin:0;padding:0;display:block}
 .dp-side .boundary-contents li{padding:5px 0}
 .dp-side .boundary-contents li a{font:400 15px/1.4 var(--dp-sans);color:var(--dp-ink-2)}
 .dp-side .boundary-contents li a:hover{color:var(--dp-ink);text-decoration:underline}

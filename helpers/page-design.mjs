@@ -13,12 +13,12 @@ export function designCmsPage(html, pathname) {
   if (!isGuide && !path.startsWith('/articles/')) return html;
   let main = mainMatch[1];
   const articleMatch = main.match(/<article\b[^>]*class=["'][^"']*\brd-article\b[^"']*["'][^>]*>[\s\S]*?<\/article>/i);
-  const heroMatch = main.match(/<header\b[^>]*class="[^"]*\bphoto-hero\b[^"]*"[^>]*>[\s\S]*?<\/header>/i);
+  const heroMatch = main.match(/<header\b[^>]*class="[^"]*\b(?:photo|boundary)-hero\b[^"]*"[^>]*>[\s\S]*?<\/header>/i);
   if (!articleMatch || !heroMatch) return html;
   const hero = heroMatch[0];
   const img = (hero.match(/<img\b[^>]*>/i) || [''])[0].replace(/\s*class="[^"]*"/, '');
   const title = (hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
-  const sub = (hero.match(/<p\b[^>]*class="[^"]*photo-hero-sub[^"]*"[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '';
+  const sub = (hero.match(/<p\b[^>]*class="[^"]*(?:photo|boundary)-hero-sub[^"]*"[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '';
   let article = articleMatch[0];
 
   // A guide's "In this guide" contents move to the sidebar.
