@@ -218,11 +218,11 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
         ${openingHtml}
         ${bodyHtml}
         </div>
-        ${applicationHtml ? `<section class="dp-prose" aria-labelledby="practice-heading">
+        ${thoughtHtml ? `<div class="dp-call"><h2>Today’s reminder</h2><p>${thoughtHtml}</p></div>` : ''}
+        ${applicationHtml ? `<section class="dp-prose dp-practice" aria-labelledby="practice-heading">
           <h2 id="practice-heading">Practice</h2>
           ${applicationHtml}
         </section>` : ''}
-        ${thoughtHtml ? `<div class="dp-remind"><h2>Today’s reminder</h2><p>${thoughtHtml}</p></div>` : ''}
         <nav class="dp-pager" aria-label="Previous and next reading">
           <a href="${bp(`/${prevSlug}/`)}"><span>Previous, ${prevReading.display_date}</span><b>${prevReading.title}</b></a>
           <a class="dp-next" href="${bp(`/${nextSlug}/`)}"><span>Next, ${nextReading.display_date}</span><b>${nextReading.title}</b></a>
