@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Still Happens, December 14 — Daily Paths</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../assets/fonts/source-serif-4-latin.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("../assets/fonts/public-sans-latin.woff2") format("woff2")}
+:root{
+  --ink:#1c2826; --ink-2:#4d5a58; --rule:#dde7e4; --ground:#ffffff; --soft:#eef4f2;
+  --brand:#366662; --brand-deep:#114e52; --brand-tint:#eef4f2; --on-deep:#c9dcd8;
+  --s1:#8a3b2e; --s2:#8f5d1d; --s3:#3f6b3a; --s4:#2f5d6e; --s5:#6b4a7a; --s6:#9a4656;
+  --s7:#556227; --s8:#2d4f8a; --s9:#93541f; --s10:#7a4a2a; --s11:#5a4d8a; --s12:#1f4e6b;
+  --today:var(--brand);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+::selection{background:#cfe0dc}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{font:700 21px/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink);text-decoration:underline}
+.nav ul a[aria-current]{color:var(--ink);font-weight:600}
+
+/* today's band: the pamphlet cover */
+.cover{background:var(--today);color:#fff}
+.cover .wrap{padding-top:56px;padding-bottom:52px;display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;align-items:end}
+.cover-date{font-size:16px;margin:0 0 14px;color:#d9e6e3}
+.cover-date strong{color:#fff;font-weight:600}
+.cover h1{font:600 clamp(40px,5.4vw,64px)/1.05 var(--serif);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.cover blockquote{margin:0;padding:0;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.cover blockquote p{font:400 22px/1.4 var(--serif);margin:0 0 8px}
+.cover blockquote cite{font-style:normal;font-size:14px;color:#d9e6e3}
+
+/* reading */
+.reading .wrap{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;padding-top:48px;padding-bottom:64px}
+.reading-col p{font:400 20px/1.65 var(--serif);margin:0 0 1.1em}
+.reading-col p.fade{color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.btn{display:inline-block;background:var(--today);color:#fff;font:600 16px/1 var(--sans);padding:15px 22px;border-radius:4px;text-decoration:none}
+.btn:hover{background:var(--brand-deep)}
+.actions a.plain{font-size:16px;color:var(--ink-2)}
+.side h2{font:600 15px/1.3 var(--sans);margin:4px 0 10px}
+.week{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.week li{border-bottom:1px solid var(--rule)}
+.week a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;text-decoration:none;font-size:16px}
+.week a:hover .t{text-decoration:underline}
+.week .d{color:var(--ink-2);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.side .more{display:inline-block;margin-top:14px;font-size:15px}
+.reminder{margin-top:36px;background:var(--soft);padding:18px 20px;border-radius:4px}
+.reminder h2{margin-top:0}
+.reminder p{font:400 18px/1.45 var(--serif);margin:0}
+
+/* section heads */
+section.block{border-top:1px solid var(--rule)}
+section.block > .wrap{padding-top:56px;padding-bottom:60px}
+.block h2.sec{font:600 30px/1.2 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+.block .lede{color:var(--ink-2);margin:0 0 28px;max-width:62ch}
+
+/* the rack: one cover per Step */
+.rack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.rack a{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;padding:14px 14px 12px;color:var(--ink);background:var(--brand-tint);border:1px solid var(--rule);text-decoration:none;border-radius:3px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.rack a:hover{transform:translateY(-3px);border-color:var(--brand)}
+.rack .n{color:var(--brand)}
+.rack .m{color:var(--ink-2)}
+.rack .m b{color:var(--ink)}
+.rack a.now{background:var(--brand);border-color:var(--brand);color:#fff}
+.rack a.now .n,.rack a.now .m,.rack a.now .m b{color:#fff}
+.rack .n{font:600 34px/1 var(--serif)}
+.rack .m{font-size:14px;line-height:1.3}
+.rack .m b{display:block;font-weight:600;font-size:15px}
+
+.rack-foot{margin-top:22px;font-size:16px;display:flex;gap:24px;flex-wrap:wrap}
+
+/* newcomer */
+.newcomer{background:var(--soft)}
+.newcomer .wrap{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px}
+.newcomer p{font:400 18px/1.65 var(--serif);margin:0 0 1em}
+.newcomer .fine{font:400 15px/1.55 var(--sans);color:var(--ink-2)}
+.links{list-style:none;margin:0;padding:0;border-top:1px solid #cfdcd8}
+.links li{border-bottom:1px solid #cfdcd8}
+.links a{display:block;padding:13px 0;text-decoration:none;font-size:16px}
+.links a:hover{text-decoration:underline}
+
+/* read more */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two h3{font:600 20px/1.3 var(--serif);margin:0 0 12px}
+.entry{padding:14px 0;border-top:1px solid var(--rule)}
+.entry a{font-weight:600;text-decoration:none}
+.entry a:hover{text-decoration:underline}
+.entry p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+.two .all{display:inline-block;margin-top:12px;font-size:15px}
+
+/* app + email */
+.app{background:var(--brand-deep);color:#fff}
+.app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.app h2.sec{color:#fff}
+.app p{color:var(--on-deep);margin:0 0 20px}
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+.stores a{border:1px solid #7fa9a3;color:#fff;padding:12px 16px;border-radius:4px;text-decoration:none;font-size:15px}
+.stores a:hover{border-color:#fff}
+form label{display:block;font-size:15px;margin-bottom:8px;color:#e3edea}
+.row{display:flex;gap:10px}
+input[type=email]{flex:1;min-width:0;font:400 16px var(--sans);padding:13px 14px;border:1px solid #7fa9a3;background:#fff;color:var(--ink);border-radius:4px}
+button{font:600 16px var(--sans);padding:13px 20px;border:0;border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+.app .note{font-size:14px;margin-top:10px;color:var(--on-deep)}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-top:40px;padding-bottom:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;font-size:15px}
+footer h3{font-size:15px;margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 8px}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--ink)}
+.legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;color:var(--ink-2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.legal strong{color:var(--ink)}
+
+.menu{display:none;font:600 15px var(--sans);background:none;color:var(--ink);border:1px solid var(--rule);padding:9px 14px}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .menu{display:inline-block}
+  .cover .wrap,.reading .wrap,.newcomer .wrap,.two,.app .wrap{grid-template-columns:1fr;gap:32px}
+  .cover .wrap{padding-top:36px;padding-bottom:36px}
+  .reading-col p{font-size:19px}
+  .rack{grid-template-columns:repeat(3,1fr);gap:8px}
+  .rack a{aspect-ratio:auto;min-height:88px;padding:10px}
+  .rack .n{font-size:24px}
+  .rack .m{font-size:12px}
+  .rack .m b{font-size:13px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.rack a{transition:none}}
+
+/* reading page */
+.chapter{background:var(--brand);color:#fff}
+.chapter .wrap{padding-top:22px;padding-bottom:44px}
+.running{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;font-size:15px;color:#d9e6e3;margin:0 0 14px}
+.running a{color:#fff;font-weight:600;text-decoration:none}
+.running a:hover{text-decoration:underline}
+.days{list-style:none;margin:0 0 40px;padding:0 0 4px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#7fa9a3 transparent}
+.days li{flex:1 0 30px}
+.days a{display:grid;place-items:center;width:100%;height:32px;border-radius:3px;font-size:14px;font-variant-numeric:tabular-nums;color:#d9e6e3;text-decoration:none}
+.days a:hover{background:rgba(255,255,255,.12);color:#fff}
+.days a[aria-current]{background:#fff;color:var(--brand-deep);font-weight:700}
+.chapter .date{font-size:16px;margin:0 0 12px;color:#d9e6e3}
+.chapter .date strong{color:#fff;font-weight:600}
+.chapter h1{font:600 clamp(40px,5.4vw,64px)/1.05 var(--serif);margin:0;letter-spacing:-.02em;max-width:18ch;text-wrap:balance}
+
+.page .wrap{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;padding-top:48px;padding-bottom:64px}
+.col blockquote{margin:0 0 36px;padding:0 0 24px;border-bottom:1px solid var(--rule)}
+.col blockquote p{font:400 24px/1.4 var(--serif);margin:0 0 8px;color:var(--brand-deep)}
+.col blockquote cite{font-style:normal;font-size:14px;color:var(--ink-2)}
+.col > p{font:400 20px/1.7 var(--serif);margin:0 0 1.1em}
+.col h2{font:600 22px/1.3 var(--serif);margin:44px 0 10px}
+.col .practice{font:400 19px/1.65 var(--serif);margin:0}
+.remind{margin:40px 0 0;background:var(--brand-tint);border:1px solid var(--rule);border-radius:4px;padding:22px 24px}
+.remind h2{font:600 15px/1.3 var(--sans);margin:0 0 8px}
+.remind p{font:400 22px/1.45 var(--serif);margin:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+.pager a{display:block;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;text-decoration:none}
+.pager a:hover{border-color:var(--brand)}
+.pager span{display:block;font-size:14px;color:var(--ink-2);margin-bottom:2px}
+.pager b{font:600 17px/1.3 var(--serif)}
+.pager .next{text-align:right}
+.col > p.after{margin-top:18px;font:400 15px/1.5 var(--sans)}
+.aside{align-self:start;position:sticky;top:24px}
+.aside h2{font:600 15px/1.3 var(--sans);margin:4px 0 10px}
+.aside .box{border-top:1px solid var(--rule);padding-top:14px;margin-bottom:36px}
+.aside .box p{margin:0 0 10px;font-size:15px;color:var(--ink-2)}
+.aside .box a.big{font:600 18px/1.3 var(--serif);text-decoration:none;display:block;margin-bottom:6px}
+.aside .box a.big:hover{text-decoration:underline}
+.aside .small{font-size:15px}
+.related{border-top:1px solid var(--rule)}
+.related .wrap{padding-top:52px;padding-bottom:60px}
+.related h2{font:600 26px/1.2 var(--serif);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards article{border-top:1px solid var(--rule);padding-top:14px}
+.cards .d{font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.cards a{font:600 19px/1.3 var(--serif);text-decoration:none}
+.cards a:hover{text-decoration:underline}
+.cards p.x{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+@media (max-width:860px){
+  .page .wrap,.cards{grid-template-columns:1fr;gap:28px}
+  .col > p{font-size:19px}
+  .chapter .wrap{padding-bottom:32px}
+  .days{margin-bottom:28px}
+  .days li{flex:0 0 34px}
+  .aside{position:static}
+}
+
+/* app companion + email, split */
+.app2{background:var(--brand-tint);border-top:1px solid var(--rule)}
+.app2 .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:64px}
+.app2 h2{font:600 36px/1.15 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.app2 .lede{font-size:18px;color:var(--ink-2);margin:0 0 24px;max-width:46ch}
+.feat{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid #cfdcd8}
+.feat li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid #cfdcd8}
+.feat b{font:600 17px/1.3 var(--serif);min-width:150px}
+.feat span{color:var(--ink-2);font-size:15px}
+.get{display:flex;gap:12px;flex-wrap:wrap}
+.get a{display:inline-flex;align-items:center;gap:9px;padding:14px 16px;border-radius:4px;font:600 16px/1 var(--sans);text-decoration:none}
+.get .ios{background:var(--brand);color:#fff}
+.get .ios:hover{background:var(--brand-deep)}
+.get .and{border:1px solid var(--brand);color:var(--brand-deep);background:#fff}
+.get .and:hover{background:var(--brand);color:#fff}
+.get svg{width:18px;height:18px;fill:currentColor}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.shots img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid #c9d9d5;box-shadow:0 12px 30px -12px rgba(17,78,82,.35)}
+.shots img:nth-child(2){margin-top:36px}
+.mail{background:#fff;border-top:1px solid var(--rule)}
+.mail .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-top:32px;padding-bottom:32px}
+.mail h2{font:600 22px/1.25 var(--serif);margin:0 0 4px}
+.mail p{margin:0;color:var(--ink-2);font-size:15px}
+.mail form{display:flex;gap:10px;flex:0 1 460px}
+.mail input[type=email]{flex:1;min-width:0;font:400 16px var(--sans);padding:13px 14px;border:1px solid #b9cbc7;border-radius:4px;color:var(--ink)}
+.mail button{background:var(--brand);color:#fff}
+.mail button:hover{background:var(--brand-deep)}
+@media (max-width:860px){
+  .app2 .wrap{grid-template-columns:1fr;gap:36px;padding-top:48px;padding-bottom:48px}
+  .app2 h2{font-size:30px}
+  .feat b{min-width:120px}
+  .shots{gap:10px}.shots img{border-radius:14px}.shots img:nth-child(2){margin-top:20px}
+  .mail form{flex:1 1 100%}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">Daily Paths</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#" >Today</a></li>
+        <li><a href="#" aria-current="page">Reflections</a></li>
+        <li><a href="#new">New to Al-Anon</a></li>
+        <li><a href="#read">Articles and guides</a></li>
+        <li><a href="#app">The app</a></li>
+      </ul>
+    </nav>
+    <button class="menu" type="button">Menu</button>
+  </div>
+</header>
+<main>
+  <section class="chapter" aria-labelledby="title">
+    <div class="wrap">
+      <p class="running"><span><a href="#">Step Twelve</a>&nbsp; December</span><span>Day 14 of 31</span></p>
+      <nav aria-label="Readings this month"><ol class="days"><li><a href="#" aria-label="December 1">1</a></li><li><a href="#" aria-label="December 2">2</a></li><li><a href="#" aria-label="December 3">3</a></li><li><a href="#" aria-label="December 4">4</a></li><li><a href="#" aria-label="December 5">5</a></li><li><a href="#" aria-label="December 6">6</a></li><li><a href="#" aria-label="December 7">7</a></li><li><a href="#" aria-label="December 8">8</a></li><li><a href="#" aria-label="December 9">9</a></li><li><a href="#" aria-label="December 10">10</a></li><li><a href="#" aria-label="December 11">11</a></li><li><a href="#" aria-label="December 12">12</a></li><li><a href="#" aria-label="December 13">13</a></li><li><a href="#" aria-current="date" aria-label="December 14">14</a></li><li><a href="#" aria-label="December 15">15</a></li><li><a href="#" aria-label="December 16">16</a></li><li><a href="#" aria-label="December 17">17</a></li><li><a href="#" aria-label="December 18">18</a></li><li><a href="#" aria-label="December 19">19</a></li><li><a href="#" aria-label="December 20">20</a></li><li><a href="#" aria-label="December 21">21</a></li><li><a href="#" aria-label="December 22">22</a></li><li><a href="#" aria-label="December 23">23</a></li><li><a href="#" aria-label="December 24">24</a></li><li><a href="#" aria-label="December 25">25</a></li><li><a href="#" aria-label="December 26">26</a></li><li><a href="#" aria-label="December 27">27</a></li><li><a href="#" aria-label="December 28">28</a></li><li><a href="#" aria-label="December 29">29</a></li><li><a href="#" aria-label="December 30">30</a></li><li><a href="#" aria-label="December 31">31</a></li></ol></nav>
+      <p class="date"><strong>Today, Monday, December 14</strong></p>
+      <h1 id="title">Life Still Happens</h1>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="wrap">
+      <article class="col">
+        <blockquote><p>“Recovery doesn’t protect us from life.”</p><cite>Paths to Recovery, page 122</cite></blockquote>
+        <p>I’ve been sitting with a hard truth lately. I’ve worked this program diligently for years. I attend meetings, have a sponsor, and practice the Steps. I pray and meditate. My life is immeasurably better than when I first walked through Al-Anon’s doors. Yet, difficult things still happen.</p>
+        <p>Recovery doesn’t protect us from life’s challenges. My car still breaks down. My body still gets sick. People I love still die. Relationships still end. Money is sometimes tight. The alcoholic still drinks. Recovery didn’t make me immune to pain or shield me from loss or guarantee smooth sailing. Life’s difficulties persist.</p>
+        <p>What recovery did change is how I navigate hardship. I don’t face hard things alone anymore. I have tools when crisis comes. I know how to ask for help. I can feel my feelings without being consumed by them. I have perspective; this too shall pass. I trust a Higher Power that stays with me through every valley.</p>
+        <p>The promise wasn’t that life would be easy. The promise was that I wouldn’t have to handle it the way I used to: alone, afraid, controlling. Recovery doesn’t eliminate difficulty. It transforms my relationship with difficulty. That’s enough. That’s everything.</p>
+        <h2>Practice</h2>
+        <p class="practice">When hard things happen, I don’t have to pretend they’re not hard. I can call my sponsor, go to a meeting, pray for help. Recovery didn’t promise to eliminate problems. It gave me tools to face them differently.</p>
+        <div class="remind"><h2>Today’s reminder</h2><p>Recovery changes how I face life, not what life brings.</p></div>
+        <nav class="pager" aria-label="Previous and next reading">
+          <a href="#"><span>Previous, December 13</span><b>Beyond the Meetings</b></a>
+          <a class="next" href="#"><span>Next, December 15</span><b>A Way of Life Like No Other</b></a>
+        </nav>
+        <p class="after"><a href="#">Reading calendar</a></p>
+      </article>
+      <aside class="aside" aria-label="About this month">
+        <div class="box">
+          <h2>This month’s Step</h2>
+          <a class="big" href="#">Step Twelve: Service</a>
+          <p>Carrying recovery forward through service. Every December reflection is on this Step.</p>
+        </div>
+        <div class="box">
+          <h2>Go deeper</h2>
+          <a class="big" href="#">Surrender</a>
+          <p>A guide to letting go of control over someone else’s drinking, and deciding what remains yours to do.</p>
+        </div>
+        <div class="box">
+          <h2>New to Al-Anon?</h2>
+          <p>If someone else’s drinking is affecting your life, <a href="#">start here</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="related" aria-labelledby="rel">
+    <div class="wrap">
+      <h2 id="rel">More on acceptance</h2>
+      <div class="cards">
+        <article><p class="d">March 23</p><a href="#">The Acceptance Steps</a><p class="x">Acceptance didn’t end my fight. It pointed me toward the right one.</p></article>
+        <article><p class="d">January 14</p><a href="#">Accepting the Truth</a><p class="x">True freedom begins with acceptance.</p></article>
+        <article><p class="d">September 28</p><a href="#">Acceptance in God’s Time</a><p class="x">True amends grant me freedom, whether or not they grant me forgiveness.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="app2" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div>
+        <h2 id="app-h">The Daily Paths app</h2>
+        <p class="lede">Today’s reading, plus the tools to work your program every day, in your pocket.</p>
+        <ul class="feat">
+          <li><b>Daily reading</b><span>The same reflection, each morning</span></li>
+          <li><b>Speaker talks</b><span>A library of Al-Anon speakers to listen to</span></li>
+          <li><b>Private journal</b><span>A place for your own thoughts</span></li>
+          <li><b>Spot check</b><span>A quick pause when the day gets hard</span></li>
+          <li><b>Nightly review</b><span>Look back on the day before bed</span></li>
+          <li><b>Prayers</b><span>Familiar prayers, ready when you need them</span></li>
+        </ul>
+        <div class="get"><a class="ios" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download on the App Store</a><a class="and" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Get it on Google Play</a></div>
+      </div>
+      <div class="shots">
+        <img src="../assets/Screenshots/app/daily-reading.png" alt="The app's Today screen with the daily reading" loading="lazy">
+        <img src="../assets/Screenshots/app/speaker-library.png" alt="The speaker library in the app" loading="lazy">
+        <img src="../assets/Screenshots/app/spot-check.png" alt="The spot check screen in the app" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="mail" aria-labelledby="mail-h">
+    <div class="wrap">
+      <div><h2 id="mail-h">Get the daily reading by email</h2><p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time.</p></div>
+      <form><label class="sr" for="em">Email address</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"><button type="submit">Sign up</button></form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h3>Read</h3><ul><li><a href="#">Today’s reading</a></li><li><a href="#">Reading calendar</a></li><li><a href="#">Traditions and Concepts</a></li></ul></div>
+    <div><h3>Learn</h3><ul><li><a href="#">New to Al-Anon</a></li><li><a href="#">Articles</a></li><li><a href="#">Guides</a></li></ul></div>
+    <div><h3>App</h3><ul><li><a href="#">iPhone</a></li><li><a href="#">Android</a></li><li><a href="#">Support</a></li></ul></div>
+    <div><h3>About</h3><ul><li><a href="#">About the project</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    <div class="legal"><span>Daily Paths is independent and not affiliated with Al-Anon Family Groups. © 2026 Daily Growth, LLC.</span><span><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</span></div>
+  </div>
+</footer>
+<script>var t=document.querySelector(".days [aria-current]");if(t){var d=t.closest(".days");d.scrollLeft=t.parentNode.offsetLeft-d.clientWidth/2+17}</script>
+</body>
+</html>
