@@ -472,32 +472,35 @@ export function renderStepPage(step) {
           </div>`;
   }).join('\n');
 
+  const monthLabel = step.month || '';
+  const chapters = STEPS.map(st => {
+    const t = (STEP_ESSAY_TITLES[st.number] || '').replace(/^Step [^:]+:\s*/, '') || st.principle;
+    const cur = st.number === step.number ? ' aria-current="page"' : '';
+    return `<li><a href="${bp(`/steps/${stepRecordSlug(st)}/`)}"${cur}>Step ${st.number}: ${t}</a></li>`;
+  }).join('');
   const bodyContent = `
-${detailRail({
-    prevHref: bp(`/steps/${stepRecordSlug(prevStep)}/`),
-    prevLabel: `Step ${prevStep.number}: ${prevStep.principle}`,
-    allHref: bp('/reflections/'),
-    allLabel: 'All reflection collections',
-    nextHref: bp(`/steps/${stepRecordSlug(nextStep)}/`),
-    nextLabel: `Step ${nextStep.number}: ${nextStep.principle}`,
-  })}
-
-    <header class="step-text-header">
-      <h1><span class="eyebrow step-h1-eyebrow">Step ${stepWord}</span><span class="visually-hidden">: </span>${essayTitle || step.principle}</h1>
-    </header>
-
-    <article class="rd-article">
-      <div class="quote-panel">
-        ${quoteBlock({ text: step.text, attribution: `Step ${stepWord}` })}
-      </div>
-
-${bodySections}
-      ${step.number === 4 ? `<aside class="step-resource">
+  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a> &nbsp;/&nbsp; <a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a></p>
+    <h1 id="page-title">Step ${stepWord}: ${essayTitle || step.principle}</h1>
+    ${STEP_TAGLINES[step.number] ? `<p class="dp-sub">${STEP_TAGLINES[step.number]}</p>` : ''}
+  </div></section>
+  <section class="dp-page"><div class="dp-wrap">
+    <article class="dp-col dp-prose dp-chapter">
+      <figure class="dp-quote"><blockquote><p>“${step.text.replace(/\.$/, '')}.”</p></blockquote><figcaption>Step ${stepWord}</figcaption></figure>
+${bodySections.replace(/<div class="step-body-section">/g, '<div>').replace(/ class="step-body-heading"/g, '')}
+      ${step.number === 4 ? `<aside class="dp-about">
         <p><a href="https://ecomm.al-anon.org/ItemDetail?CATEGORY=BOOKS&amp;iProductCode=P91" target="_blank" rel="noopener noreferrer"><em>Blueprint for Progress: 4th Step Inventory</em></a> is Al-Anon&rsquo;s workbook for taking an in-depth personal inventory.</p>
       </aside>` : ''}
-      <a class="step-return-link" href="${bp(`/months/${step.monthSlug}/`)}">Step ${stepWord} Reflections</a>
-      <a class="step-return-link" href="${bp('/guides/twelve-steps/')}">12 Steps Guide</a>
+      <p class="dp-about"><a href="${bp(`/months/${step.monthSlug}/`)}">Daily reflections on Step ${stepWord}</a><span>The ${monthLabel} readings for this Step</span></p>
+      <nav class="dp-pager" aria-label="Previous and next Step">
+        <a href="${bp(`/steps/${stepRecordSlug(prevStep)}/`)}"><span>Previous Step</span><b>Step ${prevStep.number}: ${prevStep.principle}</b></a>
+        <a class="dp-next" href="${bp(`/steps/${stepRecordSlug(nextStep)}/`)}"><span>Next Step</span><b>Step ${nextStep.number}: ${nextStep.principle}</b></a>
+      </nav>
     </article>
+    <aside class="dp-side" aria-label="The Twelve Steps">
+      <div class="dp-box dp-contents dp-ts-contents"><h2>The Twelve Steps</h2><ul>${chapters}</ul><p class="dp-side-more"><a href="${bp('/guides/twelve-steps/')}">Back to the guide</a></p></div>
+    </aside>
+  </div></section>
 `;
 
   return wrapInLayout({
@@ -505,8 +508,9 @@ ${bodySections}
     description: step.number === 1 ? 'Step One explores the effort to control another person’s drinking, the unmanageability in our own lives, and the freedom of redirecting our attention.' : step.number === 2 ? 'Step Two explores the possibility of hope, a Higher Power, and the restoration of clear perspective and sound judgment.' : step.number === 3 ? 'Step Three explores the decision to turn our will and lives over to a Higher Power, one person and one problem at a time.' : step.number === 4 ? 'Step Four explores a searching and fearless moral inventory, with honesty, balance, and support from a sponsor.' : step.number === 5 ? 'Step Five explores honest admission, finding a trusted confidant, and breaking isolation through sharing our inventory.' : step.number === 6 ? 'Step Six explores willingness to let go of character defects, trust in a Higher Power, and patience with the process of change.' : step.number === 7 ? 'Step Seven explores humility, asking a Higher Power to remove shortcomings, and practicing positive alternatives in daily life.' : step.number === 8 ? 'Step Eight explores sorting out responsibility, making a list of those harmed, and becoming willing to make amends.' : step.number === 9 ? 'Step Nine explores direct amends, discretion to avoid further harm, and the relief of taking responsibility for our part.' : step.number === 10 ? 'Step Ten explores daily inventory, prompt admission of mistakes, and continued self-awareness in recovery.' : step.number === 11 ? 'Step Eleven explores prayer, meditation, conscious contact with a Higher Power, and seeking guidance for the next right step.' : step.number === 12 ? 'Step Twelve explores spiritual awakening, carrying the message through attraction, and practicing recovery principles in daily life.' : `Explore the text and explanation of Step ${step.number} of Al-Anon's Twelve Steps.`,
     canonicalPath: `/steps/${stepRecordSlug(step)}/`,
     bodyContent,
-    bodyClass: 'page-step-detail',
-    navSection: 'reflection',
+    bodyClass: 'page-step-detail dp-only',
+    ogType: 'article',
+    navSection: 'guides',
     hasAppPanel: true,
   });
 }
