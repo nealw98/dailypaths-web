@@ -61,6 +61,7 @@ What’s Mine. What’s Theirs. What’s mine: My choices, My behavior, My bound
 What’s theirs: Their choices, Their drinking, Their recovery, Whether they accept help, Their consequences, What they think about my decisions.
 
 Letting go doesn’t leave me with nothing to do. It brings me back to what’s actually mine.
+
 ## Let go and let God
 
 Even when that distinction is clear, you may still want to check one more time, make one more call, or offer one more warning. Stepping back can feel frightening when staying involved has been your way of feeling safe.
