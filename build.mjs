@@ -454,6 +454,20 @@ if (IS_PREVIEW) for (const article of ARTICLE_PLACEHOLDERS) {
   mkdirSync(join(outDir,article.path),{recursive:true});
   writePage(join(outDir,article.path,'index.html'),renderArticlePlaceholder(article));
 }
+// Story Room pages with no template of their own (Finding Help, First Meeting and a
+// few others) get a current page shell, so they carry today's header, footer and
+// styles; applyPublished then puts the approved article into its <main>.
+for (const item of cmsItems) {
+  if (!item.path || !/^\/(articles|guides)\//.test(item.path)) continue;
+  const shellFile = join(outDir, item.path, 'index.html');
+  if (existsSync(shellFile)) continue;
+  mkdirSync(join(outDir, item.path), { recursive: true });
+  writePage(shellFile, wrapInLayout({
+    title: `${item.title || 'Daily Paths'} | Daily Paths`, description: item.summary || '',
+    canonicalPath: item.path, bodyContent: '', bodyClass: 'page-topic-detail',
+    ogType: 'article', navSection: item.path.startsWith('/guides/') ? 'guides' : 'articles',
+  }));
+}
 await applyPublished(outDir,{production:!IS_PREVIEW,origin:BASE_URL,items:cmsItems});
 // The three September 21 review manuscripts — Detachment, Finding Help and Your
 // First Al-Anon Meeting — are published from the Story Room and reviewed, so the
