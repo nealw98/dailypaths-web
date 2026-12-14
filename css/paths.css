@@ -381,3 +381,6 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 .dp-practice{border-top:1px solid var(--dp-rule);padding-top:8px}
 .dp-tease .dp-cite{font:400 14px var(--dp-sans);color:var(--dp-on-brand);margin:10px 0 0}
 .dp-preview .dp-lead-remind{font:400 24px/1.4 var(--dp-serif);color:var(--dp-brand-deep);margin:0 0 36px;padding:0 0 24px;border-bottom:1px solid var(--dp-rule)}
+.dp-tease,.dp-tease blockquote,.dp-quote blockquote{margin:0}
+.dp-tease blockquote{border:0;padding:0}
+.dp-tease .dp-cite{display:block}

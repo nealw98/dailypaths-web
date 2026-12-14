@@ -37,7 +37,7 @@ export function renderHomePage(reading, allReadings = []) {
     + (third ? `\n        <p class="dp-fade">${esc(third.length > 150 ? third.slice(0, 150).replace(/\s+\S*$/, '') + '…' : third)}</p>` : '');
   const { paragraphs: quoteParas, citation } = parseQuote(reading.quote);
   const thought = reading.thought_for_day ? plain(reading.thought_for_day) : '';
-  const quote = quoteParas.length ? `<div class="dp-tease" data-today-quote><h3>From Al-Anon literature</h3><p>${quoteParas.join(' ')}</p>${citation ? `<p class="dp-cite">${citation}</p>` : ''}</div>` : '';
+  const quote = quoteParas.length ? `<figure class="dp-tease" data-today-quote><blockquote><p>${quoted(quoteParas.join(' '))}</p></blockquote>${citation ? `<figcaption class="dp-cite">${citation}</figcaption>` : ''}</figure>` : '';
   const reminder = thought ? `<p class="dp-lead-remind" data-today-reminder>${esc(thought)}</p>` : '';
 
   const rack = STEPS.map((step, i) => {
@@ -141,6 +141,8 @@ export function renderHomePage(reading, allReadings = []) {
   });
 }
 
+// A direct quotation, shown with ordinary quotation marks (no decorative glyph).
+const quoted = t => /^[“"]/.test(t.trim()) ? t : `“${t.trim()}”`;
 const shortDate = d => String(d || '').replace(/^(\w{3})\w*/, '$1');
 
 function hubBand(title, sub) {

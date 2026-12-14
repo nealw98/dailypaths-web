@@ -197,7 +197,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   sideBoxes.push(`<div class="dp-box"><h2>New to Al-Anon?</h2><p>If someone else’s drinking is affecting your life, <a href="${bp('/guides/finding-help/')}">start here</a>.</p></div>`);
 
   const quoteBox = quoteParas.length
-    ? `<figure class="dp-quote">${quoteParas.map(p => `<p>${p}</p>`).join('')}${citation ? `<figcaption>${citation}</figcaption>` : ''}</figure>`
+    ? `<figure class="dp-quote"><blockquote>${quoteParas.map((p, i, all) => `<p>${i === 0 && !/^[“"]/.test(p.trim()) ? '“' : ''}${p}${i === all.length - 1 && !/[”"]$/.test(p.trim()) ? '”' : ''}</p>`).join('')}</blockquote>${citation ? `<figcaption>${citation}</figcaption>` : ''}</figure>`
     : '';
 
   const bodyContent = `
