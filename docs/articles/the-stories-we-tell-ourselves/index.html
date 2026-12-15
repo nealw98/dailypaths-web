@@ -6,7 +6,7 @@
   <title>The Stories We Tell Ourselves | Daily Paths</title>
   <meta name="description" content="Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. An exploration of seeing the facts and letting others help us face them.">
   <link rel="canonical" href="https://dailypaths.org/articles/the-stories-we-tell-ourselves/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="The Stories We Tell Ourselves | Daily Paths">
@@ -30,12 +30,13 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
   <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
   <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
   <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <link rel="stylesheet" href="/css/paths.css?v=1">
   <meta name="site-mode" content="production">
 
   <!-- Structured Data -->
@@ -87,65 +88,47 @@
   <meta name="twitter:image" content="https://dailypaths.org/assets/articles/honesty-hero.jpg">
   <meta name="twitter:image:alt" content="An owl looking ahead with clear, steady eyes">
 </head>
-<body class="page-topic-detail content-article">
+<body class="dp page-topic-detail content-article">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link is-active" aria-current="page">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/">Reflections</a></li>
+          <li><a href="/articles/" aria-current="page">Articles</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row is-active" aria-current="page"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row" aria-current="page">Articles</a>
+        <a href="/guides/" class="mobile-menu-row">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
 
   
   <main id="main">
-
-<nav class="collection-rail" aria-label="Breadcrumb">
-    <div class="collection-rail-inner">
-      <a href="/articles/">← Back to Articles</a>
-      <span aria-current="page">The Stories We Tell Ourselves</span>
-    </div>
-  </nav>
-
-<header class="photo-hero photo-hero--lg">
-        <img data-cms-hero="" class="photo-hero-img" src="/assets/articles/honesty-hero.webp" alt="An owl looking ahead with clear, steady eyes">
-        <div class="photo-hero-scrim"></div>
-        <div class="photo-hero-inner">
-          <p class="eyebrow eyebrow--on-dark">Article</p>
-          <h1 data-cms-title="" class="photo-hero-title photo-hero-title--theme">The Stories We Tell Ourselves</h1>
-          <p class="photo-hero-sub">Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. An exploration of seeing the facts and letting others help us face them.</p>
-        </div>
-      </header>
-
-    <article class="rd-article"><p class="story-byline">By Neal W.</p>
+  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="/articles/">Articles</a></p>
+    <h1 id="page-title" data-cms-title>The Stories We Tell Ourselves</h1>
+    <p class="dp-sub">Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. An exploration of seeing the facts and letting others help us face them.</p>
+  </div></section>
+  <section class="dp-page dp-cms"><div class="dp-wrap">
+    <div class="dp-col">
+      <figure class="dp-hero-img"><img data-cms-hero="" src="/assets/articles/honesty-hero.webp" alt="An owl looking ahead with clear, steady eyes"></figure>
+      <article class="rd-article"><p class="story-byline">By Neal W.</p>
       <p data-cms-block="b0">Someone cancels at the last minute, and we tell ourselves we didn’t want to go anyway. We cook a special dinner, and when they don’t show up, we excuse it by saying they’re busy at work. Someone’s drinking spoils another family gathering, and by morning we have an explanation for why this time was unusual.</p>
 
       <div class="prose-reading">
@@ -155,7 +138,7 @@
 <p data-cms-block="b3">That fear reaches well beyond anyone’s drinking. It can follow us into a friendship, a marriage, a meeting, or a room full of people we want to like us. The stories we tell often begin as a way to hide the truth from others. We want to look like we’ve got it together because we’re afraid to admit we’re struggling on the inside.</p>
 <h2 data-cms-block="b4" id="the-explanations-we-need-to-believe">The explanations we need to believe</h2>
 <p data-cms-block="b5">“They’ve been under a lot of pressure” may be true. But that pressure might be the consequences of their drinking. We say it to hide our disappointment. We dismiss the situation with a simple phrase that means we don’t have to explain our own experience.</p>
-<p data-cms-block="b6"><a rel="noopener noreferrer" href="/topics/powerlessness/">Seeing things as they really are</a> can be painful. We may have spent years believing things would settle down once work improved, the children were older, or the drinking stopped. There’s comfort in having a reason to wait. It postpones the question of what we would do if things stayed as they are.</p>
+<p data-cms-block="b6"><a rel="noopener noreferrer" href="/guides/surrender/">Seeing things as they really are</a> can be painful. We may have spent years believing things would settle down once work improved, the children were older, or the drinking stopped. There’s comfort in having a reason to wait. It postpones the question of what we would do if things stayed as they are.</p>
 <aside class="article-pull-quote" aria-hidden="true">“It lets us change without hating ourselves.”</aside>
 <p data-cms-block="b7">Minimization, rationalization, and justification are the tools of denial. They help us avoid seeing the truth, telling the truth, or accepting the truth. Their language is familiar enough to pass unnoticed, especially when we’re the ones speaking.</p>
       </div>
@@ -174,7 +157,7 @@
 <p>“I had to cover for them. What else could I do?”</p>
 </aside>
         <p data-cms-block="b9" class="share-prompt">“I had no choice” can be particularly comforting. It spares us from making a choice we dislike: saying no, allowing someone to be disappointed, or admitting we couldn’t manage everything. We may have been afraid of their reaction. We may also have been afraid of who we would be if we were no longer the person who always understood, always helped, always made it work.</p>
-        <blockquote class="sd-small tg-thesis"><p>An explanation doesn’t erase the impact.</p></blockquote><h2 id="when-fear-fills-in-the-blanks">When fear fills in the blanks</h2><p>The story doesn’t always comfort us. Sometimes fear supplies an explanation that hurts more than the uncertainty did.</p><p>A message gets a brief reply, and we read it several times, looking for what we did wrong. A friend spends time with someone else, and we wonder whether we’ve become a burden. Before anyone has rejected us, we’re already trying to make ourselves easier to keep around.</p><p>If we’re afraid we aren’t good enough, ordinary gaps in information can seem to confirm it. We apologize without knowing whether we’ve done anything wrong. We rehearse an argument about something the other person may never have thought. By the time we speak to them, we’ve been living inside that conversation for hours.</p><p>My first sponsor taught me to begin every difficult decision with a question: “What are the facts?” It’s a useful question when we’re certain we know what someone else is thinking, planning, or feeling.</p><p>A text goes unanswered. We feel hurt. But the fact is we don’t know why it hasn’t been answered. Keeping those things separate can be surprisingly difficult when the explanation feels so convincing. Our fear is real; the motive we’ve assigned to someone else is still a guess.</p><p>Sometimes we need more facts. There’s honesty in “I don’t know.” And one of the biggest things we don’t know is the future. We imagine that we understand all the possible outcomes of a decision. The truth, however, is that our Higher Power can create an outcome we couldn’t imagine.</p><h2 id="saying-it-where-someone-can-hear">Saying it where someone can hear</h2><p>Something I heard in a meeting about thirty years ago has stayed with me:</p><blockquote class="tg-thesis"><p>“We tell others the truth because it makes it harder to lie to ourselves.”</p></blockquote><p>There’s a difference between privately knowing we spent the weekend waiting and saying it to someone who cares about us. We hear ourselves describe the canceled plans, the checking, the excuses. We may start to add “but it wasn’t that bad” and realize how much work that little phrase is doing.</p><p>A sponsor remembers what we said last week, before we found a more comfortable way to explain it. Someone in a meeting describes making the same excuses, and we recognize our own reasoning before we have time to defend it. The recognition can be embarrassing. It can also be a relief to hear from someone who has thought the same thing or done the same thing.</p><p>We often find help in that shared experience. The person who has been through something similar may see a pattern more clearly because they’re no longer in the middle of it. They help us see through our story, just as they had to see through theirs.</p><h2 id="what-we-already-know">What we already know</h2><p>More information won’t always resolve the part that hurts. We may never know exactly why someone keeps breaking a promise. We may know quite clearly that we no longer trust it.</p><blockquote class="tg-thesis"><p>You don’t have to know what someone is thinking to acknowledge how their behavior affects you.</p></blockquote><p>That acknowledgment can expose another story: if we understand them well enough, choose the right words, or become patient enough, we can make the relationship turn out the way we need it to. As long as the answer lies in something we haven’t tried yet, we can keep believing we control the outcome.</p><p>Accepting our <a rel="noopener noreferrer" href="/topics/powerlessness/">powerlessness</a> means facing the possibility that our best effort won’t change another person. There can be grief in that. We may have loved them, helped them, and done everything we knew how to do. We may still need <a rel="noopener noreferrer" href="/topics/boundaries/">boundaries</a> we hoped would never be necessary.</p><h2 id="when-you-catch-yourself-telling-a-story">When you catch yourself telling a story</h2><li><strong>Stop mind-reading.</strong> We can see what someone does and hear what they say. We can’t know what they’re thinking or feeling without asking—and sometimes we still won’t know.</li><li><strong>Don’t argue with someone who isn’t there.</strong> An imagined conversation lets us supply both sides. We can work ourselves into anger or hurt over words the other person hasn’t said.</li><li><strong>Put away the crystal ball.</strong> We tell stories about the future to explain or justify what we’re doing now. We can prepare for what might happen without telling ourselves we know what will.</li><li><strong>Look at the facts.</strong> What do we know is true, and what do we only think is true? If we need more information, we can ask instead of filling in the blanks.</li><li><strong>Say the story out loud.</strong> Tell a sponsor or someone we trust what happened and what we’ve made it mean. Someone who’s been there may recognize the fear or excuse we can’t yet see.</li><li><strong>Face the fear and tell the truth.</strong> “I felt hurt.” “I’m afraid you’ll reject me.” “I’ve been pretending this doesn’t bother me.” With someone we trust, that honesty may bring the love and understanding we were afraid to ask for.</li><li><strong>Let the truth change what we do.</strong> Once we recognize what’s happening, we can stop making the excuse, have the real conversation, or follow through on a boundary. We don’t have to control the other person’s response to be honest about our own lives.</li><p>We’ll never be perfect. We’ll still make assumptions and find excuses. We can admit we’ve been wrong without making it proof that we’re not enough. Learning to recognize the stories we tell takes time, and we’ll sometimes need someone else to help us see them. Each time we become willing to look again and tell the truth, we’re practicing recovery.</p>
+        <blockquote class="sd-small tg-thesis"><p>An explanation doesn’t erase the impact.</p></blockquote><h2 id="when-fear-fills-in-the-blanks">When fear fills in the blanks</h2><p>The story doesn’t always comfort us. Sometimes fear supplies an explanation that hurts more than the uncertainty did.</p><p>A message gets a brief reply, and we read it several times, looking for what we did wrong. A friend spends time with someone else, and we wonder whether we’ve become a burden. Before anyone has rejected us, we’re already trying to make ourselves easier to keep around.</p><p>If we’re afraid we aren’t good enough, ordinary gaps in information can seem to confirm it. We apologize without knowing whether we’ve done anything wrong. We rehearse an argument about something the other person may never have thought. By the time we speak to them, we’ve been living inside that conversation for hours.</p><p>My first sponsor taught me to begin every difficult decision with a question: “What are the facts?” It’s a useful question when we’re certain we know what someone else is thinking, planning, or feeling.</p><p>A text goes unanswered. We feel hurt. But the fact is we don’t know why it hasn’t been answered. Keeping those things separate can be surprisingly difficult when the explanation feels so convincing. Our fear is real; the motive we’ve assigned to someone else is still a guess.</p><p>Sometimes we need more facts. There’s honesty in “I don’t know.” And one of the biggest things we don’t know is the future. We imagine that we understand all the possible outcomes of a decision. The truth, however, is that our Higher Power can create an outcome we couldn’t imagine.</p><h2 id="saying-it-where-someone-can-hear">Saying it where someone can hear</h2><p>Something I heard in a meeting about thirty years ago has stayed with me:</p><blockquote class="tg-thesis"><p>“We tell others the truth because it makes it harder to lie to ourselves.”</p></blockquote><p>There’s a difference between privately knowing we spent the weekend waiting and saying it to someone who cares about us. We hear ourselves describe the canceled plans, the checking, the excuses. We may start to add “but it wasn’t that bad” and realize how much work that little phrase is doing.</p><p>A sponsor remembers what we said last week, before we found a more comfortable way to explain it. Someone in a meeting describes making the same excuses, and we recognize our own reasoning before we have time to defend it. The recognition can be embarrassing. It can also be a relief to hear from someone who has thought the same thing or done the same thing.</p><p>We often find help in that shared experience. The person who has been through something similar may see a pattern more clearly because they’re no longer in the middle of it. They help us see through our story, just as they had to see through theirs.</p><h2 id="what-we-already-know">What we already know</h2><p>More information won’t always resolve the part that hurts. We may never know exactly why someone keeps breaking a promise. We may know quite clearly that we no longer trust it.</p><blockquote class="tg-thesis"><p>You don’t have to know what someone is thinking to acknowledge how their behavior affects you.</p></blockquote><p>That acknowledgment can expose another story: if we understand them well enough, choose the right words, or become patient enough, we can make the relationship turn out the way we need it to. As long as the answer lies in something we haven’t tried yet, we can keep believing we control the outcome.</p><p>Accepting our <a rel="noopener noreferrer" href="/guides/surrender/">powerlessness</a> means facing the possibility that our best effort won’t change another person. There can be grief in that. We may have loved them, helped them, and done everything we knew how to do. We may still need <a rel="noopener noreferrer" href="/guides/boundaries/">boundaries</a> we hoped would never be necessary.</p><h2 id="when-you-catch-yourself-telling-a-story">When you catch yourself telling a story</h2><li><strong>Stop mind-reading.</strong> We can see what someone does and hear what they say. We can’t know what they’re thinking or feeling without asking—and sometimes we still won’t know.</li><li><strong>Don’t argue with someone who isn’t there.</strong> An imagined conversation lets us supply both sides. We can work ourselves into anger or hurt over words the other person hasn’t said.</li><li><strong>Put away the crystal ball.</strong> We tell stories about the future to explain or justify what we’re doing now. We can prepare for what might happen without telling ourselves we know what will.</li><li><strong>Look at the facts.</strong> What do we know is true, and what do we only think is true? If we need more information, we can ask instead of filling in the blanks.</li><li><strong>Say the story out loud.</strong> Tell a sponsor or someone we trust what happened and what we’ve made it mean. Someone who’s been there may recognize the fear or excuse we can’t yet see.</li><li><strong>Face the fear and tell the truth.</strong> “I felt hurt.” “I’m afraid you’ll reject me.” “I’ve been pretending this doesn’t bother me.” With someone we trust, that honesty may bring the love and understanding we were afraid to ask for.</li><li><strong>Let the truth change what we do.</strong> Once we recognize what’s happening, we can stop making the excuse, have the real conversation, or follow through on a boundary. We don’t have to control the other person’s response to be honest about our own lives.</li><p>We’ll never be perfect. We’ll still make assumptions and find excuses. We can admit we’ve been wrong without making it proof that we’re not enough. Learning to recognize the stories we tell takes time, and we’ll sometimes need someone else to help us see them. Each time we become willing to look again and tell the truth, we’re practicing recovery.</p>
       </div>
     <style>
 .rd-article :is(.tg-thesis,.article-pull-quote,.surrender-pullquote,.pull-quote),.rd-article .prose-reading blockquote,.story-preview blockquote{
@@ -198,230 +181,54 @@
 .rd-article .dp-text-panel a:focus-visible,.story-preview .dp-text-panel a:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
 .rd-article :is(h2,h3,h4),.story-preview :is(h2,h3,h4){scroll-margin-top:100px;}
 </style></article>
+    </div>
+    <aside class="dp-side" aria-label="Go deeper">
+        <div class="dp-box"><h2>Guides for this</h2><ul><li><a href="/guides/surrender/">Surrender</a><span>Letting go of control over someone else’s drinking</span></li><li><a href="/guides/detachment-with-love/">Detachment with Love</a><span>Caring without taking over</span></li></ul></div>
+        <div class="dp-box"><h2>Readings on honesty &amp; self-awareness</h2><ul><li><a href="/april-13-best-friends-and-worst-enemies/">Best Friends and Worst Enemies</a><span>April 13</span></li><li><a href="/april-1-both-sides-of-myself/">Both Sides of Myself</a><span>April 1</span></li><li><a href="/may-5-stripping-away-excuses/">Stripping Away Excuses</a><span>May 5</span></li><li><a href="/march-13-my-way/">My Way</a><span>March 13</span></li><li><a href="/january-10-well-meaning-efforts/">Well-Meaning Efforts</a><span>January 10</span></li></ul></div>
+    </aside>
+  </div></section>
+  <section class="dp-related" aria-labelledby="more-readings"><div class="dp-wrap"><h2 id="more-readings">More daily reflections on honesty &amp; self-awareness</h2><div class="dp-cards"><a href="/july-18-catching-myself/"><span class="dp-d">July 18</span><span class="dp-t">Catching Myself</span></a><a href="/october-7-the-emergency-brake/"><span class="dp-d">October 7</span><span class="dp-t">The Emergency Brake</span></a><a href="/december-5-what-i-almost-missed/"><span class="dp-d">December 5</span><span class="dp-t">What I Almost Missed</span></a><a href="/december-16-becoming-aware/"><span class="dp-d">December 16</span><span class="dp-t">Becoming Aware</span></a><a href="/january-12-paths-to-recovery/"><span class="dp-d">January 12</span><span class="dp-t">Paths to Recovery</span></a><a href="/march-14-examining-my-beliefs/"><span class="dp-d">March 14</span><span class="dp-t">Examining My Beliefs</span></a></div></div></section>
+  
+</main>
 
-    <section class="wrap section--lg" id="readings">
-      <h2 class="section-title">Featured Reflections</h2>
-      <p class="section-desc" style="margin-bottom:22px">5 hand-picked readings on honesty &amp; self-awareness.</p>
-      <div class="featured-grid">
-          <a href="/april-13-best-friends-and-worst-enemies/" class="reading-card reading-card--outlined">
-            <span class="featured-card-meta">Top rated · April 13</span>
-            <span class="featured-card-title">Best Friends and Worst Enemies</span>
-          </a>
-          <a href="/april-1-both-sides-of-myself/" class="reading-card reading-card--outlined">
-            <span class="featured-card-meta">Top rated · April 1</span>
-            <span class="featured-card-title">Both Sides of Myself</span>
-          </a>
-          <a href="/may-5-stripping-away-excuses/" class="reading-card reading-card--outlined">
-            <span class="featured-card-meta">Top rated · May 5</span>
-            <span class="featured-card-title">Stripping Away Excuses</span>
-          </a>
-          <a href="/march-13-my-way/" class="reading-card reading-card--outlined">
-            <span class="featured-card-meta">Top rated · March 13</span>
-            <span class="featured-card-title">My Way</span>
-          </a>
-          <a href="/january-10-well-meaning-efforts/" class="reading-card reading-card--outlined">
-            <span class="featured-card-meta">Top rated · January 10</span>
-            <span class="featured-card-title">Well-Meaning Efforts</span>
-          </a>
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
       </div>
-    </section>
-
-    <section class="wrap section--lg">
-      <h2 class="section-title">Daily Reflections on Honesty &amp; Self-Awareness</h2>
-      <p class="section-desc" style="margin-bottom:20px">20 additional readings explore this theme.</p>
-      <div class="theme-groups">
-
-        <div>
-          <div class="group-head">
-            <span class="group-head-label">Awareness</span>
-            <span class="group-head-rule"></span>
-          </div>
-          <div class="reading-grid--tight">
-<a href="/july-18-catching-myself/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">July 18</span>
-                <span class="reading-card-title">Catching Myself</span>
-              </a>
-<a href="/october-7-the-emergency-brake/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">October 7</span>
-                <span class="reading-card-title">The Emergency Brake</span>
-              </a>
-<a href="/december-5-what-i-almost-missed/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">December 5</span>
-                <span class="reading-card-title">What I Almost Missed</span>
-              </a>
-<a href="/december-16-becoming-aware/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">December 16</span>
-                <span class="reading-card-title">Becoming Aware</span>
-              </a>
-          </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
         </div>
-
-        <div>
-          <div class="group-head">
-            <span class="group-head-label">Clarity</span>
-            <span class="group-head-rule"></span>
-          </div>
-          <div class="reading-grid--tight">
-<a href="/january-12-paths-to-recovery/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">January 12</span>
-                <span class="reading-card-title">Paths to Recovery</span>
-              </a>
-          </div>
-        </div>
-
-        <div>
-          <div class="group-head">
-            <span class="group-head-label">Honesty</span>
-            <span class="group-head-rule"></span>
-          </div>
-          <div class="reading-grid--tight">
-<a href="/march-14-examining-my-beliefs/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">March 14</span>
-                <span class="reading-card-title">Examining My Beliefs</span>
-              </a>
-<a href="/may-19-healing-the-hidden-self/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">May 19</span>
-                <span class="reading-card-title">Healing the Hidden Self</span>
-              </a>
-<a href="/may-22-nothing-hidden-from-god/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">May 22</span>
-                <span class="reading-card-title">Nothing Hidden From God</span>
-              </a>
-<a href="/june-2-the-key-principle/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">June 2</span>
-                <span class="reading-card-title">The Key Principle</span>
-              </a>
-<a href="/june-4-saying-versus-being/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">June 4</span>
-                <span class="reading-card-title">Saying Versus Being</span>
-              </a>
-<a href="/july-5-learning-from-the-humble/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">July 5</span>
-                <span class="reading-card-title">Learning From the Humble</span>
-              </a>
-<a href="/august-16-justified-but-harmful/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">August 16</span>
-                <span class="reading-card-title">Justified But Harmful</span>
-              </a>
-<a href="/september-11-the-trap-of-self-spared-discomfort/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">September 11</span>
-                <span class="reading-card-title">The Trap of Self-Spared Discomfort</span>
-              </a>
-<a href="/october-31-afraid-i-did-it-wrong/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">October 31</span>
-                <span class="reading-card-title">Afraid I Did It Wrong</span>
-              </a>
-          </div>
-        </div>
-
-        <div>
-          <div class="group-head">
-            <span class="group-head-label">Integrity</span>
-            <span class="group-head-rule"></span>
-          </div>
-          <div class="reading-grid--tight">
-<a href="/february-25-obedience-to-the-unenforceable/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">February 25</span>
-                <span class="reading-card-title">Obedience to the Unenforceable</span>
-              </a>
-<a href="/august-1-from-indictment-to-invitation/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">August 1</span>
-                <span class="reading-card-title">From Indictment To Invitation</span>
-              </a>
-<a href="/september-6-more-than-sorry/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">September 6</span>
-                <span class="reading-card-title">More Than Sorry</span>
-              </a>
-<a href="/october-21-the-end-of-justification/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">October 21</span>
-                <span class="reading-card-title">The End of Justification</span>
-              </a>
-          </div>
-        </div>
-
-        <div>
-          <div class="group-head">
-            <span class="group-head-label">Self-awareness</span>
-            <span class="group-head-rule"></span>
-          </div>
-          <div class="reading-grid--tight">
-<a href="/december-23-studying-my-reactions/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">December 23</span>
-                <span class="reading-card-title">Studying My Reactions</span>
-              </a>
-          </div>
-        </div>
-
-        <div>
-          <div class="group-head">
-            <span class="group-head-label">Truth</span>
-            <span class="group-head-rule"></span>
-          </div>
-          <div class="reading-grid--tight">
-<a href="/january-14-accepting-the-truth/" class="reading-card reading-card--tinted">
-                <span class="reading-card-date">January 14</span>
-                <span class="reading-card-title">Accepting the Truth</span>
-              </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sd-app" id="get-the-app" aria-label="The Daily Paths app">
-    <img class="sd-app-background" src="/assets/articles/soft-daylight-journal.webp" alt="" width="1672" height="941" loading="lazy">
-    <div class="sd-app-inner sd-wrap">
-      <div class="sd-phone"><img src="/assets/Screenshots/today-actual.webp" alt="The actual Daily Paths app: today’s reflection, journal, and daily tools" width="944" height="2048" loading="lazy"></div>
-      <div class="sd-app-copy"><p class="sd-kicker">The Daily Paths app</p><h2>Make room for yourself, <br><em>every day.</em></h2><p>A daily reflection. A place for your thoughts. Small ways to bring the focus back to you.</p><div class="store-badges">
-          <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download Al-Anon Daily Paths on the App Store" class="store-badge store-badge--ios" width="120" height="40" loading="lazy">
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get Al-Anon Daily Paths on Google Play" class="store-badge store-badge--play" width="154" height="60" loading="lazy">
-          </a>
-        </div></div>
     </div>
   </section>
-  </main>
-
   <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
-      <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
-">
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+      </div>
+      <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE">
         <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
         <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
       <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
-    </div>
+    </div></div>
   </section>
 
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to Al-Anon</a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with Al-Anon Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 

@@ -6,7 +6,7 @@
   <title>Building Belief – Al-Anon Daily Reflection for August 12 | Daily Paths</title>
   <meta name="description" content="Building Belief: I've been stuck on my Step Eight list for weeks because I'm terrified of what happens next. What if I make amends and my brother rejects me? What if...">
   <link rel="canonical" href="https://dailypaths.org/august-12-building-belief/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Building Belief – Al-Anon Daily Reflection for August 12 | Daily Paths">
@@ -30,12 +30,11 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
-  <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
-  <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
-  <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
+  
+  <link rel="stylesheet" href="/css/paths.css?v=1">
   <meta name="site-mode" content="production">
 
   <!-- Structured Data -->
@@ -125,40 +124,32 @@
 
 <link rel="stylesheet" href="/css/inserts.css?v=20260924">
 </head>
-<body class="page-reading">
+<body class="dp page-reading dp-only">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link is-active" aria-current="page">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/" aria-current="page">Reflections</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row is-active" aria-current="page"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row" aria-current="page">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row">Articles</a>
+        <a href="/guides/" class="mobile-menu-row">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
@@ -166,160 +157,93 @@
   
   <main id="main">
 
-    <article class="rd-article">
-      <header class="rd-heading" style="margin-bottom:28px">
-        <p class="eyebrow" style="margin:0 0 14px">Al-Anon daily reflection &middot; <time datetime="2026-08-12">August 12</time></p>
-        <h1 style="margin:0; font:var(--type-reflection); letter-spacing:-.4px">Building Belief</h1>
-      </header>
-      <div class="pill-row rd-pills">
-        <a href="/months/august/" class="pill">Step Eight</a>
-      </div>
+  <section class="dp-band" aria-labelledby="reading-title">
+    <div class="dp-wrap">
+      <p class="dp-running"><span><a href="/months/august/">Step Eight</a>&nbsp; August</span><span>Day 12 of 31</span></p>
+      <nav aria-label="Readings this month"><ol class="dp-days"><li><a href="/august-1-from-indictment-to-invitation/" aria-label="August 1: From Indictment To Invitation">1</a></li><li><a href="/august-2-the-fresh-starting-point/" aria-label="August 2: The Fresh Starting Point">2</a></li><li><a href="/august-3-already-have-a-list/" aria-label="August 3: Already Have a List">3</a></li><li><a href="/august-4-best-served-by-forgiving/" aria-label="August 4: Best Served by Forgiving">4</a></li><li><a href="/august-5-the-endless-list/" aria-label="August 5: The Endless List">5</a></li><li><a href="/august-6-the-second-part/" aria-label="August 6: The Second Part">6</a></li><li><a href="/august-7-take-action-and-try/" aria-label="August 7: Take Action and Try">7</a></li><li><a href="/august-8-how-do-we-acquire-willingness/" aria-label="August 8: How Do We Acquire Willingness">8</a></li><li><a href="/august-9-let-go-and-let-god/" aria-label="August 9: Let Go and Let God">9</a></li><li><a href="/august-10-without-dumping-the-garbage/" aria-label="August 10: Without Dumping the Garbage">10</a></li><li><a href="/august-11-dumping-the-garbage/" aria-label="August 11: Dumping the Garbage">11</a></li><li><a href="/august-12-building-belief/" aria-label="August 12: Building Belief" aria-current="page">12</a></li><li><a href="/august-13-the-yes-category/" aria-label="August 13: The Yes Category">13</a></li><li><a href="/august-14-only-i-can-unlock/" aria-label="August 14: Only I Can Unlock">14</a></li><li><a href="/august-15-help-to-move-on/" aria-label="August 15: Help to Move On">15</a></li><li><a href="/august-16-justified-but-harmful/" aria-label="August 16: Justified But Harmful">16</a></li><li><a href="/august-17-expecting-too-much/" aria-label="August 17: Expecting Too Much">17</a></li><li><a href="/august-18-not-their-inventory/" aria-label="August 18: Not Their Inventory">18</a></li><li><a href="/august-19-taking-responsibility-gradually/" aria-label="August 19: Taking Responsibility Gradually">19</a></li><li><a href="/august-20-equal-height-steps/" aria-label="August 20: Equal Height Steps">20</a></li><li><a href="/august-21-look-before-you-leap/" aria-label="August 21: Look Before You Leap">21</a></li><li><a href="/august-22-think-instead-of-leap/" aria-label="August 22: Think Instead of Leap">22</a></li><li><a href="/august-23-freedom-to-acknowledge/" aria-label="August 23: Freedom to Acknowledge">23</a></li><li><a href="/august-24-i-had-harmed-myself/" aria-label="August 24: I Had Harmed Myself">24</a></li><li><a href="/august-25-god-on-the-list/" aria-label="August 25: God on the List">25</a></li><li><a href="/august-26-i-will-reap-benefits/" aria-label="August 26: I Will Reap Benefits">26</a></li><li><a href="/august-27-the-intimacy-of-being-peers/" aria-label="August 27: The Intimacy of Being Peers">27</a></li><li><a href="/august-28-many-forms/" aria-label="August 28: Many Forms">28</a></li><li><a href="/august-29-nonprofessional-strength/" aria-label="August 29: Nonprofessional Strength">29</a></li><li><a href="/august-30-growth-requires-delegation/" aria-label="August 30: Growth Requires Delegation">30</a></li><li><a href="/august-31-choose-and-allow/" aria-label="August 31: Choose and Allow">31</a></li></ol></nav>
+      <p class="dp-band-date"><strong>Al-Anon daily reflection, <time datetime="2026-08-12">August 12</time></strong> &nbsp;|&nbsp; <a href="/months/august/">Step Eight</a></p>
+      <h1 id="reading-title">Building Belief</h1>
+    </div>
+  </section>
 
-      <div class="quote-panel rd-quote">
-            <figure class="quote-block">
-            <span class="quote-block-glyph" aria-hidden="true">&ldquo;</span>
-            <div class="quote-block-body">
-              <blockquote class="quote-block-text"><p style="margin:0 0 10px">Wanting to carry a lighter load, we begin building a belief that this action Step will be spiritually guided.</p></blockquote>
-              <figcaption class="quote-block-attr">Paths to Recovery, p. 82</figcaption>
-            </div>
-          </figure>
-          </div>
-
-      <div class="prose-reading rd-body">
+  <section class="dp-page">
+    <div class="dp-wrap">
+      <article class="dp-col rd-article">
+        <figure class="dp-quote"><blockquote><p>“Wanting to carry a lighter load, we begin building a belief that this action Step will be spiritually guided.”</p></blockquote><figcaption>Paths to Recovery, p. 82</figcaption></figure>
+        <div class="dp-prose rd-body">
         
         <p>I've been stuck on my Step Eight list for weeks because I'm terrified of what happens next. What if I make amends and my brother rejects me? What if bringing up the past makes things worse with my daughter? What if I clean up my side of the street but nothing changes? The fear of outcomes has paralyzed me.
 But my fear is really about control. I'm trying to predict and manage how people will respond, as if I'm in charge of their reactions. That's playing God. My job is to make the amends. Their job is to respond however they need to. And God's job is to guide both of us through it—whatever that looks like.
 Trusting spiritual guidance means trusting the outcome even if it's not what I want. Maybe my brother won't forgive me, and that's his path. Maybe my daughter needs to stay angry a while longer, and that's her healing. I'm not responsible for fixing their response. I'm responsible for cleaning up my part and trusting God with everything else—the good outcomes and the hard ones.</p>
-      </div>
-
-      <section class="rd-practice" aria-labelledby="practice-heading">
-        <h2 class="eyebrow" id="practice-heading">Practice</h2>
-        <div class="prose-reading"><p>When fear of outcomes stops me from taking action on my amends list, I can pause and ask: Am I trying to control their response? Today I'll write one name on my list and pray: "God, guide me in making this amend and guide them in receiving it—however that needs to unfold."</p></div>
-      </section>
-
-      <div class="panel-seafoam reminder-panel">
-        <p class="reminder-label">Today&rsquo;s Reminder</p>
-        <p class="reminder-text">Belief builds through action not before action.</p>
-      </div>
-
-      <nav class="prevnext" aria-label="Previous and next reading">
-        <a href="/august-11-dumping-the-garbage/" class="card-elevated prevnext-card">
-          <span class="prevnext-label">&larr; Previous</span>
-          <span class="prevnext-title">Dumping the Garbage</span>
-        </a>
-        <a href="/august-13-the-yes-category/" class="card-elevated prevnext-card prevnext-card--next">
-          <span class="prevnext-label">Next &rarr;</span>
-          <span class="prevnext-title">The Yes Category</span>
-        </a>
-      </nav>
-
-      <p class="rd-calendar-link">
-        <button type="button" class="rd-calendar-trigger" data-calendar-trigger data-reading-month="7" data-reading-day="12">Browse the reading calendar</button>
-      </p>
-    </article>
-
-
-    <section class="wrap wrap--article section--lg kr-section" aria-labelledby="keep-reading-heading">
-      <h2 class="section-title" id="keep-reading-heading">More on acceptance</h2>
-      <div class="kr-grid">
-          <a href="/march-23-the-acceptance-steps/" class="kr-card">
-            <span class="kr-card-date">March 23</span>
-            <span class="kr-card-title">The Acceptance Steps</span>
-            <span class="kr-card-teaser">Acceptance didn't end my fight. It pointed me toward the right one.</span>
-            <span class="kr-card-cta">Read</span>
-          </a>
-          <a href="/january-14-accepting-the-truth/" class="kr-card">
-            <span class="kr-card-date">January 14</span>
-            <span class="kr-card-title">Accepting the Truth</span>
-            <span class="kr-card-teaser">True freedom begins with acceptance.</span>
-            <span class="kr-card-cta">Read</span>
-          </a>
-          <a href="/august-17-expecting-too-much/" class="kr-card">
-            <span class="kr-card-date">August 17</span>
-            <span class="kr-card-title">Expecting Too Much</span>
-            <span class="kr-card-teaser">My expectations created my resentment not their behavior.</span>
-            <span class="kr-card-cta">Read</span>
-          </a>
-      </div>
-    </section>
-
-    <section class="wrap wrap--article deeper-section" aria-labelledby="go-deeper-heading">
-      <p class="section-title" id="go-deeper-heading">Explore further</p>
-      <div class="deeper-grid">
-        <a href="/guides/surrender/" class="deeper-card">
-          <span class="deeper-card-type">Guide</span>
-          <span class="deeper-card-title">Surrender</span>
-          <span class="deeper-card-line">A practical guide to surrendering control over someone else’s drinking: understand powerlessness and unmanageability, recognize what dropping the rope looks like, and decide what remains yours to do.</span>
-          <span class="deeper-card-cta">Read the guide</span>
-        </a>
-        <a href="/months/august/" class="deeper-card">
-          <span class="deeper-card-type">Reflections</span>
-          <span class="deeper-card-title">Step Eight: Willingness</span>
-          <span class="deeper-card-line">Becoming willing to make things right. Read every August reflection on this Step.</span>
-          <span class="deeper-card-cta">Explore the collection</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="wrap wrap--article rd-attribution">
-      <p class="fine-print">Written by people with lived experience of someone else&rsquo;s drinking who practice the Twelve Step program of recovery. Published by Daily Growth, LLC.</p>
+        </div>
+        <div class="dp-call"><h2>Thought for the Day</h2><p>Belief builds through action not before action.</p></div>
+        <section class="dp-prose dp-practice" aria-labelledby="practice-heading">
+          <h2 id="practice-heading">Practice</h2>
+          <p>When fear of outcomes stops me from taking action on my amends list, I can pause and ask: Am I trying to control their response? Today I'll write one name on my list and pray: "God, guide me in making this amend and guide them in receiving it—however that needs to unfold."</p>
+        </section>
+        <nav class="dp-pager" aria-label="Previous and next reading">
+          <a href="/august-11-dumping-the-garbage/"><span>Previous, August 11</span><b>Dumping the Garbage</b></a>
+          <a class="dp-next" href="/august-13-the-yes-category/"><span>Next, August 13</span><b>The Yes Category</b></a>
+        </nav>
+        <p class="dp-after"><button type="button" data-calendar-trigger data-reading-month="7" data-reading-day="12">Reading calendar</button></p>
+        <p class="dp-fine">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery. Published by Daily Growth, LLC.</p>
+      </article>
+      <aside class="dp-side" aria-label="Related to this reading">
+        <div class="dp-box"><h2>This reading’s Step</h2><a class="dp-big" href="/months/august/">Step Eight: Willingness</a><p>Becoming willing to make things right. Read every August reflection on this Step.</p></div>
+      </aside>
     </div>
+  </section>
 
-    <section class="sd-app" id="get-the-app" aria-label="The Daily Paths app">
-    <img class="sd-app-background" src="/assets/articles/soft-daylight-journal.webp" alt="" width="1672" height="941" loading="lazy">
-    <div class="sd-app-inner sd-wrap">
-      <div class="sd-phone"><img src="/assets/Screenshots/today-actual.webp" alt="The actual Daily Paths app: today’s reflection, journal, and daily tools" width="944" height="2048" loading="lazy"></div>
-      <div class="sd-app-copy"><p class="sd-kicker">The Daily Paths app</p><p class="sd-app-heading">Make room for yourself, <br><em>every day.</em></p><p>A daily reflection. A place for your thoughts. Small ways to bring the focus back to you.</p><div class="store-badges">
-          <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download Al-Anon Daily Paths on the App Store" class="store-badge store-badge--ios" width="120" height="40" loading="lazy">
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get Al-Anon Daily Paths on Google Play" class="store-badge store-badge--play" width="154" height="60" loading="lazy">
-          </a>
-        </div></div>
+  <section class="dp-related" aria-labelledby="keep-reading-heading">
+    <div class="dp-wrap">
+      <h2 id="keep-reading-heading">More on faith</h2>
+      <div class="dp-cards">
+          <a href="/march-22-belief-in-help/"><span class="dp-d">March 22</span><span class="dp-t">Belief in Help</span><span class="dp-x">God's help doesn't look like rescue. It looks like being able to handle what I thought would destroy me.</span></a>
+          <a href="/february-22-praying-for-restoration/"><span class="dp-d">February 22</span><span class="dp-t">Praying for Restoration</span><span class="dp-x">Praying for restoration redirects me from problem to solution.</span></a>
+          <a href="/july-15-the-holy-pause/"><span class="dp-d">July 15</span><span class="dp-t">The Holy Pause</span><span class="dp-x">The gap between their action and my reaction is where God enters—that holy pause is my power.</span></a>
+      </div>
     </div>
   </section>
   </main>
 
-  <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
-      <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
-">
-        <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
-        <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
-      </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
-      <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
+      </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
+        </div>
     </div>
   </section>
-
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
+  <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
       </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+      <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE">
+        <label class="sr-only" for="site-newsletter-email">Your email address</label>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
+        <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
+    </div></div>
+  </section>
+
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to Al-Anon</a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with Al-Anon Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 

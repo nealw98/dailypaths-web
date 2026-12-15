@@ -6,7 +6,7 @@
   <title>Step Twelve: Service — Daily Reflections | Daily Paths</title>
   <meta name="description" content="Daily reflections on Step Twelve, Service. Carrying recovery forward through service.">
   <link rel="canonical" href="https://dailypaths.org/months/december/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Step Twelve: Service — Daily Reflections | Daily Paths">
@@ -30,12 +30,11 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
-  <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
-  <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
-  <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
+  
+  <link rel="stylesheet" href="/css/paths.css?v=1">
   <meta name="site-mode" content="production">
 
   
@@ -99,40 +98,32 @@
 }
   </script>
 </head>
-<body class="page-month-archive">
+<body class="dp page-month-archive dp-only">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/" aria-current="page">Reflections</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row" aria-current="page">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row">Articles</a>
+        <a href="/guides/" class="mobile-menu-row">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
@@ -140,110 +131,94 @@
   
   <main id="main">
 
-    <div class="wrap section--md">
-      <!-- Back to reflection collections -->
-      <nav class="ma-back-nav">
-        <a href="/reflections/" class="ma-back-link">&larr; All reflection collections</a>
+  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="/reflections/">Reflections</a></p>
+    <h1 id="page-title">Step Twelve: Service</h1>
+    <p class="dp-sub">Daily reflections for December.</p>
+  </div></section>
+  <section class="dp-page"><div class="dp-wrap">
+    <div class="dp-col dp-prose">
+      <figure class="dp-quote"><blockquote><p>“Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs.”</p></blockquote><figcaption>Step Twelve</figcaption></figure>
+      <p>Having worked the previous eleven Steps, we arrive at the culmination and ongoing practice of the Al-Anon program. Step Twelve states that <strong>"Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs"</strong>.</p>
+      <p class="dp-about"><a href="/steps/al-anon-step-12-service/">About Step Twelve</a><span>The essay on this Step, from the Twelve Steps guide</span></p>
+      <h2>Readings on Step Twelve</h2>
+      <ul class="dp-list">
+        <li><a href="/december-1-the-program-summed-up/"><span>December 1</span><b>The Program Summed Up</b></a></li>
+        <li><a href="/december-2-the-crash-that-woke-me/"><span>December 2</span><b>The Crash That Woke Me</b></a></li>
+        <li><a href="/december-3-keeping-by-giving/"><span>December 3</span><b>Keeping by Giving</b></a></li>
+        <li><a href="/december-4-the-flower-opening/"><span>December 4</span><b>The Flower Opening</b></a></li>
+        <li><a href="/december-5-what-i-almost-missed/"><span>December 5</span><b>What I Almost Missed</b></a></li>
+        <li><a href="/december-6-from-obsession-to-peace/"><span>December 6</span><b>From Obsession to Peace</b></a></li>
+        <li><a href="/december-7-the-satisfaction-of-sharing/"><span>December 7</span><b>The Satisfaction of Sharing</b></a></li>
+        <li><a href="/december-8-supporting-my-own-recovery/"><span>December 8</span><b>Supporting My Own Recovery</b></a></li>
+        <li><a href="/december-9-challenged-to-continue/"><span>December 9</span><b>Challenged to Continue</b></a></li>
+        <li><a href="/december-10-the-balance-of-service/"><span>December 10</span><b>The Balance of Service</b></a></li>
+        <li><a href="/december-11-share-and-let-go/"><span>December 11</span><b>Share and Let Go</b></a></li>
+        <li><a href="/december-12-being-the-message/"><span>December 12</span><b>Being the Message</b></a></li>
+        <li><a href="/december-13-beyond-the-meetings/"><span>December 13</span><b>Beyond the Meetings</b></a></li>
+        <li><a href="/december-14-life-still-happens/"><span>December 14</span><b>Life Still Happens</b></a></li>
+        <li><a href="/december-15-a-way-of-life-like-no-other/"><span>December 15</span><b>A Way of Life Like No Other</b></a></li>
+        <li><a href="/december-16-becoming-aware/"><span>December 16</span><b>Becoming Aware</b></a></li>
+        <li><a href="/december-17-learning-to-trust/"><span>December 17</span><b>Learning to Trust</b></a></li>
+        <li><a href="/december-18-the-order-of-love/"><span>December 18</span><b>The Order of Love</b></a></li>
+        <li><a href="/december-19-the-question-that-changed-everything/"><span>December 19</span><b>The Question That Changed Everything</b></a></li>
+        <li><a href="/december-20-the-miracle-of-letting-go/"><span>December 20</span><b>The Miracle of Letting Go</b></a></li>
+        <li><a href="/december-21-the-trap-of-hyped-up/"><span>December 21</span><b>The Trap of Hyped Up</b></a></li>
+        <li><a href="/december-22-the-door-to-miracles/"><span>December 22</span><b>The Door to Miracles</b></a></li>
+        <li><a href="/december-23-studying-my-reactions/"><span>December 23</span><b>Studying My Reactions</b></a></li>
+        <li><a href="/december-24-their-truth-my-truth/"><span>December 24</span><b>Their Truth, My Truth</b></a></li>
+        <li><a href="/december-25-the-joy-of-giving/"><span>December 25</span><b>The Joy of Giving</b></a></li>
+      </ul>
+      <nav class="dp-pager" aria-label="Other Steps">
+        <a href="/months/november/"><span>Previous Step</span><b>Step Eleven: Spiritual Awareness</b></a>
+        <a class="dp-next" href="/months/january/"><span>Next Step</span><b>Step One: Acceptance</b></a>
       </nav>
-
-      <!-- Page Header -->
-      <header class="ma-header">
-        <h1 class="ma-title"><span class="eyebrow ma-collection-eyebrow">Step Twelve</span><span class="visually-hidden">: </span>Service</h1>
-        <blockquote class="ma-step-statement"><p>Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs.</p></blockquote>
-        <div class="ma-essay-preview">
-          <p class="ma-essay-excerpt">Having worked the previous eleven Steps, we arrive at the culmination and ongoing practice of the Al-Anon program. Step Twelve states that <strong>"Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs"</strong>.</p>
-          <a class="ma-essay-link" href="/steps/al-anon-step-12-service/">Read more about Step Twelve <span aria-hidden="true">→</span></a>
-        </div>
-      </header>
-
-      <div class="ma-reading-intro"><h2>Reflections on Step Twelve</h2></div>
-      <!-- Readings explicitly assigned to this Step -->
-      <div class="ma-chapters">
-<ul class="ma-week-list"><li class="ma-reading-item"><a href="/december-1-the-program-summed-up/" class="ma-reading-link"><span class="ma-reading-day">December 1</span><span class="ma-reading-title">The Program Summed Up</span></a></li>
-<li class="ma-reading-item"><a href="/december-2-the-crash-that-woke-me/" class="ma-reading-link"><span class="ma-reading-day">December 2</span><span class="ma-reading-title">The Crash That Woke Me</span></a></li>
-<li class="ma-reading-item"><a href="/december-3-keeping-by-giving/" class="ma-reading-link"><span class="ma-reading-day">December 3</span><span class="ma-reading-title">Keeping by Giving</span></a></li>
-<li class="ma-reading-item"><a href="/december-4-the-flower-opening/" class="ma-reading-link"><span class="ma-reading-day">December 4</span><span class="ma-reading-title">The Flower Opening</span></a></li>
-<li class="ma-reading-item"><a href="/december-5-what-i-almost-missed/" class="ma-reading-link"><span class="ma-reading-day">December 5</span><span class="ma-reading-title">What I Almost Missed</span></a></li>
-<li class="ma-reading-item"><a href="/december-6-from-obsession-to-peace/" class="ma-reading-link"><span class="ma-reading-day">December 6</span><span class="ma-reading-title">From Obsession to Peace</span></a></li>
-<li class="ma-reading-item"><a href="/december-7-the-satisfaction-of-sharing/" class="ma-reading-link"><span class="ma-reading-day">December 7</span><span class="ma-reading-title">The Satisfaction of Sharing</span></a></li>
-<li class="ma-reading-item"><a href="/december-8-supporting-my-own-recovery/" class="ma-reading-link"><span class="ma-reading-day">December 8</span><span class="ma-reading-title">Supporting My Own Recovery</span></a></li>
-<li class="ma-reading-item"><a href="/december-9-challenged-to-continue/" class="ma-reading-link"><span class="ma-reading-day">December 9</span><span class="ma-reading-title">Challenged to Continue</span></a></li>
-<li class="ma-reading-item"><a href="/december-10-the-balance-of-service/" class="ma-reading-link"><span class="ma-reading-day">December 10</span><span class="ma-reading-title">The Balance of Service</span></a></li>
-<li class="ma-reading-item"><a href="/december-11-share-and-let-go/" class="ma-reading-link"><span class="ma-reading-day">December 11</span><span class="ma-reading-title">Share and Let Go</span></a></li>
-<li class="ma-reading-item"><a href="/december-12-being-the-message/" class="ma-reading-link"><span class="ma-reading-day">December 12</span><span class="ma-reading-title">Being the Message</span></a></li>
-<li class="ma-reading-item"><a href="/december-13-beyond-the-meetings/" class="ma-reading-link"><span class="ma-reading-day">December 13</span><span class="ma-reading-title">Beyond the Meetings</span></a></li></ul>
-<ul class="ma-week-list"><li class="ma-reading-item"><a href="/december-14-life-still-happens/" class="ma-reading-link"><span class="ma-reading-day">December 14</span><span class="ma-reading-title">Life Still Happens</span></a></li>
-<li class="ma-reading-item"><a href="/december-15-a-way-of-life-like-no-other/" class="ma-reading-link"><span class="ma-reading-day">December 15</span><span class="ma-reading-title">A Way of Life Like No Other</span></a></li>
-<li class="ma-reading-item"><a href="/december-16-becoming-aware/" class="ma-reading-link"><span class="ma-reading-day">December 16</span><span class="ma-reading-title">Becoming Aware</span></a></li>
-<li class="ma-reading-item"><a href="/december-17-learning-to-trust/" class="ma-reading-link"><span class="ma-reading-day">December 17</span><span class="ma-reading-title">Learning to Trust</span></a></li>
-<li class="ma-reading-item"><a href="/december-18-the-order-of-love/" class="ma-reading-link"><span class="ma-reading-day">December 18</span><span class="ma-reading-title">The Order of Love</span></a></li>
-<li class="ma-reading-item"><a href="/december-19-the-question-that-changed-everything/" class="ma-reading-link"><span class="ma-reading-day">December 19</span><span class="ma-reading-title">The Question That Changed Everything</span></a></li>
-<li class="ma-reading-item"><a href="/december-20-the-miracle-of-letting-go/" class="ma-reading-link"><span class="ma-reading-day">December 20</span><span class="ma-reading-title">The Miracle of Letting Go</span></a></li>
-<li class="ma-reading-item"><a href="/december-21-the-trap-of-hyped-up/" class="ma-reading-link"><span class="ma-reading-day">December 21</span><span class="ma-reading-title">The Trap of Hyped Up</span></a></li>
-<li class="ma-reading-item"><a href="/december-22-the-door-to-miracles/" class="ma-reading-link"><span class="ma-reading-day">December 22</span><span class="ma-reading-title">The Door to Miracles</span></a></li>
-<li class="ma-reading-item"><a href="/december-23-studying-my-reactions/" class="ma-reading-link"><span class="ma-reading-day">December 23</span><span class="ma-reading-title">Studying My Reactions</span></a></li>
-<li class="ma-reading-item"><a href="/december-24-their-truth-my-truth/" class="ma-reading-link"><span class="ma-reading-day">December 24</span><span class="ma-reading-title">Their Truth, My Truth</span></a></li>
-<li class="ma-reading-item"><a href="/december-25-the-joy-of-giving/" class="ma-reading-link"><span class="ma-reading-day">December 25</span><span class="ma-reading-title">The Joy of Giving</span></a></li></ul>
-      </div>
-
-      <nav class="ma-month-nav" aria-label="Other Steps"><a href="/months/november/">← Step Eleven</a><a href="/reflections/">All reflections</a><a href="/months/january/">Step One →</a></nav>
-      <!-- Engine CTA -->
-      <section class="ma-engine-cta bg-navy">
-        <div class="ma-engine-cta-inner">
-          <h2 class="ma-engine-cta-heading">Take your reflections with you</h2>
-          <p class="ma-engine-cta-text">Get all 366 daily reflections and personal journaling tools in the Al-Anon Daily Paths App.</p>
-          <div class="ma-engine-cta-badges">
-            <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" class="ma-engine-cta-badge">
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="ma-engine-cta-badge ma-engine-cta-badge-play">
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
+    <aside class="dp-side" aria-label="Go deeper">
+      <div class="dp-box"><h2>About this Step</h2><ul><li><a href="/steps/al-anon-step-12-service/">Step Twelve essay</a><span>Carrying recovery forward through service.</span></li><li><a href="/guides/twelve-steps/">The Twelve Steps</a><span>A summary of every Step</span></li></ul></div>
+      <div class="dp-box"><h2>More reflections</h2><ul><li><a href="/reflections/">All reflections</a><span>Every Step, Tradition and Concept</span></li><li><a href="/traditions/">The Traditions</a><span>Readings on the Twelve Traditions</span></li></ul></div>
+    </aside>
+  </div></section>
   </main>
 
-  <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
-      <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
-">
-        <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
-        <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
-      </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
-      <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
+      </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
+        </div>
     </div>
   </section>
-
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
+  <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
       </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+      <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE">
+        <label class="sr-only" for="site-newsletter-email">Your email address</label>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
+        <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
+    </div></div>
+  </section>
+
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to Al-Anon</a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with Al-Anon Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 
