@@ -18,12 +18,21 @@ const plain = value => String(value || '').replace(/<[^>]*>/g, '').replace(/\\n/
 const NUMBER_WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 const programWords = tag => String(tag || '').replace(/\b(\d+)\b/, m => NUMBER_WORDS[Number(m) - 1] || m);
 
-export function renderHomePage(reading, allReadings = []) {
-  // The six days before today, newest first. Built with real links so a crawler
-  // sees them; the year wraps at January 1.
-  const todayIdx = allReadings.findIndex(r => r.day_of_year === reading.day_of_year);
+export function renderHomePage(reading, allReadings = [], favoriteCounts = new Map()) {
+  // This month's five most loved readings from the app: likes, with each saved
+  // favorite counting twice. The list turns over on the 1st with the month's
+  // Step. Today's reading is already the page, so it is left out. With no counts
+  // at all, the hand-chosen favorites stand in.
+  const readingMonth = dayToMonthIndex(reading.day_of_year);
+  const score = day => { const c = favoriteCounts.get(day); return c ? (c.positive || 0) + 2 * (c.favorites || 0) : 0; };
+  const monthRanked = allReadings
+    .filter(r => dayToMonthIndex(r.day_of_year) === readingMonth && r.day_of_year !== reading.day_of_year && score(r.day_of_year) > 0)
+    .sort((a, b) => score(b.day_of_year) - score(a.day_of_year) || a.day_of_year - b.day_of_year)
+    .slice(0, 5);
   const favoriteByDay = new Map(allReadings.map(r => [r.day_of_year, r]));
-  const favoriteReadings = (loadFavoriteReadings() || []).map(day => favoriteByDay.get(day)).filter(Boolean).slice(0, 5);
+  const favoriteReadings = monthRanked.length >= 3 ? monthRanked
+    : (loadFavoriteReadings() || []).map(day => favoriteByDay.get(day)).filter(Boolean).slice(0, 5);
+  const favoritesHeading = monthRanked.length >= 3 ? 'This month’s favorites' : 'Readers’ favorites';
   const guides = launchItems(GUIDES, IS_PREVIEW);
   const articles = launchItems(ARTICLES, IS_PREVIEW);
   const featuredGuides = [themePath('powerlessness'), themePath('boundaries'), themePath('detachment')].map(path => guides.find(g => g.path === path)).filter(Boolean);
@@ -80,7 +89,7 @@ export function renderHomePage(reading, allReadings = []) {
         </div>
       </div>
       <aside class="dp-side" aria-label="Readers’ favorites">
-        ${favoriteReadings.length ? `<h2>Readers’ favorites</h2>
+        ${favoriteReadings.length ? `<h2>${favoritesHeading}</h2>
         <ul class="dp-week">
           ${favoriteReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
         </ul>

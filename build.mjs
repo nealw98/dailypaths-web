@@ -245,7 +245,18 @@ const todayReading = readings[todayIdx >= 0 ? todayIdx : 0];
 const todayPrev = readings[(todayIdx - 1 + readings.length) % readings.length];
 const todayNext = readings[(todayIdx + 1) % readings.length];
 
-writePage(join(outDir, 'index.html'), renderHomePage(todayReading, readings));
+// "This month's favorites" in the homepage sidebar: app likes and favorites, read
+// fresh each night so the list follows readers. Only the homepage uses these
+// fresh counts; every other page keeps the captured snapshot above. If Supabase
+// can't be reached, the snapshot stands in.
+let monthFavoriteCounts = ratingsMap;
+try {
+  const fresh = await fetchReadingRatings(readings);
+  if (fresh.size > 0) monthFavoriteCounts = fresh;
+} catch (error) {
+  console.warn(`  Fresh favorites unavailable (${error.message}); using the snapshot`);
+}
+writePage(join(outDir, 'index.html'), renderHomePage(todayReading, readings, monthFavoriteCounts));
 
 for (const [path, render] of [['articles', renderArticlesPage], ['guides', renderGuidesPage], ['reflections', () => renderReflectionsPage(todayReading, readings)]]) {
   mkdirSync(join(outDir, path), {recursive:true});
