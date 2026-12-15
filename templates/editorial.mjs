@@ -85,8 +85,7 @@ export function renderHomePage(reading, allReadings = []) {
         ${recentReadings.length ? `<h2>Earlier this week</h2>
         <ul class="dp-week">
           ${recentReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
-        </ul>
-        <a class="dp-more" href="${bp('/reflections/')}">All 366 readings</a>` : ''}
+        </ul>` : ''}
         ${favoriteReadings.length ? `<h2 class="dp-side-next">Readers’ favorites</h2>
         <ul class="dp-week">
           ${favoriteReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
