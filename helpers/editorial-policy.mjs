@@ -30,7 +30,6 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
   if(replacement===null)return label;
   // A different page cannot inherit an anchor from the legacy essay.
   if(url.pathname.startsWith('/october-31'))label=label.replace(/The Intimacy of Transparency/gi,'Afraid I Did It Wrong');
-  if(path==='/articles/letting-go/'&&url.pathname.endsWith('/higher-power/'))label='Step Three: Trusting a Higher Power';
   return '<a'+before+'href='+quote+replacement+url.search+quote+after+'>'+label+'</a>';
  });
  // Story Room text replaced an inherited member-insight grid in this article.
