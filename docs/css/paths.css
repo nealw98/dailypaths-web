@@ -157,7 +157,7 @@ body.dp .sr-only,body.dp .visually-hidden{position:absolute!important;width:1px;
 .dp-rack a.dp-now{background:var(--dp-brand);border-color:var(--dp-brand);color:#fff}
 .dp-rack a.dp-now .dp-n,.dp-rack a.dp-now .dp-m,.dp-rack a.dp-now .dp-m b{color:#fff}
 .dp-rack-foot{margin-top:22px;font-size:16px;display:flex;gap:24px;flex-wrap:wrap}
-.dp-newcomer{background:var(--dp-tint)}
+.dp-newcomer{background:#fff;border-top:0}
 .dp-newcomer .dp-wrap{display:grid;grid-template-columns:minmax(0,680px) minmax(260px,1fr);gap:56px}
 .dp-newcomer p{font:400 18px/1.65 var(--dp-serif);margin:0 0 1em}
 .dp-newcomer p.dp-fine{font:400 15px/1.55 var(--dp-sans)}
@@ -439,3 +439,7 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 @media (min-width:861px) and (max-width:1120px){
   .dp-page .dp-wrap,.dp-cover .dp-wrap,.dp-preview .dp-wrap,.dp-newcomer .dp-wrap{gap:36px}
 }
+
+/* Homepage: the newcomer block is an inset card, so it reads apart from the tinted app band below */
+.dp-newcomer .dp-wrap{background:var(--dp-tint);border:1px solid var(--dp-brand);border-radius:8px;padding:40px 44px;margin-top:48px;margin-bottom:56px;max-width:calc(min(1240px,100%) - 56px)}
+@media (max-width:860px){.dp-newcomer .dp-wrap{padding:24px 20px;margin:32px 16px 40px;max-width:none}}
