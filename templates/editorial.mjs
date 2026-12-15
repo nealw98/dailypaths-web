@@ -99,25 +99,6 @@ export function renderHomePage(reading, allReadings = []) {
     </div>
   </section>
 
-  <section class="dp-section dp-newcomer" id="new" aria-labelledby="new-heading">
-    <div class="dp-wrap">
-      <div>
-        <h2 class="dp-sec" id="new-heading">Is someone else’s drinking affecting your life?</h2>
-        <p>You may have come here because of someone else, a partner, a parent or a grown child, and their drinking is affecting your life.</p>
-        <p>Al-Anon is a fellowship of people in that position. It is not treatment for the drinker, and it is not advice on how to make them stop. You don’t need a diagnosis, a referral, or a clear story to begin. You can spend your first meeting listening.</p>
-        <p class="dp-fine">Daily Paths is an independent project, not part of Al-Anon Family Groups. The readings here are original writing grounded in the Twelve Steps, not Conference Approved Literature. For meeting times and official information, go to <a href="https://al-anon.org/" target="_blank" rel="noopener noreferrer">al-anon.org</a>.</p>
-      </div>
-      <div>
-        <ul class="dp-links">
-          <li><a href="${bp('/guides/finding-help/')}">Could Al-Anon be for you?</a></li>
-          <li><a href="${bp('/articles/your-first-al-anon-meeting/')}">Your first Al-Anon meeting: what to expect</a></li>
-          <li><a href="${bp('/articles/understanding-the-disease/')}">Understanding the disease</a></li>
-          <li><a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="dp-section" id="read" aria-labelledby="read-heading">
     <div class="dp-wrap">
       <h2 class="dp-sec" id="read-heading">Articles and guides</h2>
@@ -133,6 +114,25 @@ export function renderHomePage(reading, allReadings = []) {
           ${featuredGuides.map(g => entry(g)).join('\n          ')}
           <a class="dp-all" href="${bp('/guides/')}">All guides</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dp-section dp-newcomer" id="new" aria-labelledby="new-heading">
+    <div class="dp-wrap">
+      <div>
+        <h2 class="dp-sec" id="new-heading">Is someone else’s drinking affecting your life?</h2>
+        <p>You may have come here because of someone else, a partner, a parent or a grown child, and their drinking is affecting your life.</p>
+        <p>Al-Anon is a fellowship of people in that position. It is not treatment for the drinker, and it is not advice on how to make them stop. You don’t need a diagnosis, a referral, or a clear story to begin. You can spend your first meeting listening.</p>
+        <p class="dp-fine">Daily Paths is an independent project, not part of Al-Anon Family Groups. The readings here are original writing grounded in the Twelve Steps, not Conference Approved Literature. For meeting times and official information, go to <a href="https://al-anon.org/" target="_blank" rel="noopener noreferrer">al-anon.org</a>.</p>
+      </div>
+      <div>
+        <ul class="dp-links">
+          <li><a href="${bp('/guides/finding-help/')}">Could Al-Anon be for you?</a></li>
+          <li><a href="${bp('/articles/your-first-al-anon-meeting/')}">Your first Al-Anon meeting: what to expect</a></li>
+          <li><a href="${bp('/articles/understanding-the-disease/')}">Understanding the disease</a></li>
+          <li><a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a></li>
+        </ul>
       </div>
     </div>
   </section>
