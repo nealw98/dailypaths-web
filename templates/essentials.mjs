@@ -61,7 +61,7 @@ export function renderEssentialsPage() {
     {
       id: 'promises',
       title: 'The Al-Anon Promises',
-      note: 'From Survival to Recovery, p. 269&ndash;270',
+      note: '',
       paragraphs: [
         'If we willingly surrender ourselves to the spiritual discipline of the Twelve Steps, our lives will be transformed. We will become mature, responsible individuals with a great capacity for joy, fulfillment, and wonder.',
         'Though we may never be perfect, continued spiritual progress will reveal to us our enormous potential. We will discover that we are worthy of love and loving.',
