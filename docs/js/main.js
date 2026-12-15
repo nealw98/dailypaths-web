@@ -96,7 +96,7 @@
     });
 
     document.addEventListener('click', function (event) {
-      if (!mobileMenu.hasAttribute('hidden') && !event.target.closest('.site-header')) {
+      if (!mobileMenu.hasAttribute('hidden') && !event.target.closest('.site-header, .dp-header')) {
         closeMenu(false);
       }
     });
