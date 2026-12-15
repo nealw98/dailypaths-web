@@ -10,6 +10,7 @@ import { GUIDES, ARTICLES } from '../helpers/content-catalog.mjs';
 import { launchItems } from '../helpers/launch-review.mjs';
 import { renderReflectionsIndexPage } from './steps.mjs';
 import { homepageStructuredData } from '../helpers/seo.mjs';
+import { loadFavoriteReadings } from '../helpers/favorite-readings.mjs';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain = value => String(value || '').replace(/<[^>]*>/g, '').replace(/\\n/g, ' ').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim();
@@ -21,6 +22,8 @@ export function renderHomePage(reading, allReadings = []) {
   // The six days before today, newest first. Built with real links so a crawler
   // sees them; the year wraps at January 1.
   const todayIdx = allReadings.findIndex(r => r.day_of_year === reading.day_of_year);
+  const favoriteByDay = new Map(allReadings.map(r => [r.day_of_year, r]));
+  const favoriteReadings = (loadFavoriteReadings() || []).map(day => favoriteByDay.get(day)).filter(Boolean).slice(0, 5);
   const recentReadings = todayIdx < 0 ? [] : Array.from({ length: 6 }, (_, i) =>
     allReadings[(todayIdx - 1 - i + allReadings.length) % allReadings.length]).filter(Boolean);
   const guides = launchItems(GUIDES, IS_PREVIEW);
@@ -84,6 +87,11 @@ export function renderHomePage(reading, allReadings = []) {
           ${recentReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
         </ul>
         <a class="dp-more" href="${bp('/reflections/')}">All 366 readings</a>` : ''}
+        ${favoriteReadings.length ? `<h2 class="dp-side-next">Readers’ favorites</h2>
+        <ul class="dp-week">
+          ${favoriteReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
+        </ul>
+        <a class="dp-more" href="${bp('/reflections/favorites/')}">See all favorites</a>` : ''}
       </aside>
     </div>
   </section>
