@@ -103,7 +103,7 @@ export function renderHomePage(reading, allReadings = []) {
     <div class="dp-wrap">
       <div>
         <h2 class="dp-sec" id="new-heading">Is someone else’s drinking affecting your life?</h2>
-        <p>You may have come here because of someone else, a partner, a parent or a grown child, and their drinking is affecting your life.</p>
+        <p>You may have come here because of someone else, a partner, a parent, a grown child, and because their drinking has begun to shape your days.</p>
         <p>Al-Anon is a fellowship of people in that position. It is not treatment for the drinker, and it is not advice on how to make them stop. You don’t need a diagnosis, a referral, or a clear story to begin. You can spend your first meeting listening.</p>
         <p class="dp-fine">Daily Paths is an independent project, not part of Al-Anon Family Groups. The readings here are original writing grounded in the Twelve Steps, not Conference Approved Literature. For meeting times and official information, go to <a href="https://al-anon.org/" target="_blank" rel="noopener noreferrer">al-anon.org</a>.</p>
       </div>
@@ -121,7 +121,7 @@ export function renderHomePage(reading, allReadings = []) {
   <section class="dp-section" id="read" aria-labelledby="read-heading">
     <div class="dp-wrap">
       <h2 class="dp-sec" id="read-heading">Articles and guides</h2>
-      <p class="dp-lede">Longer pieces on letting go, boundaries, detachment and your first meeting.</p>
+      <p class="dp-lede">Longer reading on the hard parts: letting go, boundaries, and caring without taking over.</p>
       <div class="dp-two">
         <div>
           <h3>Articles</h3>

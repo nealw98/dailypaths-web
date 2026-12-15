@@ -193,7 +193,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   // its theme points to, and a way in for newcomers.
   const sideBoxes = [];
   if (programCard) sideBoxes.push(`<div class="dp-box"><h2>${stepData ? 'This reading’s Step' : collectionMatch ? `This reading’s ${collectionMatch[1]}` : 'Reflections'}</h2><a class="dp-big" href="${bp(programCard.path)}">${programCard.title}</a><p>${programCard.description}</p></div>`);
-  if (destination && destinationPath && destinationPath !== programCard?.path) sideBoxes.push(`<div class="dp-box"><h2>Related guide</h2><a class="dp-big" href="${bp(destinationPath)}">${destination.title}</a><p>${destination.description}</p></div>`);
+  if (destination && destinationPath && destinationPath !== programCard?.path) sideBoxes.push(`<div class="dp-box"><h2>Go deeper</h2><a class="dp-big" href="${bp(destinationPath)}">${destination.title}</a><p>${destination.description}</p></div>`);
 
   const quoteBox = quoteParas.length
     ? `<figure class="dp-quote"><blockquote>${quoteParas.map((p, i, all) => `<p>${i === 0 && !/^[“"]/.test(p.trim()) ? '“' : ''}${p}${i === all.length - 1 && !/[”"]$/.test(p.trim()) ? '”' : ''}</p>`).join('')}</blockquote>${citation ? `<figcaption>${citation}</figcaption>` : ''}</figure>`
