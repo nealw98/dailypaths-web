@@ -110,65 +110,17 @@ export function ripple(size = 520) {
  * @param {string} [options.context] - Analytics/label context, e.g. "home"
  */
 export function storeBadges({ context = '' } = {}) {
-  return storeButtons({ context });
-}
-
-const APPLE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>';
-const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>';
-
-/**
- * Plain App Store / Google Play buttons (no hotlinked badge images).
- * The short form is used in the slim strip.
- */
-export function storeButtons({ short = false } = {}) {
-  return `<div class="dp-get">
-          <a class="dp-ios" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${APPLE_ICON}${short ? 'App Store' : 'Download on the App Store'}</a>
-          <a class="dp-and" href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer">${PLAY_ICON}${short ? 'Google Play' : 'Get it on Google Play'}</a>
+  const suffix = context ? ` Al-Anon Daily Paths` : '';
+  // width/height carry each badge's true aspect ratio so the box is reserved
+  // before CSS lands. Apple's SVG is 119.664×40; Google's PNG is 646×250.
+  return `<div class="store-badges">
+          <a href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer" class="store-badge-link">
+            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download${suffix} on the App Store" class="store-badge store-badge--ios" width="120" height="40" loading="lazy">
+          </a>
+          <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" class="store-badge-link">
+            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get${suffix} on Google Play" class="store-badge store-badge--play" width="154" height="60" loading="lazy">
+          </a>
         </div>`;
-}
-
-/** The full app section. Homepage only. */
-export function appSection() {
-  const features = [
-    ['Daily reading', 'The same reflection, each morning'],
-    ['Journal', 'Write freely about what’s on your mind'],
-    ['Gratitude', 'Count your blessings today'],
-    ['Spot Check', 'Work through what’s happening right now'],
-    ['Nightly Review', 'Reflect on your day'],
-    ['Speakers', 'A library of Al-Anon speakers to listen to'],
-    ['Prayers', 'Familiar prayers, ready when you need them'],
-  ];
-  return `<section class="dp-app" id="app" aria-labelledby="app-heading">
-    <div class="dp-wrap">
-      <div>
-        <h2 id="app-heading">The Daily Paths app</h2>
-        <p class="dp-lede">Today’s reading, plus the tools to work your program every day, in your pocket.</p>
-        <ul class="dp-feat">
-${features.map(([b, t]) => `          <li><b>${b}</b><span>${t}</span></li>`).join('\n')}
-        </ul>
-        ${storeButtons()}
-      </div>
-      <div class="dp-shots">
-        <img src="${bp('/assets/Screenshots/app/daily-reading.png')}" alt="The app’s Today screen with the daily reading" loading="lazy">
-        <img src="${bp('/assets/Screenshots/app/speaker-library.png')}" alt="The speaker library in the app" loading="lazy">
-        <img src="${bp('/assets/Screenshots/app/spot-check.png')}" alt="The spot check screen in the app" loading="lazy">
-      </div>
-    </div>
-  </section>`;
-}
-
-/** The slim "Read it in the app" strip shown on every page except the homepage. */
-export function appStrip() {
-  return `<section class="dp-appslim" aria-labelledby="app-strip-heading">
-    <div class="dp-wrap">
-      <img src="${bp('/assets/Screenshots/app/daily-reading.png')}" alt="" width="64" height="139" loading="lazy">
-      <div class="dp-txt">
-        <h2 id="app-strip-heading">Read it in the app</h2>
-        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
-      </div>
-      ${storeButtons({ short: true })}
-    </div>
-  </section>`;
 }
 
 /* ─────────────────────────── Layout blocks ─────────────────────────── */
@@ -284,9 +236,17 @@ export function appPanel({ tone = 'seafoam', heading, text, showIcon = false, co
  * fixture. Docks directly onto the light footer — no gap; value contrast
  * separates them (guidelines/inserts-system).
  */
-export function terminalBand() {
-  // The slim app strip now comes from the page layout (templates/base.mjs).
-  return '';
+export function terminalBand({
+  heading = 'Make room for yourself, <br><em>every day.</em>',
+  text = 'A daily reflection. A place for your thoughts. Small ways to bring the focus back to you.',
+} = {}) {
+  return `<section class="sd-app" id="get-the-app" aria-label="The Daily Paths app">
+    <img class="sd-app-background" src="${bp('/assets/articles/soft-daylight-journal.webp')}" alt="" width="1672" height="941" loading="lazy">
+    <div class="sd-app-inner sd-wrap">
+      <div class="sd-phone"><img src="${bp('/assets/Screenshots/today-actual.png')}" alt="The actual Daily Paths app: today’s reflection, journal, and daily tools" width="944" height="2048" loading="lazy"></div>
+      <div class="sd-app-copy"><p class="sd-kicker">The Daily Paths app</p><p class="sd-app-heading">${heading}</p><p>${text}</p>${storeBadges({ context: 'band' })}</div>
+    </div>
+  </section>`;
 }
 
 /**
@@ -356,32 +316,4 @@ export function readingCard({ href, date, title, className = '', tone = 'white' 
                 <span class="reading-card-date">${date}</span>
                 <span class="reading-card-title">${title}</span>
               </a>`;
-}
-
-/** Teal title band used by every page in the new design. crumbs: [[label, href], ...] */
-export function dpBand({ title, sub = '', crumbs = [], id = 'page-title' }) {
-  const trail = [['Daily Paths', bp('/')], ...crumbs].map(([l, h]) => `<a href="${h}">${l}</a>`).join(' &nbsp;/&nbsp; ');
-  return `<section class="dp-band" aria-labelledby="${id}"><div class="dp-wrap">
-    ${crumbs.length ? `<p class="dp-crumbs">${trail}</p>` : ''}
-    <h1 id="${id}">${title}</h1>
-    ${sub ? `<p class="dp-sub">${sub}</p>` : ''}
-  </div></section>`;
-}
-
-/**
- * Sets a plain text page (About, Support, Privacy, Terms, email pages) in the
- * new design: its h1 and lead line move into the teal band and the rest is one
- * reading column. The page's own wording is untouched.
- */
-export function designPlainPage(html, { crumbs = [] } = {}) {
-  let title = '', sub = '';
-  html = html.replace(/<h1\b[^>]*class="page-title"[^>]*>([\s\S]*?)<\/h1>/, (_, t) => { title = t.trim(); return ''; });
-  html = html.replace(/<p\b[^>]*class="page-description"[^>]*>([\s\S]*?)<\/p>/, (m, t) => {
-    if (/data-/.test(m)) return m; // keep a lead the page's script updates
-    sub = t.trim(); return '';
-  });
-  return `${dpBand({ title, sub, crumbs })}
-  <section class="dp-page dp-plain"><div class="dp-wrap"><div class="dp-col dp-prose">
-${html}
-  </div></div></section>`;
 }

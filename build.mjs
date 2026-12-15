@@ -49,8 +49,6 @@ import { renderFavoriteReadingsPage } from './templates/favorite-readings.mjs';
 import { renderStartPage } from './templates/start.mjs';
 import { renderAdminPage } from './templates/admin.mjs';
 import { wrapInLayout } from './templates/base.mjs';
-import { designPlainPage } from './templates/ui.mjs';
-import { renderEssentialsPage } from './templates/essentials.mjs';
 import {getPublished,syncCatalog,applyPublished} from './helpers/story-room.mjs';
 import {ARTICLES,GUIDES} from './helpers/content-catalog.mjs';
 import {ARTICLE_PLACEHOLDERS,renderArticlePlaceholder} from './templates/article-placeholders.mjs';
@@ -288,11 +286,7 @@ if (IS_PREVIEW) {
 
 // Principles index + individual principle pages
 console.log(`Generating principle pages (${TOPICS.length} principles)...`);
-mkdirSync(join(outDir, 'essentials'), { recursive: true });
-writePage(join(outDir, 'essentials', 'index.html'), renderEssentialsPage());
-
-// /topics/ was an old index over the guides and articles; it forwards to Guides.
-writePage(join(outDir, 'topics', 'index.html'), redirectHtml('/guides/'));
+writePage(join(outDir, 'topics', 'index.html'), renderTopicsIndexPage());
 
 // Build a readings lookup by day_of_year for featured reading resolution
 const readingsByDay = new Map();
@@ -388,16 +382,13 @@ const notFoundHtml = wrapInLayout({
   title: 'Page Not Found | Al-Anon Daily Paths',
   description: 'The page you are looking for could not be found.',
   canonicalPath: '/404.html',
-  bodyContent: designPlainPage(`
-        <h1 class="page-title">Page not found</h1>
-        <p class="page-description">The page you’re looking for isn’t here.</p>
-        <p>It may have moved when the site was reorganized. These are good places to start:</p>
-        <ul>
-          <li><a href="${bp('/')}">Today’s reading</a></li>
-          <li><a href="${bp('/reflections/')}">All reflections</a></li>
-          <li><a href="${bp('/guides/')}">Guides</a> and <a href="${bp('/articles/')}">articles</a></li>
-        </ul>`),
-  bodyClass: 'page-404 dp-only',
+  bodyContent: `
+    <div class="error-page">
+      <h1>404</h1>
+      <p>The page you're looking for isn't here.</p>
+      <a href="${bp('/')}" class="btn-primary">Go Home</a>
+    </div>`,
+  bodyClass: 'page-404',
   noindex: true,
 });
 writePage(join(outDir, '404.html'), notFoundHtml);
@@ -462,20 +453,6 @@ if (IS_PREVIEW) for (const article of ARTICLE_PLACEHOLDERS) {
   if (cmsItems.some(item => item.path === article.path)) continue;
   mkdirSync(join(outDir,article.path),{recursive:true});
   writePage(join(outDir,article.path,'index.html'),renderArticlePlaceholder(article));
-}
-// Story Room pages with no template of their own (Finding Help, First Meeting and a
-// few others) get a current page shell, so they carry today's header, footer and
-// styles; applyPublished then puts the approved article into its <main>.
-for (const item of cmsItems) {
-  if (!item.path || !/^\/(articles|guides)\//.test(item.path)) continue;
-  const shellFile = join(outDir, item.path, 'index.html');
-  if (existsSync(shellFile)) continue;
-  mkdirSync(join(outDir, item.path), { recursive: true });
-  writePage(shellFile, wrapInLayout({
-    title: `${item.title || 'Daily Paths'} | Daily Paths`, description: item.summary || '',
-    canonicalPath: item.path, bodyContent: '', bodyClass: 'page-topic-detail',
-    ogType: 'article', navSection: item.path.startsWith('/guides/') ? 'guides' : 'articles',
-  }));
 }
 await applyPublished(outDir,{production:!IS_PREVIEW,origin:BASE_URL,items:cmsItems});
 // The three September 21 review manuscripts — Detachment, Finding Help and Your
@@ -562,7 +539,8 @@ for (const [oldSlug, currentSlug] of slugResolver.retiredSlugs) {
 // handful of one-off retirements.
 const retiredPaths = Object.fromEntries([
   ...movedThemeRedirects(),
-  ['prayers', '/essentials/'],
+  ['essentials', '/reflections/'],
+  ['prayers', '/reflections/'],
 ]);
 for (const [oldPath,newPath] of Object.entries(retiredPaths)) {
  if (liveReadingPaths.has(`/${oldPath}/`)) {
@@ -607,7 +585,7 @@ for (const slug of RETIRED_LITERATURE) {
 // of forwarding to an address that forwards again.
 const LEGACY_TOPIC_SLUGS = { 'letting-go': ['letting-go-of-control'] };
 mkdirSync(join(outDir, 'themes'), { recursive: true });
-writeFileSync(join(outDir, 'themes', 'index.html'), redirectHtml('/guides/'), 'utf-8');
+writeFileSync(join(outDir, 'themes', 'index.html'), redirectHtml('/topics/'), 'utf-8');
 for (const topic of TOPICS) {
   const oldSlugs = [topic.slug, ...(LEGACY_TOPIC_SLUGS[topic.slug] || [])];
   for (const oldSlug of oldSlugs) {
@@ -634,7 +612,6 @@ for (const name of ['soft-daylight.css', 'editorial-home.css', 'boundaries.css',
   writeFileSync(join(outDir, 'css', name), readFileSync(join(ROOT, 'css', name), 'utf8'));
 }
 cpSync(join(ROOT, 'css', 'site-system.css'), join(outDir, 'css', 'site-system.css'));
-cpSync(join(ROOT, 'css', 'paths.css'), join(outDir, 'css', 'paths.css'));
 mkdirSync(join(outDir, 'css', 'tokens'), { recursive: true });
 cpSync(join(ROOT, 'css', 'tokens', 'fonts.css'), join(outDir, 'css', 'tokens', 'fonts.css'));
 cpSync(join(ROOT, 'assets', 'fonts'), join(outDir, 'assets', 'fonts'), { recursive: true });

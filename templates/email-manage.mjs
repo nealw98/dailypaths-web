@@ -1,5 +1,4 @@
 import { wrapInLayout } from './base.mjs';
-import { designPlainPage } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 
 const COPY = {
@@ -25,7 +24,7 @@ export function renderEmailManagePage(action) {
         <h1 class="page-title">${copy.title}</h1>
         <div data-email-manage data-action="${action}" data-endpoint="${endpoint}">
           <p class="page-description" data-email-lead>${copy.lead}</p>
-          <p><button type="button" class="dp-btn" data-email-button>${copy.button}</button></p>
+          <p><button type="button" class="site-newsletter-button" data-email-button>${copy.button}</button></p>
           <p role="status" aria-live="polite" data-email-status></p>
         </div>
         <noscript><p>This page needs JavaScript. You can also write to <a href="mailto:support@dailypaths.org">support@dailypaths.org</a>.</p></noscript>
@@ -36,8 +35,8 @@ export function renderEmailManagePage(action) {
     title: `${copy.title} | Daily Paths`,
     description: 'Manage your Daily Paths email updates.',
     canonicalPath: `/email/${action}/`,
-    bodyContent: designPlainPage(bodyContent),
-    bodyClass: 'page-email-manage dp-only',
+    bodyContent,
+    bodyClass: 'page-email-manage',
     noindex: true,
     hideNewsletter: true,
   });

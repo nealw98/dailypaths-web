@@ -18,7 +18,6 @@
  */
 
 import { wrapInLayout } from './base.mjs';
-import { dpBand } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 import { readingSlug } from '../helpers/slug-utils.mjs';
 import { COLLECTION_PAGES } from '../helpers/collection-pages.mjs';
@@ -80,39 +79,47 @@ export function renderCollectionPage(path, readings) {
     const entryReadings = byNumber.get(entry.number) || [];
     const anchor = `${collection.slugPrefix}-${entry.number}`;
     const items = entryReadings.map(reading => `
-          <li><a href="${bp(`/${readingSlug(reading.day_of_year, reading.title)}/`)}"><span>${reading.display_date}</span><b>${reading.title || 'Daily Reading'}</b></a></li>`).join('');
+              <li class="ma-reading-item">
+                <a href="${bp(`/${readingSlug(reading.day_of_year, reading.title)}/`)}" class="ma-reading-link">
+                  <span class="ma-reading-day">${reading.display_date}</span>
+                  <span class="ma-reading-title">${reading.title || 'Daily Reading'}</span>
+                </a>
+              </li>`).join('\n');
+
     const count = entryReadings.length === 1 ? '1 reflection' : `${entryReadings.length} reflections`;
     return `
-      <section class="dp-ts" id="${anchor}">
-        <h2>${collection.label} ${entry.word}</h2>
-        ${entry.text ? `<p class="dp-ts-text">${entry.text}</p>` : ''}
-        <p class="dp-ts-principle">${count}</p>
-        ${items ? `<ul class="dp-list">${items}\n        </ul>` : ''}
-      </section>`;
+          <section class="ma-week" id="${anchor}">
+            <h2 class="ma-week-heading">${collection.label} ${entry.word} <span>${count}</span></h2>
+            ${entry.text ? `<p class="ma-step-statement">${entry.text}</p>` : ''}
+            ${items ? `<ul class="ma-week-list">\n${items}\n            </ul>` : ''}
+          </section>`;
   }).join('\n');
-  const contents = collection.entries.map(entry => `<li><a href="#${collection.slugPrefix}-${entry.number}">${collection.label} ${entry.word}</a></li>`).join('');
-  const other = path === '/traditions/' ? ['/concepts/', 'The Concepts of Service'] : ['/traditions/', 'The Traditions'];
 
   const bodyContent = `
-  ${dpBand({ title: collection.title, crumbs: [['Reflections', bp('/reflections/')]] })}
-  <section class="dp-page"><div class="dp-wrap">
-    <div class="dp-col dp-prose">
-      <p>${collection.lede}</p>
+    <div class="wrap section--md">
+      <nav class="ma-back-nav">
+        <a href="${bp('/reflections/')}" class="ma-back-link">&larr; All reflection collections</a>
+      </nav>
+
+      <header class="ma-header">
+        <h1 class="ma-title">${collection.title}</h1>
+        <div class="ma-introduction"><p>${collection.lede}</p></div>
+      </header>
+
+      <div class="ma-chapters">
 ${sections}
-    </div>
-    <aside class="dp-side" aria-label="On this page">
-      <div class="dp-box dp-contents dp-ts-contents"><h2>${collection.title}</h2><ul>${contents}</ul>
-      <p class="dp-side-more"><a href="${bp(other[0])}">${other[1]}</a></p>
-      <p class="dp-side-more"><a href="${bp('/reflections/')}">All reflections</a></p></div>
-    </aside>
-  </div></section>`;
+      </div>
+
+      <nav class="ma-month-nav" aria-label="Other collections">
+        <a href="${bp('/reflections/')}">All reflection collections</a>
+      </nav>
+    </div>`;
 
   return wrapInLayout({
     title: `${collection.title} — Daily Reflections | Daily Paths`,
     description: `${total} daily reflections written alongside ${collection.metaSubject}.`,
     canonicalPath: path,
     bodyContent,
-    bodyClass: 'page-month-archive dp-only',
-    navSection: 'reflection',
+    bodyClass: 'page-month-archive',
   });
 }
