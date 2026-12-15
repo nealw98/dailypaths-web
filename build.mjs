@@ -50,6 +50,7 @@ import { renderStartPage } from './templates/start.mjs';
 import { renderAdminPage } from './templates/admin.mjs';
 import { wrapInLayout } from './templates/base.mjs';
 import { designPlainPage } from './templates/ui.mjs';
+import { renderEssentialsPage } from './templates/essentials.mjs';
 import {getPublished,syncCatalog,applyPublished} from './helpers/story-room.mjs';
 import {ARTICLES,GUIDES} from './helpers/content-catalog.mjs';
 import {ARTICLE_PLACEHOLDERS,renderArticlePlaceholder} from './templates/article-placeholders.mjs';
@@ -287,6 +288,9 @@ if (IS_PREVIEW) {
 
 // Principles index + individual principle pages
 console.log(`Generating principle pages (${TOPICS.length} principles)...`);
+mkdirSync(join(outDir, 'essentials'), { recursive: true });
+writePage(join(outDir, 'essentials', 'index.html'), renderEssentialsPage());
+
 // /topics/ was an old index over the guides and articles; it forwards to Guides.
 writePage(join(outDir, 'topics', 'index.html'), redirectHtml('/guides/'));
 
@@ -558,8 +562,7 @@ for (const [oldSlug, currentSlug] of slugResolver.retiredSlugs) {
 // handful of one-off retirements.
 const retiredPaths = Object.fromEntries([
   ...movedThemeRedirects(),
-  ['essentials', '/reflections/'],
-  ['prayers', '/reflections/'],
+  ['prayers', '/essentials/'],
 ]);
 for (const [oldPath,newPath] of Object.entries(retiredPaths)) {
  if (liveReadingPaths.has(`/${oldPath}/`)) {

@@ -427,3 +427,10 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 .dp-topics a{font:600 20px/1.3 var(--dp-serif);text-decoration:none;color:var(--dp-ink)}
 .dp-topics a:hover{text-decoration:underline}
 .dp-topics span{display:block;font:400 16px/1.5 var(--dp-sans);color:var(--dp-ink-2);margin-top:4px}
+/* Essentials */
+.dp-prose .dp-ess-group{font:600 15px/1.3 var(--dp-sans);color:var(--dp-ink-2);margin:0 0 4px;letter-spacing:0}
+.dp-prose .dp-ess-group#prayers{margin-top:64px}
+.dp-ess{border-top:1px solid var(--dp-rule);padding-top:6px;margin-bottom:40px;scroll-margin-top:24px}
+.dp-ess h2{margin-top:22px!important}
+.dp-prose .dp-verse{line-height:1.75}
+.dp-prose .dp-ess-note{font:400 15px/1.5 var(--dp-sans);color:var(--dp-ink-2)}

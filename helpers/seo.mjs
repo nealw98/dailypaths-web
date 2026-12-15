@@ -27,6 +27,8 @@ export function generateSitemap(readings, topics, steps = [], lastmodFor = () =>
     urls.push({ path: `/${slug}/`, priority: '0.8', changefreq: 'weekly' });
   }
 
+  urls.push({ path: '/essentials/', priority: '0.6', changefreq: 'monthly' });
+
   // Principles index
 
   // Individual principle (topic) pages

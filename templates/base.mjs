@@ -46,6 +46,7 @@ function navItems() {
     { id: 'reflection', label: 'Reflections', href: bp('/reflections/') },
     { id: 'articles', label: 'Articles', href: bp('/articles/') },
     { id: 'guides', label: 'Guides', href: bp('/guides/') },
+    { id: 'essentials', label: 'Essentials', href: bp('/essentials/') },
     { id: 'app', label: 'The app', href: bp('/#app') },
   ];
 }
@@ -209,7 +210,7 @@ ${bodyContent}
 
   <footer class="dp-footer">
     <div class="dp-wrap">
-      <div><h2>Read</h2><ul><li><a href="${bp('/')}">Today’s reading</a></li><li><a href="${bp('/reflections/')}">All reflections</a></li><li><a href="${bp('/traditions/')}">Traditions</a></li><li><a href="${bp('/concepts/')}">Concepts</a></li></ul></div>
+      <div><h2>Read</h2><ul><li><a href="${bp('/')}">Today’s reading</a></li><li><a href="${bp('/reflections/')}">All reflections</a></li><li><a href="${bp('/traditions/')}">Traditions</a></li><li><a href="${bp('/concepts/')}">Concepts</a></li><li><a href="${bp('/essentials/')}">Essentials</a></li></ul></div>
       <div><h2>Learn</h2><ul><li><a href="${bp('/guides/finding-help/')}">New to Al-Anon</a></li><li><a href="${bp('/articles/')}">Articles</a></li><li><a href="${bp('/guides/')}">Guides</a></li></ul></div>
       <div><h2>App</h2><ul><li><a href="${APP_STORE_URL}" rel="noopener noreferrer">iPhone</a></li><li><a href="${PLAY_STORE_URL}" rel="noopener noreferrer">Android</a></li><li><a href="${bp('/support/')}">Support</a></li></ul></div>
       <div><h2>About</h2><ul><li><a href="${bp('/about-project/')}">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="${bp('/privacy/')}">Privacy</a></li><li><a href="${bp('/terms/')}">Terms</a></li></ul></div>
