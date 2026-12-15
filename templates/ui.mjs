@@ -130,19 +130,19 @@ export function storeButtons({ short = false } = {}) {
 /** The full app section. Homepage only. */
 export function appSection() {
   const features = [
-    ['Daily reading', 'The same reflection, each morning'],
+    ['Daily reading', 'The same reflection as the website'],
     ['Journal', 'Write freely about what’s on your mind'],
     ['Gratitude', 'Count your blessings today'],
     ['Spot Check', 'Work through what’s happening right now'],
     ['Nightly Review', 'Reflect on your day'],
     ['Speakers', 'A library of Al-Anon speakers to listen to'],
-    ['Prayers', 'Familiar prayers, ready when you need them'],
+    ['Prayers', 'The prayers read at Al-Anon meetings'],
   ];
   return `<section class="dp-app" id="app" aria-labelledby="app-heading">
     <div class="dp-wrap">
       <div>
         <h2 id="app-heading">The Daily Paths app</h2>
-        <p class="dp-lede">Today’s reading, plus the tools to work your program every day, in your pocket.</p>
+        <p class="dp-lede">Today’s reading, plus a journal, a gratitude list, spot check and a nightly review.</p>
         <ul class="dp-feat">
 ${features.map(([b, t]) => `          <li><b>${b}</b><span>${t}</span></li>`).join('\n')}
         </ul>

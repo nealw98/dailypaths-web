@@ -391,7 +391,7 @@ const notFoundHtml = wrapInLayout({
   bodyContent: designPlainPage(`
         <h1 class="page-title">Page not found</h1>
         <p class="page-description">The page you’re looking for isn’t here.</p>
-        <p>It may have moved when the site was reorganized. These are good places to start:</p>
+        <p>Try one of these:</p>
         <ul>
           <li><a href="${bp('/')}">Today’s reading</a></li>
           <li><a href="${bp('/reflections/')}">All reflections</a></li>

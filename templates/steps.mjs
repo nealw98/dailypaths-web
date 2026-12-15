@@ -482,7 +482,6 @@ export function renderStepPage(step) {
   <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a> &nbsp;/&nbsp; <a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a></p>
     <h1 id="page-title">Step ${stepWord}: ${essayTitle || step.principle}</h1>
-    ${STEP_TAGLINES[step.number] ? `<p class="dp-sub">${STEP_TAGLINES[step.number]}</p>` : ''}
   </div></section>
   <section class="dp-page"><div class="dp-wrap">
     <article class="dp-col dp-prose dp-chapter">
