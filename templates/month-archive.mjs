@@ -48,7 +48,7 @@ export function renderMonthArchivePage(monthIndex, readings) {
     <div class="dp-col dp-prose">
       <figure class="dp-quote"><blockquote><p>“${step.text.replace(/\.$/, '')}.”</p></blockquote><figcaption>${stepName}</figcaption></figure>
       <p>${markdownToHtml(stepOpening.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')).replace(/^<p>|<\/p>$/g, '')}</p>
-      <p class="dp-about"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">About ${stepName}</a><span>What this Step asks of us, from the Twelve Steps guide</span></p>
+      <p class="dp-about"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">About ${stepName}</a><span>The essay on this Step, from the Twelve Steps guide</span></p>
       <h2>Readings on ${stepName}</h2>
       <ul class="dp-list">
 ${readingItems.join('\n')}
