@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { wrapInLayout } from '../base.mjs';
-import { terminalBand, hubIntro } from '../ui.mjs';
 import { STEPS } from '../steps.mjs';
 import { bp } from '../../helpers/config.mjs';
 import { stepRecordSlug } from '../../helpers/slug-utils.mjs';
@@ -10,43 +9,50 @@ const TITLE = 'The Twelve Steps of Al-Anon';
 // PLACEHOLDER intro — not approved launch copy. The Step cards below reuse the
 // existing "12 Steps at a glance" key takeaways (helpers/steps-glance.json).
 const SUBTITLE = 'Key takeaways and core principles for each Step, with links to explore each Step and its daily reflections.';
-const INTRO = 'The Twelve Steps are Al-Anon’s program of recovery. You do not have to take them in order, or all at once. Each card below summarizes one Step; follow its link to read more, or go straight to the reflections gathered under it.';
+const INTRO = 'The Twelve Steps are Al-Anon’s program of recovery. You do not have to take them in order, or all at once. Each section below summarizes one Step; follow its link to read more, or go straight to the reflections gathered under it.';
 
-const WORDS = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 const glance = JSON.parse(readFileSync(new URL('../../helpers/steps-glance.json', import.meta.url), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function card(item) {
+function section(item) {
   const step = STEPS.find(s => s.number === item.number);
-  const word = WORDS[item.number - 1];
   const points = item.points.map(p => {
     const i = p.indexOf(':');
     return `<li><strong>${esc(p.slice(0, i + 1))}</strong> ${esc(p.slice(i + 1).trim())}</li>`;
   }).join('');
-  return `<article class="ts-card" aria-labelledby="ts-step-${item.number}">
-      <h2 id="ts-step-${item.number}"><span class="ts-eyebrow">Step ${word}</span><span class="visually-hidden">: </span>${esc(item.title)}</h2>
-      <p class="ts-principle"><span>Core principle</span> ${esc(item.principle)}</p>
-      <ul>${points}</ul>
-      <p class="ts-links"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">Read about Step ${word} <span aria-hidden="true">&rarr;</span></a><a href="${bp(`/months/${step.monthSlug}/`)}">Step ${word} reflections <span aria-hidden="true">&rarr;</span></a></p>
-    </article>`;
+  return `<section class="dp-ts" id="step-${item.number}" aria-labelledby="ts-step-${item.number}">
+        <h2 id="ts-step-${item.number}">Step ${item.number}: ${esc(item.title)}</h2>
+        <p class="dp-ts-text">${step.text}</p>
+        <p class="dp-ts-principle">Core principle: ${esc(item.principle)}</p>
+        <ul>${points}</ul>
+        <p class="dp-ts-links"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">Read about Step ${item.number}</a><a href="${bp(`/months/${step.monthSlug}/`)}">${step.month} reflections on Step ${item.number}</a></p>
+      </section>`;
 }
 
 export function renderTwelveStepsGuide() {
+  const contents = glance.map(i => `<li><a href="#step-${i.number}">Step ${i.number}: ${esc(i.title)}</a></li>`).join('');
   const bodyContent = `
-    <nav class="collection-rail" aria-label="Breadcrumb"><div class="collection-rail-inner"><a href="${bp('/guides/')}">&larr; Back to Guides</a><span aria-current="page">The Twelve Steps</span></div></nav>
-    ${hubIntro({ eyebrow: 'Guide', title: TITLE, subtitle: SUBTITLE, id: 'twelve-steps-title' })}
-    <figure class="ts-hero sd-wrap"><img class="photo-hero-img" src="${bp('/assets/guides/twelve-steps/stone-steps-hero.webp')}" alt="Worn stone steps rise through a leafy garden toward a sunlit opening." width="1672" height="941" fetchpriority="high"></figure>
-    <section class="ts-list sd-wrap" aria-label="The Twelve Steps">
-      <p class="ts-intro">${INTRO}</p>
-      ${glance.map(card).join('\n')}
-    </section>
-    ${terminalBand()}`;
+  <section class="dp-band" aria-labelledby="twelve-steps-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a></p>
+    <h1 id="twelve-steps-title">${TITLE}</h1>
+    <p class="dp-sub">${SUBTITLE}</p>
+  </div></section>
+  <section class="dp-page dp-ts-page"><div class="dp-wrap">
+    <div class="dp-col dp-prose">
+      <figure class="dp-hero-img"><img src="${bp('/assets/guides/twelve-steps/stone-steps-hero.webp')}" alt="Worn stone steps rise through a leafy garden toward a sunlit opening." width="1672" height="941" fetchpriority="high"></figure>
+      <p>${INTRO}</p>
+      ${glance.map(section).join('\n      ')}
+    </div>
+    <aside class="dp-side" aria-label="In this guide">
+      <div class="dp-box dp-contents dp-ts-contents"><h2>The Steps</h2><ul>${contents}</ul></div>
+    </aside>
+  </div></section>`;
   return wrapInLayout({
     title: 'The 12 Steps of Al-Anon: Key Takeaways for Each Step | Daily Paths',
     description: 'The 12 Steps of Al-Anon at a glance: the key takeaways and core principle of each Step, with links to the full Step and its daily reflections.',
     canonicalPath: TWELVE_STEPS_PATH,
     bodyContent,
-    bodyClass: 'page-editorial page-twelve-steps',
+    bodyClass: 'page-editorial page-twelve-steps dp-only',
     ogType: 'article',
     navSection: 'guides',
     hasAppPanel: true,

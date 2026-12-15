@@ -1,5 +1,5 @@
 import { wrapInLayout } from './base.mjs';
-import { terminalBand } from './ui.mjs';
+import { dpBand } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 import { readingSlug } from '../helpers/slug-utils.mjs';
 import { loadFavoriteReadings, readingTeaser } from '../helpers/favorite-readings.mjs';
@@ -40,23 +40,17 @@ export function renderFavoriteReadingsPage(readings, ratingsMap = new Map()) {
     return end !== undefined ? text.slice(0, end + 1) : text.slice(0, 150).replace(/\s+\S*$/, '') + '…';
   };
 
-  const cards = favorites.map((reading, index) => {
+  const cards = favorites.map(reading => {
     const thought = readingTeaser(reading, Infinity);
     const excerpt = excerptFor(reading);
     const href = bp(`/${readingSlug(reading.day_of_year, reading.title)}/`);
     return `
-          <li class="favorite-reading">
-            <article class="favorite-reading-card">
-              <span class="favorite-reading-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-              <div class="favorite-reading-content">
-                <span class="favorite-reading-date">${escapeHtml(reading.display_date)}</span>
-                <h2 class="favorite-reading-title">${escapeHtml(reading.title || 'Daily Reading')}</h2>
-                ${thought ? `<p class="favorite-reading-thought">${escapeHtml(thought)}</p>` : ''}
-                ${excerpt ? `<p class="favorite-reading-excerpt">${escapeHtml(excerpt)}</p>` : ''}
-                <a class="favorite-reading-cta" href="${href}">Read the reflection <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </article>
-          </li>`;
+        <li class="dp-fav">
+          <p class="dp-fav-date">${escapeHtml(reading.display_date)}</p>
+          <h2><a href="${href}">${escapeHtml(reading.title || 'Daily Reading')}</a></h2>
+          ${thought ? `<p class="dp-ts-text">${escapeHtml(thought)}</p>` : ''}
+          ${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}
+        </li>`;
   }).join('');
 
   function escapeHtml(value) {
@@ -65,25 +59,23 @@ export function renderFavoriteReadingsPage(readings, ratingsMap = new Map()) {
   }
 
   const bodyContent = `
-    <div class="wrap section--md">
-      <nav class="ma-back-nav">
-        <a href="${bp('/reflections/')}" class="ma-back-link">&larr; All reflection collections</a>
-      </nav>
-      <header class="ma-header favorite-readings-header">
-        <h1 class="ma-title">Favorite Readings</h1>
-        <p class="ma-subtitle">The reflections readers return to most.</p>
-      </header>
-      <ol class="favorite-reading-list">${cards}
+  ${dpBand({ title: 'Favorite Readings', sub: 'The reflections readers return to most.', crumbs: [['Reflections', bp('/reflections/')]] })}
+  <section class="dp-page"><div class="dp-wrap">
+    <div class="dp-col dp-prose">
+      <ol class="dp-favs">${cards}
       </ol>
     </div>
-    ${terminalBand()}`;
+    <aside class="dp-side" aria-label="More reflections">
+      <div class="dp-box"><h2>More reflections</h2><ul><li><a href="${bp('/')}">Today’s reading</a><span>The reflection for today</span></li><li><a href="${bp('/reflections/')}">All reflections</a><span>Every Step, Tradition and Concept</span></li></ul></div>
+    </aside>
+  </div></section>`;
 
   return wrapInLayout({
     title: 'Favorite Daily Reflections — Daily Paths',
     description: 'Ten reader favorite daily reflections, each with its Thought for the Day and an excerpt from the reading.',
     canonicalPath: '/reflections/favorites/',
     bodyContent,
-    bodyClass: 'page-month-archive page-favorite-readings',
+    bodyClass: 'page-month-archive page-favorite-readings dp-only',
     navSection: 'reflection',
     hasAppPanel: true,
   });
