@@ -24,8 +24,6 @@ export function renderHomePage(reading, allReadings = []) {
   const todayIdx = allReadings.findIndex(r => r.day_of_year === reading.day_of_year);
   const favoriteByDay = new Map(allReadings.map(r => [r.day_of_year, r]));
   const favoriteReadings = (loadFavoriteReadings() || []).map(day => favoriteByDay.get(day)).filter(Boolean).slice(0, 5);
-  const recentReadings = todayIdx < 0 ? [] : Array.from({ length: 6 }, (_, i) =>
-    allReadings[(todayIdx - 1 - i + allReadings.length) % allReadings.length]).filter(Boolean);
   const guides = launchItems(GUIDES, IS_PREVIEW);
   const articles = launchItems(ARTICLES, IS_PREVIEW);
   const featuredGuides = [themePath('powerlessness'), themePath('boundaries'), themePath('detachment')].map(path => guides.find(g => g.path === path)).filter(Boolean);
@@ -81,12 +79,8 @@ export function renderHomePage(reading, allReadings = []) {
           <a class="dp-link" href="${bp('/reflections/')}">All reflections</a>
         </div>
       </div>
-      <aside class="dp-side" aria-label="Earlier readings">
-        ${recentReadings.length ? `<h2>Earlier this week</h2>
-        <ul class="dp-week">
-          ${recentReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
-        </ul>` : ''}
-        ${favoriteReadings.length ? `<h2 class="dp-side-next">Readers’ favorites</h2>
+      <aside class="dp-side" aria-label="Readers’ favorites">
+        ${favoriteReadings.length ? `<h2>Readers’ favorites</h2>
         <ul class="dp-week">
           ${favoriteReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
         </ul>
