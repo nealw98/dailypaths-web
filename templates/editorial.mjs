@@ -18,13 +18,14 @@ const plain = value => String(value || '').replace(/<[^>]*>/g, '').replace(/\\n/
 const NUMBER_WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 const programWords = tag => String(tag || '').replace(/\b(\d+)\b/, m => NUMBER_WORDS[Number(m) - 1] || m);
 
-export function renderHomePage(reading, allReadings = [], favoriteCounts = new Map()) {
-  // This month's five most loved readings from the app: likes, with each saved
-  // favorite counting twice. The list turns over on the 1st with the month's
-  // Step. Today's reading is already the page, so it is left out. With no counts
-  // at all, the hand-chosen favorites stand in.
+export function renderHomePage(reading, allReadings = [], favoriteScores = new Map()) {
+  // This month's five most loved readings from the app, by the adjusted score in
+  // helpers/monthly-favorites.mjs (likes and saves, compared with the other
+  // readings shown the same week). The list turns over on the 1st with the
+  // month's Step. Today's reading is already the page, so it is left out. With
+  // no scores at all, the hand-chosen favorites stand in.
   const readingMonth = dayToMonthIndex(reading.day_of_year);
-  const score = day => { const c = favoriteCounts.get(day); return c ? (c.positive || 0) + 2 * (c.favorites || 0) : 0; };
+  const score = day => favoriteScores.get(day) || 0;
   const monthRanked = allReadings
     .filter(r => dayToMonthIndex(r.day_of_year) === readingMonth && r.day_of_year !== reading.day_of_year && score(r.day_of_year) > 0)
     .sort((a, b) => score(b.day_of_year) - score(a.day_of_year) || a.day_of_year - b.day_of_year)

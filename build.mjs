@@ -24,6 +24,7 @@ import { fetchAllReadings } from './helpers/fetch-readings.mjs';
 import { fetchAllSteps } from './helpers/fetch-steps.mjs';
 import { fetchAllThemes } from './helpers/fetch-themes.mjs';
 import { fetchReadingRatings } from './helpers/fetch-ratings.mjs';
+import { fetchAdjustedFavoriteScores } from './helpers/monthly-favorites.mjs';
 import { fetchApprovedShares } from './helpers/fetch-shares.mjs';
 import { dayToSlug, readingSlug, stepRecordSlug, useFrozenReadingSlugs } from './helpers/slug-utils.mjs';
 import { loadReadingSlugs, createSlugResolver } from './helpers/reading-slugs.mjs';
@@ -245,18 +246,19 @@ const todayReading = readings[todayIdx >= 0 ? todayIdx : 0];
 const todayPrev = readings[(todayIdx - 1 + readings.length) % readings.length];
 const todayNext = readings[(todayIdx + 1) % readings.length];
 
-// "This month's favorites" in the homepage sidebar: app likes and favorites, read
-// fresh each night so the list follows readers. Only the homepage uses these
-// fresh counts; every other page keeps the captured snapshot above. If Supabase
-// can't be reached, the snapshot stands in.
-let monthFavoriteCounts = ratingsMap;
+// "This month's favorites" in the homepage sidebar: app likes and favorites,
+// each reading compared with the others shown the same week (see
+// helpers/monthly-favorites.mjs), read fresh each night. Only the homepage uses
+// these; every other page keeps the captured snapshot above. If Supabase can't
+// be reached, the snapshot's plain totals stand in.
+let monthFavoriteScores = new Map([...ratingsMap].map(([day, c]) => [day, (c.positive || 0) + 2 * (c.favorites || 0)]));
 try {
-  const fresh = await fetchReadingRatings(readings);
-  if (fresh.size > 0) monthFavoriteCounts = fresh;
+  const adjusted = await fetchAdjustedFavoriteScores(readings, now);
+  if (adjusted.size > 0) monthFavoriteScores = adjusted;
 } catch (error) {
-  console.warn(`  Fresh favorites unavailable (${error.message}); using the snapshot`);
+  console.warn(`  Adjusted favorites unavailable (${error.message}); using the snapshot`);
 }
-writePage(join(outDir, 'index.html'), renderHomePage(todayReading, readings, monthFavoriteCounts));
+writePage(join(outDir, 'index.html'), renderHomePage(todayReading, readings, monthFavoriteScores));
 
 for (const [path, render] of [['articles', renderArticlesPage], ['guides', renderGuidesPage], ['reflections', () => renderReflectionsPage(todayReading, readings)]]) {
   mkdirSync(join(outDir, path), {recursive:true});
