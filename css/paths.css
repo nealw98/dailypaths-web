@@ -443,3 +443,4 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 /* Homepage: the newcomer block is an inset card, so it reads apart from the tinted app band below */
 .dp-newcomer .dp-wrap{background:var(--dp-tint);border:1px solid var(--dp-brand);border-radius:8px;padding:40px 44px;margin-top:48px;margin-bottom:56px;max-width:calc(min(1240px,100%) - 56px)}
 @media (max-width:860px){.dp-newcomer .dp-wrap{padding:24px 20px;margin:32px 16px 40px;max-width:none}}
+.dp-preview aside h2.dp-side-next{margin-top:40px}
