@@ -1,5 +1,4 @@
 import { wrapInLayout } from './base.mjs';
-import { designPlainPage } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 
 // Reviewed and approved by Neal, October 4, 2026. These terms are for the website only; the app links
@@ -99,7 +98,7 @@ export function renderTermsPage() {
     title: 'Terms of Service | Al-Anon Daily Paths',
     description: 'Terms of service for the Daily Paths website.',
     canonicalPath: '/terms/',
-    bodyContent: designPlainPage(bodyContent),
-    bodyClass: 'page-terms dp-only',
+    bodyContent,
+    bodyClass: 'page-terms',
   });
 }

@@ -3,7 +3,6 @@ import { TYPOGRAPHY_REVIEW_PATH, GUIDE_REVIEW_PATH } from '../helpers/typography
 import { GUIDES, ARTICLES } from '../helpers/content-catalog.mjs';
 import { launchItems } from '../helpers/launch-review.mjs';
 import { syncHeroSocialImage } from '../helpers/social-image.mjs';
-import { appStrip, APP_STORE_URL, PLAY_STORE_URL } from './ui.mjs';
 
 function brandIcon() {
   return `<img class="brand-mark-icon" src="${bp('/assets/favicon-48.png')}" srcset="${bp('/assets/favicon-48.png')} 48w, ${bp('/assets/app-icon.png')} 192w" sizes="42px" width="42" height="42" alt="">`;
@@ -17,23 +16,21 @@ function newsletterInvitation() {
   const endpoint = (process.env.SUPABASE_URL || '').replace(/\/$/, '') + '/functions/v1/newsletter-signup';
   const key = process.env.SUPABASE_ANON_KEY || '';
   if (!key || !process.env.SUPABASE_URL) throw new Error('Newsletter requires the public Supabase URL and anon key.');
-  // The outer class stays "site-newsletter": helpers/site-chrome.mjs and js/newsletter.js look for it.
   return `<section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="dp-mail"><div class="dp-wrap">
-      <div class="dp-mail-copy">
-        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
-        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="${bp('/privacy/')}">Privacy</a></p>
-      </div>
+    <div class="site-newsletter-inner">
+      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
+      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
       <form class="site-newsletter-form" data-newsletter-form data-endpoint="${escapeAttr(endpoint)}" data-key="${escapeAttr(key)}">
         <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
-        <button class="site-newsletter-button" type="submit">Sign up</button>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
+        <button class="site-newsletter-button" type="submit">Sign me up</button>
         <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="newsletter-status" role="status" aria-live="polite"></p>
+        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
       </form>
+      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="${bp('/privacy/')}">Privacy</a></p>
       <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
-    </div></div>
+    </div>
   </section>`;
 }
 
@@ -42,12 +39,9 @@ function newsletterInvitation() {
  */
 function navItems() {
   return [
-    { id: 'home', label: 'Today', href: bp('/') },
     { id: 'reflection', label: 'Reflections', href: bp('/reflections/') },
-    { id: 'articles', label: 'Articles', href: bp('/articles/') },
-    { id: 'guides', label: 'Guides', href: bp('/guides/') },
-    { id: 'essentials', label: 'Essentials', href: bp('/essentials/') },
-    { id: 'app', label: 'The app', href: bp('/#app') },
+    { id: 'articles', label: 'Articles', href: bp('/articles/'), menu: launchItems(ARTICLES, IS_PREVIEW) },
+    { id: 'guides', label: 'Guides', href: bp('/guides/'), menu: launchItems(GUIDES, IS_PREVIEW) },
   ];
 }
 
@@ -80,12 +74,8 @@ export function wrapInLayout({
   navSection = '',
   hasAppPanel = false,
   typographyPreview = false,
-  hideAppStrip = false,
 }) {
-  const isHome = bodyClass.split(' ').includes('page-home');
-  // Pages rebuilt in the new design load only css/paths.css; older pages keep their
-  // own styles underneath it.
-  const designOnly = bodyClass.split(' ').includes('dp-only');
+  const isHome = bodyClass === 'page-home';
   const isGuide = GUIDES.some(guide => guide.path === canonicalPath) || canonicalPath === GUIDE_REVIEW_PATH;
   const isArticle = !isGuide && bodyClass.includes('page-topic-detail');
   if (isGuide && !bodyClass.includes('content-guide')) bodyClass += ' content-guide';
@@ -96,12 +86,25 @@ export function wrapInLayout({
   const ogImageUrl = new URL(ogImage || '/assets/og-image.png', BASE_URL).href;
   const twitterCard = ogImage ? 'summary_large_image' : 'summary';
 
-  const nav = navItems();
-  const isActive = n => n.id === navSection || (n.also || []).includes(navSection) || (isHome && n.id === 'home');
+  const nav = isHome ? navItems() : [{ id: 'home', label: 'Home', href: bp('/') }, ...navItems()];
 
-  const desktopNav = nav.map(n => `          <li><a href="${n.href}"${isActive(n) ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('\n');
+  const desktopNav = nav.map(n => {
+    const active = n.id === navSection;
+    if (n.menu) {
+      const items = n.menu.map(i => `<a href="${bp(i.path)}">${escapeHtml(i.title)}</a>`).join('');
+      return `        <div class="nav-item" data-nav-item>
+          <a href="${n.href}" class="nav-link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${n.label}</a>
+          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show ${n.label} menu"></button>
+          <div class="nav-dropdown${n.menu.length > 8 ? ' nav-dropdown--long' : ''}">${items}<a class="nav-dropdown-all" href="${n.href}">All ${n.label.toLowerCase()}</a></div>
+        </div>`;
+    }
+    return `        <a href="${n.href}" class="nav-link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${n.label}</a>`;
+  }).join('\n');
 
-  const mobileNav = nav.map(n => `        <a href="${n.href}" class="mobile-menu-row"${isActive(n) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('\n');
+  const mobileNav = nav.map(n => {
+    const active = n.id === navSection;
+    return `        <a href="${n.href}" class="mobile-menu-row${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}><span class="mobile-menu-label">${n.label}</span></a>`;
+  }).join('\n');
 
   return syncHeroSocialImage(`<!DOCTYPE html>
 <html lang="en">
@@ -111,7 +114,7 @@ export function wrapInLayout({
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeAttr(description)}">
   <link rel="canonical" href="${canonicalUrl}">${(noindex || IS_PREVIEW) ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
-  <meta name="theme-color" content="#366662">
+  <meta name="theme-color" content="#f4f1ea">
 
   <!-- Open Graph -->
   <meta property="og:title" content="${escapeAttr(title)}">
@@ -135,13 +138,12 @@ export function wrapInLayout({
   <link rel="icon" type="image/x-icon" sizes="256x256" href="${bp('/assets/favicon.ico')}">
   <link rel="apple-touch-icon" sizes="512x512" href="${bp('/assets/favicon.png')}">
 
-  <link rel="preload" href="${bp('/assets/fonts/source-serif-4-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${bp('/assets/fonts/cormorant-garamond-italic-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 
-  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
-  ${designOnly ? '' : `${isHome ? `<link rel="stylesheet" href="${bp('/css/editorial-home.css')}?v=home-header-band-1">` : `<link rel="stylesheet" href="${bp('/css/style.css')}?v=brand-icon-1"><link rel="stylesheet" href="${bp('/css/soft-daylight.css')}?v=brand-icon-1">`}
+  <!-- Page structure first, then the shared Daily Paths design system. -->
+  ${isHome ? `<link rel="stylesheet" href="${bp('/css/editorial-home.css')}?v=home-header-band-1">` : `<link rel="stylesheet" href="${bp('/css/style.css')}?v=brand-icon-1"><link rel="stylesheet" href="${bp('/css/soft-daylight.css')}?v=brand-icon-1">`}
   <link rel="stylesheet" href="${bp('/css/tokens/fonts.css')}?v=wordmark-loading-1">
-  <link rel="stylesheet" href="${bp('/css/site-system.css')}?v=reflection-search-3">`}
-  <link rel="stylesheet" href="${bp('/css/paths.css')}?v=1">
+  <link rel="stylesheet" href="${bp('/css/site-system.css')}?v=reflection-search-3">
   <meta name="site-mode" content="${IS_PREVIEW ? 'preview' : 'production'}">
 
   ${structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]).map(json => `<!-- Structured Data -->
@@ -180,20 +182,24 @@ ${json}
   </script>
 `}
 </head>
-<body class="dp${bodyClass ? ` ${bodyClass}` : ''}">
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="dp-header">
-    <div class="dp-wrap">
-      <a href="${bp('/')}" class="dp-brand"><img src="${bp('/assets/favicon-48.png')}" width="30" height="30" alt="">Daily Paths</a>
-      <nav class="dp-nav" aria-label="Main navigation">
-        <ul>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="${bp('/')}" class="brand">
+        ${brandLockup()}
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <nav class="site-nav" aria-label="Main navigation">
 ${desktopNav}
-        </ul>
       </nav>
-      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span data-menu-label>Menu</span>
+      </button>
     </div>
-    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
       <nav aria-label="Mobile navigation">
 ${mobileNav}
       </nav>
@@ -205,23 +211,36 @@ ${mobileNav}
 ${bodyContent}
   </main>
 
-  ${isHome || hideAppStrip ? '' : appStrip()}
   ${hideNewsletter ? '' : newsletterInvitation()}
 
-  <footer class="dp-footer">
-    <div class="dp-wrap">
-      <div><h2>Read</h2><ul><li><a href="${bp('/')}">Today’s reading</a></li><li><a href="${bp('/reflections/')}">All reflections</a></li><li><a href="${bp('/traditions/')}">Traditions</a></li><li><a href="${bp('/concepts/')}">Concepts</a></li><li><a href="${bp('/essentials/')}">Essentials</a></li></ul></div>
-      <div><h2>Learn</h2><ul><li><a href="${bp('/guides/finding-help/')}">New to Al-Anon</a></li><li><a href="${bp('/articles/')}">Articles</a></li><li><a href="${bp('/guides/')}">Guides</a></li></ul></div>
-      <div><h2>App</h2><ul><li><a href="${APP_STORE_URL}" rel="noopener noreferrer">iPhone</a></li><li><a href="${PLAY_STORE_URL}" rel="noopener noreferrer">Android</a></li><li><a href="${bp('/support/')}">Support</a></li></ul></div>
-      <div><h2>About</h2><ul><li><a href="${bp('/about-project/')}">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="${bp('/privacy/')}">Privacy</a></li><li><a href="${bp('/terms/')}">Terms</a></li></ul></div>
-      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with Al-Anon Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
+
+    <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <p class="footer-col-title">About</p>
+        <nav class="footer-links" aria-label="About">
+          <a href="${bp('/about-project/')}">About the project</a>
+          <a href="${bp('/support/')}">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <nav class="footer-links" aria-label="Legal">
+          <a href="${bp('/privacy/')}">Privacy</a>
+          <a href="${bp('/terms/')}">Terms</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
+      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
     </div>
   </footer>
 
   <script src="${bp('/js/newsletter.js')}?v=signup-done-4" defer></script>
   <script src="${bp('/js/main.js')}?v=remove-contributions-2" defer></script>
 ${bodyClass.includes('page-reflections-index') ? `  <script src="${bp('/js/reflection-search.js')}?v=3" defer></script>` : ''}
-${bodyClass.split(' ').includes('page-reading') ? `  <script src="${bp('/js/calendar.js')}" defer></script>` : ''}
+${bodyClass === 'page-reading' ? `  <script src="${bp('/js/calendar.js')}" defer></script>` : ''}
 </body>
 </html>`, BASE_URL);
 }

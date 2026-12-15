@@ -7,6 +7,7 @@ import { THEME_TO_TOPIC, TOPICS } from '../helpers/theme-data.mjs';
 import { themeDestination, pickSiblings, readingGroup, groupingTheme } from '../helpers/theme-destinations.mjs';
 import { destinationMeta } from '../helpers/destination-catalog.mjs';
 import { STEPS, STEP_HOOKS } from './steps.mjs';
+import { quoteBlock, pill, terminalBand } from './ui.mjs';
 import { TYPOGRAPHY_REVIEW_PATH } from '../helpers/typography-review.mjs';
 import { themePath } from '../helpers/theme-pages.mjs';
 import { COLLECTION_PAGES } from '../helpers/collection-pages.mjs';
@@ -67,7 +68,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   //
   // Only the date goes inside <time>, so the machine-readable date does not end
   // up wrapping the words around it.
-  const heroEyebrow = `Al-Anon daily reflection, <time datetime="${isoDate}">${reading.display_date}</time>`;
+  const heroEyebrow = `Al-Anon daily reflection &middot; <time datetime="${isoDate}">${reading.display_date}</time>`;
 
   // Theme destinations support the discovery sections below the reading.
   const theme = reading.secondary_theme;
@@ -91,8 +92,24 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   const programPath = stepPath
     || (collectionPage ? `${collectionPage.path}#${collectionMatch[1].toLowerCase()}-${collectionMatch[2]}` : null);
 
+  // Keep only the primary Step, Tradition, or Concept pill above the reading.
+  const pills = [];
+  if (reading.step_theme) {
+    const principleWords = reading.step_theme.replace(/\b(\d+)\b/, m => NUMBER_WORDS[Number(m) - 1] || m);
+    pills.push(programPath ? pill(principleWords, { href: bp(programPath) }) : pill(principleWords));
+  }
+
   // Source quotation
   const { paragraphs: quoteParas, citation } = parseQuote(reading.quote);
+  const quoteHtml = quoteParas.length
+    ? `<div class="quote-panel rd-quote">
+            ${quoteBlock({
+              text: quoteParas.map(p => `<p style="margin:0 0 10px">${p}</p>`).join(''),
+              attribution: citation,
+            })}
+          </div>`
+    : '';
+
   const openingHtml = textToHtmlParagraphs(reading.opening).replace('<p>', '<p class="type-lede">');
   const bodyHtml = textToHtmlParagraphs(reading.body);
   const applicationHtml = reading.application ? textToHtmlParagraphs(reading.application) : '';
@@ -129,7 +146,12 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
       const cards = siblings.map(r => {
         const teaser = readingTeaser(r);
         return `
-          <a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-d">${r.display_date}</span><span class="dp-t">${r.title}</span>${teaser ? `<span class="dp-x">${teaser}</span>` : ''}</a>`;
+          <a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}" class="kr-card">
+            <span class="kr-card-date">${r.display_date}</span>
+            <span class="kr-card-title">${r.title}</span>
+            ${teaser ? `<span class="kr-card-teaser">${teaser}</span>` : ''}
+            <span class="kr-card-cta">Read</span>
+          </a>`;
       }).join('');
 
       const programWords = group.kind === 'program'
@@ -145,13 +167,11 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
           ? `More on ${(theme || 'this').toLowerCase()}`
           : `More on ${programWords}`;
       keepReadingHtml = `
-  <section class="dp-related" aria-labelledby="keep-reading-heading">
-    <div class="dp-wrap">
-      <h2 id="keep-reading-heading">${heading}</h2>
-      <div class="dp-cards">${cards}
+    <section class="wrap wrap--article section--lg kr-section" aria-labelledby="keep-reading-heading">
+      <h2 class="section-title" id="keep-reading-heading">${heading}</h2>
+      <div class="kr-grid">${cards}
       </div>
-    </div>
-  </section>`;
+    </section>`;
     }
   }
 
@@ -173,68 +193,75 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
       }
       : null;
 
-  // The band: this month's Step, the day count, and a row of the month's days.
-  const monthStep = STEPS[monthIdx];
-  const monthName = monthStep.month;
-  const daysInMonth = DAYS_IN_MONTH[monthIdx];
-  let firstDay = 1;
-  for (let m = 0; m < monthIdx; m++) firstDay += DAYS_IN_MONTH[m];
-  const byDay = new Map(allReadings.map(r => [r.day_of_year, r]));
-  const dayRow = Array.from({ length: daysInMonth }, (_, i) => {
-    const r = byDay.get(firstDay + i);
-    const href = r ? `/${readingSlug(r.day_of_year, r.title)}/` : `/${monthStep.monthSlug}-${i + 1}/`;
-    const current = i + 1 === dayOfMonth;
-    return `<li><a href="${bp(href)}" aria-label="${monthName} ${i + 1}${r ? `: ${r.title.replace(/"/g, '&quot;')}` : ''}"${current ? ' aria-current="page"' : ''}>${i + 1}</a></li>`;
-  }).join('');
-  const readingTag = reading.step_theme ? reading.step_theme.replace(/\b(\d+)\b/, m => NUMBER_WORDS[Number(m) - 1] || m) : '';
-  const tagLink = readingTag && programPath ? `<a href="${bp(programPath)}">${readingTag}</a>` : readingTag;
+  const deeperCards = [];
+  if (destination && destinationPath) deeperCards.push({ ...destination, path: destinationPath });
+  // A theme pointing at the reflection's own collection would repeat the card.
+  if (programCard && !deeperCards.some(card => card.path === programCard.path)) deeperCards.push(programCard);
 
-  // Sidebar: the reading's own Step (or Tradition/Concept), the guide or article
-  // its theme points to, and a way in for newcomers.
-  const sideBoxes = [];
-  if (programCard) sideBoxes.push(`<div class="dp-box"><h2>${stepData ? 'This reading’s Step' : collectionMatch ? `This reading’s ${collectionMatch[1]}` : 'Reflections'}</h2><a class="dp-big" href="${bp(programCard.path)}">${programCard.title}</a><p>${programCard.description}</p></div>`);
-  if (destination && destinationPath && destinationPath !== programCard?.path) sideBoxes.push(`<div class="dp-box"><h2>Related guide</h2><a class="dp-big" href="${bp(destinationPath)}">${destination.title}</a><p>${destination.description}</p></div>`);
-
-  const quoteBox = quoteParas.length
-    ? `<figure class="dp-quote"><blockquote>${quoteParas.map((p, i, all) => `<p>${i === 0 && !/^[“"]/.test(p.trim()) ? '“' : ''}${p}${i === all.length - 1 && !/[”"]$/.test(p.trim()) ? '”' : ''}</p>`).join('')}</blockquote>${citation ? `<figcaption>${citation}</figcaption>` : ''}</figure>`
-    : '';
+  const goDeeperHtml = deeperCards.length ? `
+    <section class="wrap wrap--article deeper-section" aria-labelledby="go-deeper-heading">
+      <p class="section-title" id="go-deeper-heading">Explore further</p>
+      <div class="deeper-grid">
+        ${deeperCards.map(card => `<a href="${bp(card.path)}" class="deeper-card">
+          <span class="deeper-card-type">${card.label}</span>
+          <span class="deeper-card-title">${card.title}</span>
+          <span class="deeper-card-line">${card.description}</span>
+          <span class="deeper-card-cta">${card.cta}</span>
+        </a>`).join('\n        ')}
+      </div>
+    </section>` : '';
 
   const bodyContent = `
-  <section class="dp-band" aria-labelledby="reading-title">
-    <div class="dp-wrap">
-      <p class="dp-running"><span><a href="${bp(`/months/${monthStep.monthSlug}/`)}">Step ${NUMBER_WORDS[monthIdx]}</a>&nbsp; ${monthName}</span><span>Day ${dayOfMonth} of ${daysInMonth}</span></p>
-      <nav aria-label="Readings this month"><ol class="dp-days">${dayRow}</ol></nav>
-      <p class="dp-band-date"><strong>${heroEyebrow}</strong>${tagLink ? ` &nbsp;|&nbsp; ${tagLink}` : ''}</p>
-      <h1 id="reading-title">${reading.title}</h1>
-    </div>
-  </section>
+    <article class="rd-article">
+      <header class="rd-heading" style="margin-bottom:28px">
+        <p class="eyebrow" style="margin:0 0 14px">${heroEyebrow}</p>
+        <h1 style="margin:0; font:var(--type-reflection); letter-spacing:-.4px">${reading.title}</h1>
+      </header>
+      <div class="pill-row rd-pills">
+        ${pills.join('\n        ')}
+      </div>
 
-  <section class="dp-page">
-    <div class="dp-wrap">
-      <article class="dp-col rd-article">
-        ${quoteBox}
-        <div class="dp-prose rd-body">
+      ${quoteHtml}
+
+      <div class="prose-lora rd-body">
         ${openingHtml}
         ${bodyHtml}
-        </div>
-        ${thoughtHtml ? `<div class="dp-call"><h2>Thought for the Day</h2><p>${thoughtHtml}</p></div>` : ''}
-        ${applicationHtml ? `<section class="dp-prose dp-practice" aria-labelledby="practice-heading">
-          <h2 id="practice-heading">Practice</h2>
-          ${applicationHtml}
-        </section>` : ''}
-        <nav class="dp-pager" aria-label="Previous and next reading">
-          <a href="${bp(`/${prevSlug}/`)}"><span>Previous, ${prevReading.display_date}</span><b>${prevReading.title}</b></a>
-          <a class="dp-next" href="${bp(`/${nextSlug}/`)}"><span>Next, ${nextReading.display_date}</span><b>${nextReading.title}</b></a>
-        </nav>
-        <p class="dp-after"><button type="button" data-calendar-trigger data-reading-month="${monthIdx}" data-reading-day="${dayOfMonth}">Reading calendar</button></p>
-        <p class="dp-fine">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery. Published by Daily Growth, LLC.</p>
-      </article>
-      <aside class="dp-side" aria-label="Related to this reading">
-        ${sideBoxes.join('\n        ')}
-      </aside>
+      </div>
+
+      ${applicationHtml ? `<section class="rd-practice" aria-labelledby="practice-heading">
+        <h2 class="eyebrow" id="practice-heading">Practice</h2>
+        <div class="prose-lora">${applicationHtml}</div>
+      </section>` : ''}
+
+      ${thoughtHtml ? `<div class="panel-seafoam reminder-panel">
+        <p class="reminder-label">Today&rsquo;s Reminder</p>
+        <p class="reminder-text">${thoughtHtml}</p>
+      </div>` : ''}
+
+      <nav class="prevnext" aria-label="Previous and next reading">
+        <a href="${bp(`/${prevSlug}/`)}" class="card-elevated prevnext-card">
+          <span class="prevnext-label">&larr; Previous</span>
+          <span class="prevnext-title">${prevReading.title}</span>
+        </a>
+        <a href="${bp(`/${nextSlug}/`)}" class="card-elevated prevnext-card prevnext-card--next">
+          <span class="prevnext-label">Next &rarr;</span>
+          <span class="prevnext-title">${nextReading.title}</span>
+        </a>
+      </nav>
+
+      <p class="rd-calendar-link">
+        <button type="button" class="rd-calendar-trigger" data-calendar-trigger data-reading-month="${monthIdx}" data-reading-day="${dayOfMonth}">Browse the reading calendar</button>
+      </p>
+    </article>
+
+${keepReadingHtml}
+${goDeeperHtml}
+
+    <div class="wrap wrap--article rd-attribution">
+      <p class="fine-print">Written by people with lived experience of someone else&rsquo;s drinking who practice the Twelve Step program of recovery. Published by Daily Growth, LLC.</p>
     </div>
-  </section>
-${keepReadingHtml}`;
+
+    ${terminalBand()}`;
 
   return wrapInLayout({
     title: `${reading.title} – Al-Anon Daily Reflection for ${reading.display_date} | Daily Paths`,
@@ -246,7 +273,8 @@ ${keepReadingHtml}`;
     noindex: typographyPreview,
     ogType: 'article',
     ogImage: `/${slug}/og.jpg`,
-    bodyClass: typographyPreview ? 'page-reading' : 'page-reading dp-only',
+    bodyClass: 'page-reading',
     navSection: 'reflection',
+    hasAppPanel: true,
   });
 }

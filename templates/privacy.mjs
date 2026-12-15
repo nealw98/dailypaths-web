@@ -1,5 +1,4 @@
 import { wrapInLayout } from './base.mjs';
-import { designPlainPage } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 
 export function renderPrivacyPage() {
@@ -289,7 +288,7 @@ export function renderPrivacyPage() {
     title: 'Privacy Policy | Al-Anon Daily Paths',
     description: 'Daily Paths privacy policy for the website and the mobile app: what each collects, how it is used, and your choices.',
     canonicalPath: '/privacy/',
-    bodyContent: designPlainPage(bodyContent),
-    bodyClass: 'page-privacy dp-only',
+    bodyContent,
+    bodyClass: 'page-privacy',
   });
 }

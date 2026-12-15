@@ -1,5 +1,4 @@
 import { wrapInLayout } from './base.mjs';
-import { designPlainPage } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 
 export function renderSupportPage() {
@@ -129,7 +128,7 @@ export function renderSupportPage() {
     title: 'Support & FAQ | Al-Anon Daily Paths',
     description: 'Get help with Al-Anon Daily Paths. Find answers to common questions about the daily reflections app and website.',
     canonicalPath: '/support/',
-    bodyContent: designPlainPage(bodyContent),
-    bodyClass: 'page-support dp-only',
+    bodyContent,
+    bodyClass: 'page-support',
   });
 }
