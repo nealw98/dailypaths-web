@@ -23,7 +23,8 @@ export function renderMonthArchivePage(monthIndex, readings) {
   const monthName = MONTHS[monthIndex];
   const step = STEPS[monthIndex];
   const stepName = `Step ${STEP_WORDS[monthIndex]}`;
-  const stepOpening = ({ 1: STEP_ONE_OPENING, 2: STEP_TWO_OPENING, 3: STEP_THREE_OPENING, 4: STEP_FOUR_OPENING, 5: STEP_FIVE_OPENING, 6: STEP_SIX_OPENING, 7: STEP_SEVEN_OPENING, 8: STEP_EIGHT_OPENING, 9: STEP_NINE_OPENING, 10: STEP_TEN_OPENING, 11: STEP_ELEVEN_OPENING, 12: STEP_TWELVE_OPENING })[step.number] || (step.description || []).find(p => !/^\s*\*\*/.test(p)) || '';
+  // The month page has its own short introduction; the Step essay keeps its opening.
+  const monthIntro = `In ${monthName[0].toUpperCase() + monthName.slice(1)}, each daily reflection looks at ${stepName} through someone’s own experience of it. Start with today’s reading, or choose any day below.`;
   const previous = MONTHS[(monthIndex + 11) % 12];
   const next = MONTHS[(monthIndex + 1) % 12];
 
@@ -59,7 +60,7 @@ export function renderMonthArchivePage(monthIndex, readings) {
   <section class="dp-page"><div class="dp-wrap">
     <div class="dp-col dp-prose">
       <figure class="dp-quote"><blockquote><p>“${step.text.replace(/\.$/, '')}.”</p></blockquote><figcaption>${stepName}</figcaption></figure>
-      <p>${markdownToHtml(stepOpening.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')).replace(/^<p>|<\/p>$/g, '')}</p>
+      <p>${monthIntro}</p>
       <p class="dp-about"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">About ${stepName}</a><span>The essay on this Step, from the Twelve Steps guide</span></p>
       <h2>Readings on ${stepName}</h2>
       <ul class="dp-list">
