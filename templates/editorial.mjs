@@ -66,6 +66,7 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
     canonicalPath: '/', bodyClass: 'page-home dp-only', navSection: 'home',
     structuredData: homepageStructuredData(),
     bodyContent: `
+  <div class="dp-hello"><div class="dp-wrap"><p>New to <span class="dp-nw">Al-Anon</span>? If someone else’s drinking is affecting you, <a href="#new">start here</a>.</p></div></div>
   <section class="dp-cover" aria-labelledby="today-title">
     <div class="dp-wrap">
       <div>
