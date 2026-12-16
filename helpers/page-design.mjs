@@ -24,6 +24,17 @@ export function designCmsPage(html, pathname) {
   // A guide's "In this guide" contents move to the sidebar.
   let contents = '';
   article = article.replace(/<nav\b[^>]*class="[^"]*\bboundary-contents\b[^"]*"[^>]*>[\s\S]*?<\/nav>/i, nav => { contents = nav; return ''; });
+  // Rebuild the contents from the guide's own section headings (H2s), so it lists
+  // every section in order and never mixes in sub-steps.
+  if (contents) {
+    const sections = [...article.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)]
+      .map(m => [m[1], m[2].replace(/<[^>]+>/g, '').trim()]).filter(([, t]) => t);
+    if (sections.length >= 2) {
+      const heading = (contents.match(/<h2\b[^>]*>[\s\S]*?<\/h2>/i) || ['<h2>In this guide</h2>'])[0];
+      const open = (contents.match(/<nav\b[^>]*>/i) || ['<nav>'])[0];
+      contents = `${open}${heading}<ul>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>`;
+    }
+  }
 
   // Everything after the article: reading cards become sidebar links and a
   // "More readings" row; the old full app band is dropped (the layout adds the slim one).

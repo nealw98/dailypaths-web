@@ -27,9 +27,40 @@
         var para = document.createElement('p');
         para.textContent = (reading.excerpt || '') + '…';
         preview.replaceChildren(para);
-        document.querySelectorAll('[data-today-quote], [data-today-step]').forEach(function (el) { el.hidden = true; });
         var tease = document.querySelector('[data-today-reminder]');
         if (tease && reading.thought) tease.textContent = reading.thought; else document.querySelectorAll('[data-today-reminder]').forEach(function (el) { el.hidden = true; });
+        // Fill the Step, the quote and the longer preview from the new day's own page.
+        // Until it arrives (or if it can't), hide the old day's Step and quote.
+        var quoteBox = document.querySelector('[data-today-quote]');
+        var stepBox = document.querySelector('[data-today-step]');
+        if (quoteBox) quoteBox.hidden = true;
+        if (stepBox) stepBox.hidden = true;
+        fetch('/' + reading.slug + '/').then(function (r) { if (!r.ok) throw new Error('page'); return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var step = doc.querySelector('.dp-band-date a');
+          if (stepBox && step) { stepBox.textContent = '\u00a0 | \u00a0' + step.textContent.trim(); stepBox.hidden = false; }
+          var q = doc.querySelector('.dp-quote blockquote');
+          if (quoteBox && q) {
+            var qp = quoteBox.querySelector('blockquote p');
+            if (qp) qp.textContent = q.textContent.trim();
+            var cite = doc.querySelector('.dp-quote figcaption');
+            var qc = quoteBox.querySelector('figcaption');
+            if (qc && cite) qc.textContent = cite.textContent.trim(); else if (qc) qc.hidden = true;
+            quoteBox.hidden = false;
+          }
+          var paras = doc.querySelectorAll('.rd-body > p');
+          if (paras.length >= 2) {
+            var nodes = [];
+            for (var i = 0; i < 2; i++) { var p = document.createElement('p'); p.textContent = paras[i].textContent; nodes.push(p); }
+            if (paras[2]) {
+              var t = paras[2].textContent;
+              var f = document.createElement('p'); f.className = 'dp-fade';
+              f.textContent = t.length > 150 ? t.slice(0, 150).replace(/\s+\S*$/, '') + '\u2026' : t;
+              nodes.push(f);
+            }
+            preview.replaceChildren.apply(preview, nodes);
+          }
+        }).catch(function () { /* keep the short excerpt */ });
       }
       var hero = document.querySelector('[data-today-hero]');
       if (hero && reading.hero && hero.getAttribute('src') !== reading.hero) {
@@ -38,6 +69,29 @@
         nextHero.src = reading.hero;
       }
     }).catch(function () { /* Build-time content remains usable offline. */ });
+  }
+
+  // Month pages: mark today's reading in the list.
+  var monthList = document.querySelectorAll('.dp-list [data-day]');
+  if (monthList.length) {
+    var nowDate = new Date(), lens = [31,29,31,30,31,30,31,31,30,31,30,31], doy = nowDate.getDate();
+    for (var mi = 0; mi < nowDate.getMonth(); mi++) doy += lens[mi];
+    var todayItem = document.querySelector('.dp-list [data-day="' + doy + '"]');
+    if (todayItem) {
+      todayItem.classList.add('dp-today');
+      var todayLink = todayItem.querySelector('a');
+      todayLink.setAttribute('aria-current', 'date');
+      var todayDate = todayLink.querySelector('span');
+      if (todayDate) todayDate.textContent += ', today';
+    }
+  }
+
+  // Reading page: on narrow screens the 1-31 row scrolls sideways; start it at today.
+  var dayRow = document.querySelector('.dp-days');
+  var dayNow = dayRow && dayRow.querySelector('[aria-current]');
+  if (dayRow && dayNow && dayRow.scrollWidth > dayRow.clientWidth) {
+    var rowBox = dayRow.getBoundingClientRect(), dayBox = dayNow.getBoundingClientRect();
+    dayRow.scrollLeft += (dayBox.left - rowBox.left) - (rowBox.width - dayBox.width) / 2;
   }
 
   // Desktop nav dropdowns: hover and focus open via CSS; the caret button

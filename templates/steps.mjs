@@ -302,7 +302,7 @@ export function renderReflectionsIndexPage(todayReading, allReadings = []) {
 
   const stepRows = STEPS.map((step, i) => {
     const count = stepCount(step.number);
-    return `<li${i === todayMonth ? ' class="dp-now"' : ''}><span class="dp-num">${step.number}</span><div><a class="dp-t" href="${bp(`/months/${step.monthSlug}/`)}">Step ${step.number}: ${step.principle}</a><p class="dp-d">${step.text}</p></div><span class="dp-meta">${step.month}${count ? `, ${count} readings` : ''}</span></li>`;
+    return `<li${i === todayMonth ? ' class="dp-now"' : ''}><span class="dp-num">${step.number}</span><div><a class="dp-t" href="${bp(`/months/${step.monthSlug}/`)}">Step ${wordNumber(step.number)}: ${step.principle}</a><p class="dp-d">${step.text}</p></div><span class="dp-meta">${step.month}${count ? `, ${count} readings` : ''}</span></li>`;
   }).join('\n');
 
   const collectionRows = COLLECTION_PAGES.map(page => {
@@ -474,14 +474,14 @@ export function renderStepPage(step) {
 
   const monthLabel = step.month || '';
   const chapters = STEPS.map(st => {
-    const t = (STEP_ESSAY_TITLES[st.number] || '').replace(/^Step [^:]+:\s*/, '') || st.principle;
     const cur = st.number === step.number ? ' aria-current="page"' : '';
-    return `<li><a href="${bp(`/steps/${stepRecordSlug(st)}/`)}"${cur}>Step ${st.number}: ${t}</a></li>`;
+    return `<li><a href="${bp(`/steps/${stepRecordSlug(st)}/`)}"${cur}>Step ${wordNumber(st.number)}: ${st.principle}</a></li>`;
   }).join('');
   const bodyContent = `
   <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a> &nbsp;/&nbsp; <a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a></p>
-    <h1 id="page-title">Step ${stepWord}: ${essayTitle || step.principle}</h1>
+    <h1 id="page-title">Step ${stepWord}: ${step.principle}</h1>${essayTitle ? `
+    <p class="dp-sub">${essayTitle}</p>` : ''}
   </div></section>
   <section class="dp-page"><div class="dp-wrap">
     <article class="dp-col dp-prose dp-chapter">
@@ -494,8 +494,8 @@ ${bodySections.replace(/<div class="step-body-section">/g, '<div>').replace(/ cl
       </aside>` : ''}
       <p class="dp-about"><a href="${bp(`/months/${step.monthSlug}/`)}">Daily reflections on Step ${stepWord}</a><span>The ${monthLabel} readings for this Step</span></p>
       <nav class="dp-pager" aria-label="Previous and next Step">
-        <a href="${bp(`/steps/${stepRecordSlug(prevStep)}/`)}"><span>Previous Step</span><b>Step ${prevStep.number}: ${prevStep.principle}</b></a>
-        <a class="dp-next" href="${bp(`/steps/${stepRecordSlug(nextStep)}/`)}"><span>Next Step</span><b>Step ${nextStep.number}: ${nextStep.principle}</b></a>
+        <a href="${bp(`/steps/${stepRecordSlug(prevStep)}/`)}"><span>Previous Step</span><b>Step ${wordNumber(prevStep.number)}: ${prevStep.principle}</b></a>
+        <a class="dp-next" href="${bp(`/steps/${stepRecordSlug(nextStep)}/`)}"><span>${nextStep.number === 1 ? 'Back to the beginning' : 'Next Step'}</span><b>Step ${wordNumber(nextStep.number)}: ${nextStep.principle}</b></a>
       </nav>
     </article>
     <aside class="dp-side" aria-label="The Twelve Steps">

@@ -27,17 +27,29 @@ export function renderMonthArchivePage(monthIndex, readings) {
   const previous = MONTHS[(monthIndex + 11) % 12];
   const next = MONTHS[(monthIndex + 1) % 12];
 
+  const cap = m => m[0].toUpperCase() + m.slice(1);
   const stepReadings = readings.filter(r => (r.step_theme || '').trim() === `Step ${step.number}`)
     .sort((a, b) => a.day_of_year - b.day_of_year);
-  const readingItems = stepReadings.map(r => {
+  const item = (r, theme = '') => {
     let day = r.day_of_year;
     let month = 0;
     while (day > DAYS_IN_MONTH[month]) day -= DAYS_IN_MONTH[month++];
     const date = `${MONTHS[month][0].toUpperCase()}${MONTHS[month].slice(1)} ${day}`;
-    return `        <li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span>${date}</span><b>${r.title || 'Daily Reading'}</b></a></li>`;
-  });
+    return `        <li data-day="${r.day_of_year}"><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span>${date}</span><b>${r.title || 'Daily Reading'}${theme ? `<small>${theme}</small>` : ''}</b></a></li>`;
+  };
+  const readingItems = stepReadings.map(r => item(r));
+  // The last days of each month carry that month's Tradition and Concept readings.
+  // They are listed here too, so every day in the month's 1-31 row can be found.
+  const firstDay = DAYS_IN_MONTH.slice(0, monthIndex).reduce((a, b) => a + b, 0) + 1;
+  const lastDay = firstDay + DAYS_IN_MONTH[monthIndex] - 1;
+  const inStep = new Set(stepReadings.map(r => r.day_of_year));
+  const otherReadings = readings.filter(r => r.day_of_year >= firstDay && r.day_of_year <= lastDay && !inStep.has(r.day_of_year))
+    .sort((a, b) => a.day_of_year - b.day_of_year);
+  const themeName = t => String(t || '').trim().replace(/\b(\d+)\b/, m => STEP_WORDS[Number(m) - 1] || m);
+  const otherThemes = [...new Set(otherReadings.map(r => themeName(r.step_theme)).filter(Boolean))];
+  const otherHeading = otherThemes.length ? `Also in ${cap(monthName)}: ${otherThemes.join(' and ')}` : `Also in ${cap(monthName)}`;
+  const otherItems = otherReadings.map(r => item(r, otherThemes.length > 1 ? themeName(r.step_theme) : ''));
   const prevIndex = (monthIndex + 11) % 12, nextIndex = (monthIndex + 1) % 12;
-  const cap = m => m[0].toUpperCase() + m.slice(1);
   const bodyContent = `
   <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/reflections/')}">Reflections</a></p>
@@ -52,14 +64,18 @@ export function renderMonthArchivePage(monthIndex, readings) {
       <h2>Readings on ${stepName}</h2>
       <ul class="dp-list">
 ${readingItems.join('\n')}
-      </ul>
+      </ul>${otherItems.length ? `
+      <h2>${otherHeading}</h2>
+      <ul class="dp-list">
+${otherItems.join('\n')}
+      </ul>` : ''}
       <nav class="dp-pager" aria-label="Other Steps">
         <a href="${bp('/months/' + previous + '/')}"><span>Previous Step</span><b>Step ${STEP_WORDS[prevIndex]}: ${STEPS[prevIndex].principle}</b></a>
         <a class="dp-next" href="${bp('/months/' + next + '/')}"><span>Next Step</span><b>Step ${STEP_WORDS[nextIndex]}: ${STEPS[nextIndex].principle}</b></a>
       </nav>
     </div>
     <aside class="dp-side" aria-label="Go deeper">
-      <div class="dp-box"><h2>About this Step</h2><ul><li><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">${stepName} essay</a><span>${STEP_HOOKS[step.number]}</span></li><li><a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a><span>A summary of every Step</span></li></ul></div>
+      <div class="dp-box"><h2>About this Step</h2><ul><li><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">About ${stepName}</a><span>${STEP_HOOKS[step.number]}</span></li><li><a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a><span>A summary of every Step</span></li></ul></div>
       <div class="dp-box"><h2>More reflections</h2><ul><li><a href="${bp('/reflections/')}">All reflections</a><span>Every Step, Tradition and Concept</span></li><li><a href="${bp('/traditions/')}">The Traditions</a><span>Readings on the Twelve Traditions</span></li></ul></div>
     </aside>
   </div></section>`;

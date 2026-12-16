@@ -102,6 +102,8 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
  html=html.replace(/<script\b[^>]*src="[^\"]*\/js\/(?:boundaries|surrender)\.js[^\"]*"[^>]*><\/script>/gi,'');
  if(!html.includes('src="/js/inserts.js'))html=html.replace('</body>','<script src="/js/inserts.js?v=20260924" defer></script>\n</body>');
  if(!html.includes('href="/css/inserts.css'))html=html.replace('</head>','<link rel="stylesheet" href="/css/inserts.css?v=20260924">\n</head>');
+ // Keep "Al-Anon" on one line in headings and titles (no "Al- / Anon" breaks).
+ html=keepAlAnonTogether(html);
  return html;
 }
 
@@ -111,8 +113,25 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
 export const TEXT_CORRECTIONS = {
   '/articles/the-line-i-kept-moving/': [['alongside Jeff’s story', 'alongside Lance’s story']],
   '/articles/understanding-the-disease/': [['<p>of us grew up thinking', '<p>Many of us grew up thinking']],
+  // Dec 16 review: the guide's own "Step 1-5" read like the Twelve Steps; number them plainly.
+  '/guides/boundaries/': [
+    ['>Step 1: Notice Your Warning Signs<', '>1. Notice Your Warning Signs<'],
+    ['>Step 2: Separate Your Responsibilities<', '>2. Separate Your Responsibilities<'],
+    ['>Step 3: State Your Limit<', '>3. State Your Limit<'],
+    ['>Step 4: Follow Through with Action<', '>4. Follow Through with Action<'],
+    ['>Step 5: Practice Detachment with Love<', '>5. Practice Detachment with Love<'],
+  ],
 };
 export function correctPublishedText(html, pathname, corrections = TEXT_CORRECTIONS) {
   for (const [from, to] of corrections[pathname] || []) html = html.replaceAll(from, to);
   return html;
+}
+
+export function keepAlAnonTogether(html){
+ const body=html.search(/<body\b/i);if(body<0)return html;
+ const head=html.slice(0,body),rest=html.slice(body);
+ // Text nodes only, never inside script/style/textarea or tag attributes.
+ const parts=rest.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/i);
+ for(let i=0;i<parts.length;i++){if(i%2===0&&parts[i].includes('Al-Anon')&&parts[i-1]!=='<span class="dp-nw">')parts[i]=parts[i].replace(/Al-Anon/g,'<span class="dp-nw">Al-Anon</span>');}
+ return head+parts.join('');
 }

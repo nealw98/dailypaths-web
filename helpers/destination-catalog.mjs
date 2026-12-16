@@ -42,7 +42,7 @@ export function destinationCatalog() {
   for (const guide of GUIDES) add(guide.path, 'guide', guide.title, guide.description);
   for (const article of ARTICLES) add(article.path, 'article', article.title, article.description);
   for (const step of STEPS) {
-    add(`/steps/${step.pathSlug}/`, 'collection', `Step ${step.number} — ${step.principle}`,
+    add(`/steps/${step.pathSlug}/`, 'collection', `Step ${['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][step.number - 1]}: ${step.principle}`,
       `${STEP_HOOKS[step.number]} Read every ${step.month} reflection on this Step.`);
   }
   for (const page of COLLECTION_PAGES) add(page.path, 'collection', page.title, page.description);
