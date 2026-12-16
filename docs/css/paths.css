@@ -76,7 +76,9 @@ body.dp .sr-only,body.dp .visually-hidden{position:absolute!important;width:1px;
 .dp-remind{margin:40px 0 0;background:var(--dp-tint);border:1px solid var(--dp-rule);border-radius:4px;padding:22px 24px}
 .dp-remind h2{font:600 15px/1.3 var(--dp-sans);margin:0 0 8px;letter-spacing:0}
 .dp-remind p{font:400 22px/1.45 var(--dp-serif);margin:0}
-.dp-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+.dp-pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:44px}
+.dp-pager a{min-width:0;overflow-wrap:break-word}
+@media (max-width:400px){h1,h2{overflow-wrap:break-word}.dp-pager{grid-template-columns:minmax(0,1fr)}.dp-pager a.dp-next{text-align:left}}
 .dp-pager a{display:block;border:1px solid var(--dp-rule);border-radius:4px;padding:14px 16px;text-decoration:none}
 .dp-pager a:hover{border-color:var(--dp-brand)}
 .dp-pager span{display:block;font-size:14px;color:var(--dp-ink-2);margin-bottom:2px}
@@ -455,3 +457,11 @@ body.dp .dp-cms .boundary-insert--preparation ul{list-style:none;padding:0!impor
 body.dp .dp-cms .boundary-insert--preparation li{display:grid;grid-template-columns:1.75rem 1fr;gap:.5rem;align-items:baseline;padding:12px 0;margin:0;border-top:1px solid var(--dp-rule);counter-increment:q}
 body.dp .dp-cms .boundary-insert--preparation li::before{content:counter(q) ".";font:600 16px/1.6 var(--dp-sans);color:var(--dp-brand-deep);padding:0}
 body.dp .dp-cms .boundary-insert--preparation li p{margin:0}
+
+/* Touch screens: give footer and sidebar text links a taller tap area (looks the same) */
+@media (max-width:860px),(pointer:coarse){
+  .dp-footer li{margin:0}
+  .dp-footer a{display:inline-block;padding:7px 0}
+  .dp-entry a,.dp-after a,.dp-after button,.dp-lead-side a,.dp-side li a,.dp-side-more a{display:inline-block;padding:5px 0}
+  .dp-side a.dp-big{padding:4px 0}
+}
