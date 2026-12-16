@@ -478,7 +478,7 @@ export function renderStepPage(step) {
     return `<li><a href="${bp(`/steps/${stepRecordSlug(st)}/`)}"${cur}>Step ${wordNumber(st.number)}: ${st.principle}</a></li>`;
   }).join('');
   const bodyContent = `
-  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a> &nbsp;/&nbsp; <a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a></p>
     <h1 id="page-title">Step ${stepWord}: ${step.principle}</h1>${essayTitle ? `
     <p class="dp-sub">${essayTitle}</p>` : ''}

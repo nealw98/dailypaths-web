@@ -5,7 +5,7 @@
 // Self-contained on purpose: scripts/package-cms-preview.mjs embeds this
 // function as text in the preview server, like the other page helpers.
 export function designCmsPage(html, pathname) {
-  if (!html || /class="dp-band"/.test(html)) return html;
+  if (!html || /class="dp-band[" ]/.test(html)) return html;
   const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   if (!mainMatch) return html;
   const path = pathname || (html.match(/<link\b[^>]*rel="canonical"[^>]*href="https?:\/\/[^/]+([^"?]+)/i) || [])[1] || '';
@@ -71,7 +71,7 @@ export function designCmsPage(html, pathname) {
 
   const section = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];
   const newMain = `
-  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="${section[1]}">${section[0]}</a></p>
     <h1 id="page-title" data-cms-title>${title.trim()}</h1>
     ${sub ? `<p class="dp-sub">${sub.trim()}</p>` : ''}

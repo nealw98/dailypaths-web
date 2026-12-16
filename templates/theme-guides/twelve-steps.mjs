@@ -33,7 +33,7 @@ function section(item) {
 export function renderTwelveStepsGuide() {
   const contents = glance.map(i => `<li><a href="#step-${i.number}">Step ${WORDS[i.number - 1]}: ${esc(i.title)}</a></li>`).join('');
   const bodyContent = `
-  <section class="dp-band" aria-labelledby="twelve-steps-title"><div class="dp-wrap">
+  <section class="dp-band dp-band--light" aria-labelledby="twelve-steps-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a></p>
     <h1 id="twelve-steps-title">${TITLE}</h1>
     <p class="dp-sub">${SUBTITLE}</p>

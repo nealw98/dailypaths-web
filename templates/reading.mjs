@@ -67,7 +67,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   //
   // Only the date goes inside <time>, so the machine-readable date does not end
   // up wrapping the words around it.
-  const heroEyebrow = `Al-Anon daily reflection, <time datetime="${isoDate}">${reading.display_date}</time>`;
+  const heroEyebrow = `<time datetime="${isoDate}">${reading.display_date}</time>`;
 
   // Theme destinations support the discovery sections below the reading.
   const theme = reading.secondary_theme;
@@ -173,19 +173,9 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
       }
       : null;
 
-  // The band: this month's Step, the day count, and a row of the month's days.
+  // The band: this month's Step. (The 1-31 day row was removed Dec 16; the
+  // Reading calendar link under the pager covers moving between days.)
   const monthStep = STEPS[monthIdx];
-  const monthName = monthStep.month;
-  const daysInMonth = DAYS_IN_MONTH[monthIdx];
-  let firstDay = 1;
-  for (let m = 0; m < monthIdx; m++) firstDay += DAYS_IN_MONTH[m];
-  const byDay = new Map(allReadings.map(r => [r.day_of_year, r]));
-  const dayRow = Array.from({ length: daysInMonth }, (_, i) => {
-    const r = byDay.get(firstDay + i);
-    const href = r ? `/${readingSlug(r.day_of_year, r.title)}/` : `/${monthStep.monthSlug}-${i + 1}/`;
-    const current = i + 1 === dayOfMonth;
-    return `<li><a href="${bp(href)}" aria-label="${monthName} ${i + 1}${r ? `: ${r.title.replace(/"/g, '&quot;')}` : ''}"${current ? ' aria-current="page"' : ''}>${i + 1}</a></li>`;
-  }).join('');
   const readingTag = reading.step_theme ? reading.step_theme.replace(/\b(\d+)\b/, m => NUMBER_WORDS[Number(m) - 1] || m) : '';
   const tagLink = readingTag && programPath ? `<a href="${bp(programPath)}">${readingTag}</a>` : readingTag;
 
@@ -200,10 +190,9 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
     : '';
 
   const bodyContent = `
-  <section class="dp-band" aria-labelledby="reading-title">
+  <section class="dp-band dp-band--light" aria-labelledby="reading-title">
     <div class="dp-wrap">
       <p class="dp-band-date"><strong>${heroEyebrow}</strong>${tagLink ? ` <span class="dp-nw">&nbsp;|&nbsp; ${tagLink}</span>` : ''}</p>
-      <nav aria-label="${monthName} readings"><ol class="dp-days">${dayRow}</ol></nav>
       <h1 id="reading-title">${reading.title}</h1>
     </div>
   </section>
@@ -225,7 +214,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
           <a href="${bp(`/${prevSlug}/`)}"><span>Previous, ${prevReading.display_date}</span><b>${prevReading.title}</b></a>
           <a class="dp-next" href="${bp(`/${nextSlug}/`)}"><span>Next, ${nextReading.display_date}</span><b>${nextReading.title}</b></a>
         </nav>
-        <p class="dp-after"><button type="button" data-calendar-trigger data-reading-month="${monthIdx}" data-reading-day="${dayOfMonth}">Reading calendar</button></p>
+        <p class="dp-after"><a href="${bp(`/months/${monthStep.monthSlug}/`)}" data-calendar-trigger data-reading-month="${monthIdx}" data-reading-day="${dayOfMonth}">Reading calendar</a></p>
         <p class="dp-fine">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery. Published by Daily Growth, LLC.</p>
       </article>
       <aside class="dp-side" aria-label="Related to this reading">
