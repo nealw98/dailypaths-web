@@ -118,7 +118,13 @@ export const TEXT_CORRECTIONS = {
   '/steps/al-anon-step-2-hope/': [[' Step Two states that we <strong>Came to believe that a Power greater than ourselves could restore us to sanity</strong>.', '']],
   '/steps/al-anon-step-10-growth/': [[' Step Ten states that we <strong>"Continued to take personal inventory and when we were wrong promptly admitted it"</strong>.', '']],
   // Dec 16 review: the guide's own "Step 1-5" read like the Twelve Steps; number them plainly.
-  '/guides/boundaries/': [[/(<h3\b[^>]*>)Step ([1-5]): /g, '$1$2. ']],
+  '/guides/boundaries/': [
+    [/(<h3\b[^>]*>)Step ([1-5]): /g, '$1$2. '],
+    // Dec 16: the Story Room edit of Dec 15 left the checklist and the safety note as
+    // plain text; set them back in their boxes (only when they are not boxed already).
+    [/(<h3 id="before-you-state-your-boundary">[\s\S]*?<\/h3>\s*<ul>[\s\S]*?<\/ul>)/, '<aside class="boundary-insert boundary-insert--preparation" aria-labelledby="before-you-state-your-boundary">$1</aside>'],
+    [/(<h3 id="when-safety-is-at-risk">[\s\S]*?<\/h3>[\s\S]*?)(?=<h3\b)/, '<aside class="dp-text-panel dp-text-panel--safety" aria-labelledby="when-safety-is-at-risk">$1</aside>\n'],
+  ],
 };
 export function correctPublishedText(html, pathname, corrections = TEXT_CORRECTIONS) {
   for (const [from, to] of corrections[pathname] || []) html = from instanceof RegExp ? html.replace(from, to) : html.replaceAll(from, to);
