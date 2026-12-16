@@ -40,7 +40,6 @@ export function renderTwelveStepsGuide() {
   </div></section>
   <section class="dp-page dp-ts-page"><div class="dp-wrap">
     <div class="dp-col dp-prose">
-      <figure class="dp-hero-img"><img src="${bp('/assets/guides/twelve-steps/stone-steps-hero.webp')}" alt="Worn stone steps rise through a leafy garden toward a sunlit opening." width="1672" height="941" fetchpriority="high"></figure>
       <p>${INTRO}</p>
       ${glance.map(section).join('\n      ')}
     </div>
