@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { wrapInLayout } from '../base.mjs';
 import { STEPS } from '../steps.mjs';
+const WORDS = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 import { bp } from '../../helpers/config.mjs';
 import { stepRecordSlug } from '../../helpers/slug-utils.mjs';
 
@@ -21,16 +22,16 @@ function section(item) {
     return `<li><strong>${esc(p.slice(0, i + 1))}</strong> ${esc(p.slice(i + 1).trim())}</li>`;
   }).join('');
   return `<section class="dp-ts" id="step-${item.number}" aria-labelledby="ts-step-${item.number}">
-        <h2 id="ts-step-${item.number}">Step ${item.number}: ${esc(item.title)}</h2>
+        <h2 id="ts-step-${item.number}">Step ${WORDS[item.number - 1]}: ${esc(item.title)}</h2>
         <p class="dp-ts-text">${step.text}</p>
         <p class="dp-ts-principle">Core principle: ${esc(item.principle)}</p>
         <ul>${points}</ul>
-        <p class="dp-ts-links"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">Read about Step ${item.number}</a><a href="${bp(`/months/${step.monthSlug}/`)}">${step.month} reflections on Step ${item.number}</a></p>
+        <p class="dp-ts-links"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">Read about Step ${WORDS[item.number - 1]}</a><a href="${bp(`/months/${step.monthSlug}/`)}">${step.month} reflections on Step ${WORDS[item.number - 1]}</a></p>
       </section>`;
 }
 
 export function renderTwelveStepsGuide() {
-  const contents = glance.map(i => `<li><a href="#step-${i.number}">Step ${i.number}: ${esc(i.title)}</a></li>`).join('');
+  const contents = glance.map(i => `<li><a href="#step-${i.number}">Step ${WORDS[i.number - 1]}: ${esc(i.title)}</a></li>`).join('');
   const bodyContent = `
   <section class="dp-band" aria-labelledby="twelve-steps-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a></p>
@@ -39,7 +40,6 @@ export function renderTwelveStepsGuide() {
   </div></section>
   <section class="dp-page dp-ts-page"><div class="dp-wrap">
     <div class="dp-col dp-prose">
-      <figure class="dp-hero-img"><img src="${bp('/assets/guides/twelve-steps/stone-steps-hero.webp')}" alt="Worn stone steps rise through a leafy garden toward a sunlit opening." width="1672" height="941" fetchpriority="high"></figure>
       <p>${INTRO}</p>
       ${glance.map(section).join('\n      ')}
     </div>

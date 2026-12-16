@@ -111,7 +111,7 @@ body.dp .sr-only,body.dp .visually-hidden{position:absolute!important;width:1px;
 .dp-days a{display:grid;place-items:center;width:100%;height:32px;border-radius:3px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--dp-on-brand)!important;text-decoration:none}
 .dp-days a:hover{background:rgba(255,255,255,.12);color:#fff!important}
 .dp-days a[aria-current]{background:#fff;color:var(--dp-brand-deep)!important;font-weight:700}
-@media (max-width:860px){.dp-days li{flex:0 0 34px}.dp-days{margin-bottom:24px}}
+@media (max-width:860px){.dp-days li{flex:0 0 34px}.dp-days{margin-bottom:24px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 28px),transparent)}}
 
 /* Related cards row */
 .dp-related{border-top:1px solid var(--dp-rule)}
@@ -405,6 +405,9 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 .dp-list a{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;text-decoration:none;font:400 18px/1.35 var(--dp-serif);color:var(--dp-ink)}
 .dp-list a span{font:400 15px/1.6 var(--dp-sans);color:var(--dp-ink-2)}
 .dp-list b{font-weight:400}.dp-list a:hover b{text-decoration:underline}
+.dp-list b small{display:block;font:400 14px/1.5 var(--dp-sans);color:var(--dp-ink-2);margin-top:2px}
+.dp-prose .dp-list li.dp-today{background:var(--dp-tint);margin:0 -12px;padding:0 12px;border-radius:4px}
+.dp-list li.dp-today a span{color:var(--dp-brand-deep);font-weight:600}
 .dp-side .dp-ts-contents a[aria-current]{color:var(--dp-ink);font-weight:600}
 .dp-side-more{margin:12px 0 0!important}.dp-side-more a{font:600 15px var(--dp-sans);color:var(--dp-brand)}
 /* Plain pages, favorites, topics */
@@ -444,3 +447,10 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 .dp-newcomer .dp-wrap{background:var(--dp-tint);border:1px solid var(--dp-brand);border-radius:8px;padding:40px 44px;margin-top:48px;margin-bottom:56px;max-width:calc(min(1240px,100%) - 56px)}
 @media (max-width:860px){.dp-newcomer .dp-wrap{padding:24px 20px;margin:32px 16px 40px;max-width:none}}
 .dp-preview aside h2.dp-side-next{margin-top:40px}
+.dp-nw{display:inline!important;white-space:nowrap}
+/* Boundaries "Before you state your boundary" checklist: number and question on one line. */
+body.dp .dp-cms .boundary-insert--preparation h3{max-width:none}
+body.dp .dp-cms .boundary-insert--preparation ul{list-style:none;padding:0!important;margin:0;counter-reset:q}
+body.dp .dp-cms .boundary-insert--preparation li{display:grid;grid-template-columns:1.75rem 1fr;gap:.5rem;align-items:baseline;padding:12px 0;margin:0;border-top:1px solid var(--dp-rule);counter-increment:q}
+body.dp .dp-cms .boundary-insert--preparation li::before{content:counter(q) ".";font:600 16px/1.6 var(--dp-sans);color:var(--dp-brand-deep);padding:0}
+body.dp .dp-cms .boundary-insert--preparation li p{margin:0}

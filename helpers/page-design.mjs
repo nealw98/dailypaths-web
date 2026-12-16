@@ -24,6 +24,18 @@ export function designCmsPage(html, pathname) {
   // A guide's "In this guide" contents move to the sidebar.
   let contents = '';
   article = article.replace(/<nav\b[^>]*class="[^"]*\bboundary-contents\b[^"]*"[^>]*>[\s\S]*?<\/nav>/i, nav => { contents = nav; return ''; });
+  // Rebuild the contents from the guide's own section headings (H2s), so it lists
+  // every section in order and never mixes in sub-steps.
+  // Guides whose Story Room copy has no contents list get one built the same way.
+  if (contents || /^\/guides\//.test(pathname || '')) {
+    const sections = [...article.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)]
+      .map(m => [m[1], m[2].replace(/<[^>]+>/g, '').trim()]).filter(([, t]) => t);
+    if (sections.length >= (contents ? 2 : 4)) {
+      const heading = (contents.match(/<h2\b[^>]*>[\s\S]*?<\/h2>/i) || ['<h2>In this guide</h2>'])[0];
+      const open = (contents.match(/<nav\b[^>]*>/i) || ['<nav class="boundary-contents" aria-label="In this guide">'])[0];
+      contents = `${open}${heading}<ul>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>`;
+    }
+  }
 
   // Everything after the article: reading cards become sidebar links and a
   // "More readings" row; the old full app band is dropped (the layout adds the slim one).
@@ -66,7 +78,7 @@ export function designCmsPage(html, pathname) {
   </div></section>
   <section class="dp-page dp-cms"><div class="dp-wrap">
     <div class="dp-col">
-      ${img ? `<figure class="dp-hero-img">${img}</figure>` : ''}
+      ${''/* Dec 16: no top photo on articles and guides (Neal). Social-share images are unchanged. */}
       ${article}
     </div>
     <aside class="dp-side" aria-label="Go deeper">

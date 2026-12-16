@@ -1,4 +1,4 @@
-import {applyEditorialPolicy,correctPublishedText} from './editorial-policy.mjs';
+import {applyEditorialPolicy,correctPublishedText,keepAlAnonTogether} from './editorial-policy.mjs';
 import {syncNewsletter} from './site-chrome.mjs';
 import {designCmsPage,keepStepChapter} from './page-design.mjs';
 import {LAUNCH_REVIEW} from './launch-review.mjs';
@@ -87,6 +87,7 @@ export async function applyPublished(outDir,{production=false,origin=PREVIEW_ORI
   html=correctPublishedText(html,item.path);
   html=designCmsPage(html,item.path);
   html=keepStepChapter(base,html);
+  html=keepAlAnonTogether(html);
   html=html.replaceAll(PREVIEW_ORIGIN,origin);if(production)html=html.replace(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/gi,'');mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,html);
  }
  return items;
