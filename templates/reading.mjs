@@ -202,7 +202,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   const bodyContent = `
   <section class="dp-band" aria-labelledby="reading-title">
     <div class="dp-wrap">
-      <p class="dp-band-date"><strong>${heroEyebrow}</strong>${tagLink ? ` &nbsp;|&nbsp; ${tagLink}` : ''}</p>
+      <p class="dp-band-date"><strong>${heroEyebrow}</strong>${tagLink ? ` <span class="dp-nw">&nbsp;|&nbsp; ${tagLink}</span>` : ''}</p>
       <nav aria-label="${monthName} readings"><ol class="dp-days">${dayRow}</ol></nav>
       <h1 id="reading-title">${reading.title}</h1>
     </div>

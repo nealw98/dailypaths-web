@@ -81,8 +81,8 @@
       todayItem.classList.add('dp-today');
       var todayLink = todayItem.querySelector('a');
       todayLink.setAttribute('aria-current', 'date');
-      var todayDate = todayLink.querySelector('span');
-      if (todayDate) todayDate.textContent += ', today';
+      var todayTitle = todayLink.querySelector('b');
+      if (todayTitle) { var tag = document.createElement('small'); tag.textContent = 'Today\u2019s reading'; todayTitle.appendChild(tag); }
     }
   }
 

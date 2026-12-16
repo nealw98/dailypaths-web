@@ -26,12 +26,13 @@ export function designCmsPage(html, pathname) {
   article = article.replace(/<nav\b[^>]*class="[^"]*\bboundary-contents\b[^"]*"[^>]*>[\s\S]*?<\/nav>/i, nav => { contents = nav; return ''; });
   // Rebuild the contents from the guide's own section headings (H2s), so it lists
   // every section in order and never mixes in sub-steps.
-  if (contents) {
+  // Guides whose Story Room copy has no contents list get one built the same way.
+  if (contents || /^\/guides\//.test(pathname || '')) {
     const sections = [...article.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)]
       .map(m => [m[1], m[2].replace(/<[^>]+>/g, '').trim()]).filter(([, t]) => t);
-    if (sections.length >= 2) {
+    if (sections.length >= (contents ? 2 : 4)) {
       const heading = (contents.match(/<h2\b[^>]*>[\s\S]*?<\/h2>/i) || ['<h2>In this guide</h2>'])[0];
-      const open = (contents.match(/<nav\b[^>]*>/i) || ['<nav>'])[0];
+      const open = (contents.match(/<nav\b[^>]*>/i) || ['<nav class="boundary-contents" aria-label="In this guide">'])[0];
       contents = `${open}${heading}<ul>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>`;
     }
   }

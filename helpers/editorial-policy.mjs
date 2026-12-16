@@ -118,16 +118,10 @@ export const TEXT_CORRECTIONS = {
   '/steps/al-anon-step-2-hope/': [[' Step Two states that we <strong>Came to believe that a Power greater than ourselves could restore us to sanity</strong>.', '']],
   '/steps/al-anon-step-10-growth/': [[' Step Ten states that we <strong>"Continued to take personal inventory and when we were wrong promptly admitted it"</strong>.', '']],
   // Dec 16 review: the guide's own "Step 1-5" read like the Twelve Steps; number them plainly.
-  '/guides/boundaries/': [
-    ['>Step 1: Notice Your Warning Signs<', '>1. Notice Your Warning Signs<'],
-    ['>Step 2: Separate Your Responsibilities<', '>2. Separate Your Responsibilities<'],
-    ['>Step 3: State Your Limit<', '>3. State Your Limit<'],
-    ['>Step 4: Follow Through with Action<', '>4. Follow Through with Action<'],
-    ['>Step 5: Practice Detachment with Love<', '>5. Practice Detachment with Love<'],
-  ],
+  '/guides/boundaries/': [[/(<h3\b[^>]*>)Step ([1-5]): /g, '$1$2. ']],
 };
 export function correctPublishedText(html, pathname, corrections = TEXT_CORRECTIONS) {
-  for (const [from, to] of corrections[pathname] || []) html = html.replaceAll(from, to);
+  for (const [from, to] of corrections[pathname] || []) html = from instanceof RegExp ? html.replace(from, to) : html.replaceAll(from, to);
   return html;
 }
 
