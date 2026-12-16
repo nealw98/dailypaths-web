@@ -62,6 +62,16 @@ body.dp .sr-only,body.dp .visually-hidden{position:absolute!important;width:1px;
 .dp-band .dp-by{font-size:15px;color:var(--dp-on-brand);margin:16px 0 0}
 .dp-band-date{font-size:16px;margin:0 0 12px;color:var(--dp-on-brand)}
 .dp-band-date strong{color:#fff;font-weight:600}
+/* Single content pages (a reading, article, guide, Step essay) get a light header;
+   hubs and the homepage keep the solid teal band, so you can tell where you are. */
+.dp-band--light{background:#fff;color:var(--dp-ink);border-bottom:1px solid var(--dp-rule)}
+.dp-band--light .dp-wrap{padding-top:40px;padding-bottom:32px}
+.dp-band--light a{color:var(--dp-brand-deep)}
+.dp-band--light .dp-crumbs,.dp-band--light .dp-band-date{color:var(--dp-brand);font-size:16px;font-weight:600;margin:0 0 10px}
+.dp-band--light .dp-band-date strong{color:inherit;font-weight:600}
+.dp-band--light h1{color:var(--dp-ink)}
+.dp-band--light .dp-sub{color:var(--dp-ink-2)}
+.dp-band--light .dp-by{color:var(--dp-ink-2)}
 
 /* ---------- Reading column + sidebar ---------- */
 .dp-page .dp-wrap{display:grid;grid-template-columns:minmax(0,680px) minmax(260px,1fr);gap:56px;padding-top:48px;padding-bottom:64px}
@@ -102,6 +112,7 @@ body.dp .sr-only,body.dp .visually-hidden{position:absolute!important;width:1px;
   .dp-col > p,.dp-prose p{font-size:19px}
   .dp-side{position:static}
   .dp-band .dp-wrap{padding-top:32px;padding-bottom:32px}
+  .dp-band--light .dp-wrap{padding-top:28px;padding-bottom:24px}
 }
 
 /* Day row (reading page) */

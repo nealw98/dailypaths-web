@@ -67,7 +67,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   //
   // Only the date goes inside <time>, so the machine-readable date does not end
   // up wrapping the words around it.
-  const heroEyebrow = `Al-Anon daily reflection, <time datetime="${isoDate}">${reading.display_date}</time>`;
+  const heroEyebrow = `<time datetime="${isoDate}">${reading.display_date}</time>`;
 
   // Theme destinations support the discovery sections below the reading.
   const theme = reading.secondary_theme;
@@ -190,7 +190,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
     : '';
 
   const bodyContent = `
-  <section class="dp-band" aria-labelledby="reading-title">
+  <section class="dp-band dp-band--light" aria-labelledby="reading-title">
     <div class="dp-wrap">
       <p class="dp-band-date"><strong>${heroEyebrow}</strong>${tagLink ? ` <span class="dp-nw">&nbsp;|&nbsp; ${tagLink}</span>` : ''}</p>
       <h1 id="reading-title">${reading.title}</h1>
