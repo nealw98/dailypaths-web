@@ -261,7 +261,10 @@
       selectedDayOfYear = pageReading.dayOfYear;
     }
 
-    trigger.addEventListener('click', function () {
+    trigger.addEventListener('click', function (e) {
+      // The trigger is a real link to the month's list of readings (so search
+      // engines can follow it); with JavaScript on, open the calendar instead.
+      if (e) e.preventDefault();
       fetchManifest(function () {
         openModal();
       });
