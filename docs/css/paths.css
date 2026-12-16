@@ -447,7 +447,7 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 .dp-newcomer .dp-wrap{background:var(--dp-tint);border:1px solid var(--dp-brand);border-radius:8px;padding:40px 44px;margin-top:48px;margin-bottom:56px;max-width:calc(min(1240px,100%) - 56px)}
 @media (max-width:860px){.dp-newcomer .dp-wrap{padding:24px 20px;margin:32px 16px 40px;max-width:none}}
 .dp-preview aside h2.dp-side-next{margin-top:40px}
-.dp-nw{white-space:nowrap}
+.dp-nw{display:inline!important;white-space:nowrap}
 /* Boundaries "Before you state your boundary" checklist: number and question on one line. */
 body.dp .dp-cms .boundary-insert--preparation h3{max-width:none}
 body.dp .dp-cms .boundary-insert--preparation ul{list-style:none;padding:0!important;margin:0;counter-reset:q}
