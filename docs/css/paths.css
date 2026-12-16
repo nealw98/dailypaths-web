@@ -380,7 +380,8 @@ body.dp main p,body.dp .dp-band p{text-wrap:pretty}
 .dp-col .dp-call p{font:500 26px/1.35 var(--dp-serif);margin:0;color:#fff}
 .dp-practice{border-top:1px solid var(--dp-rule);padding-top:8px}
 .dp-tease .dp-cite{font:400 14px var(--dp-sans);color:var(--dp-on-brand);margin:10px 0 0}
-.dp-preview .dp-lead-remind{font:400 24px/1.4 var(--dp-serif);color:var(--dp-brand-deep);margin:0 0 36px;padding:0 0 24px;border-bottom:1px solid var(--dp-rule)}
+.dp-preview .dp-lead-remind{font:400 22px/1.45 var(--dp-serif);color:var(--dp-brand-deep);margin:4px 0 40px;padding:20px 24px;background:var(--dp-tint);border-left:4px solid var(--dp-brand);border-radius:0 4px 4px 0}
+@media (max-width:600px){.dp-preview .dp-lead-remind{font-size:20px;padding:16px 18px;margin-bottom:32px}}
 .dp-tease,.dp-tease blockquote,.dp-quote blockquote{margin:0}
 .dp-tease blockquote{border:0;padding:0}
 .dp-tease .dp-cite{display:block}
