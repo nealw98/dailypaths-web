@@ -113,6 +113,10 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
 export const TEXT_CORRECTIONS = {
   '/articles/the-line-i-kept-moving/': [['alongside Jeff’s story', 'alongside Lance’s story']],
   '/articles/understanding-the-disease/': [['<p>of us grew up thinking', '<p>Many of us grew up thinking']],
+  // Dec 16 review: the Step essay already opens with the Step's wording as a quote,
+  // so the first paragraph doesn't repeat it.
+  '/steps/al-anon-step-2-hope/': [[' Step Two states that we <strong>Came to believe that a Power greater than ourselves could restore us to sanity</strong>.', '']],
+  '/steps/al-anon-step-10-growth/': [[' Step Ten states that we <strong>"Continued to take personal inventory and when we were wrong promptly admitted it"</strong>.', '']],
   // Dec 16 review: the guide's own "Step 1-5" read like the Twelve Steps; number them plainly.
   '/guides/boundaries/': [
     ['>Step 1: Notice Your Warning Signs<', '>1. Notice Your Warning Signs<'],
