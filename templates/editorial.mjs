@@ -48,8 +48,10 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
     + (third ? `\n        <p class="dp-fade">${esc(third.length > 150 ? third.slice(0, 150).replace(/\s+\S*$/, '') + '…' : third)}</p>` : '');
   const { paragraphs: quoteParas, citation } = parseQuote(reading.quote);
   const thought = reading.thought_for_day ? plain(reading.thought_for_day) : '';
-  const quote = quoteParas.length ? `<figure class="dp-tease" data-today-quote><blockquote><p>${quoted(quoteParas.join(' '))}</p></blockquote>${citation ? `<figcaption class="dp-cite">${citation}</figcaption>` : ''}</figure>` : '';
-  const reminder = thought ? `<p class="dp-lead-remind" data-today-reminder>${esc(thought)}</p>` : '';
+  // Dec 17 (Neal): the Thought for the Day sits in the teal band; the reading's quote
+  // opens the preview in the light teal box.
+  const quote = quoteParas.length ? `<figure class="dp-lead-quote" data-today-quote><blockquote><p>${quoted(quoteParas.join(' '))}</p></blockquote>${citation ? `<figcaption class="dp-cite">${citation}</figcaption>` : ''}</figure>` : '';
+  const reminder = thought ? `<div class="dp-tease"><p data-today-reminder>${esc(thought)}</p></div>` : '';
 
   const rack = STEPS.map((step, i) => {
     const now = i === monthIdx;
@@ -74,14 +76,14 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
         <p class="dp-cover-date">Today, <span data-today-date>${esc(reading.display_date)}</span>${reading.step_theme ? `<span data-today-step> &nbsp;|&nbsp; ${esc(programWords(reading.step_theme))}</span>` : ''}</p>
         <h2 id="today-title"><a data-today-link data-today-title href="${bp(`/${slug}/`)}" style="text-decoration:none">${esc(reading.title)}</a></h2>
       </div>
-      ${quote}
+      ${reminder}
     </div>
   </section>
 
   <section class="dp-preview" aria-label="Today’s reading">
     <div class="dp-wrap">
       <div class="dp-col">
-        ${reminder}
+        ${quote}
         <div data-today-preview data-slug="${slug}">
         ${preview}
         </div>
