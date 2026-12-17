@@ -4,6 +4,12 @@ import { GUIDES, ARTICLES } from '../helpers/content-catalog.mjs';
 import { launchItems } from '../helpers/launch-review.mjs';
 import { syncHeroSocialImage } from '../helpers/social-image.mjs';
 import { appStrip, APP_STORE_URL, PLAY_STORE_URL } from './ui.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// The stylesheet link carries a short fingerprint of css/paths.css, so browsers
+// fetch the new file whenever the design changes instead of keeping an old copy.
+const PATHS_CSS_VERSION = createHash('sha1').update(readFileSync(new URL('../css/paths.css', import.meta.url))).digest('hex').slice(0, 10);
 
 function brandIcon() {
   return `<img class="brand-mark-icon" src="${bp('/assets/favicon-48.png')}" srcset="${bp('/assets/favicon-48.png')} 48w, ${bp('/assets/app-icon.png')} 192w" sizes="42px" width="42" height="42" alt="">`;
@@ -141,7 +147,7 @@ export function wrapInLayout({
   ${designOnly ? '' : `${isHome ? `<link rel="stylesheet" href="${bp('/css/editorial-home.css')}?v=home-header-band-1">` : `<link rel="stylesheet" href="${bp('/css/style.css')}?v=brand-icon-1"><link rel="stylesheet" href="${bp('/css/soft-daylight.css')}?v=brand-icon-1">`}
   <link rel="stylesheet" href="${bp('/css/tokens/fonts.css')}?v=wordmark-loading-1">
   <link rel="stylesheet" href="${bp('/css/site-system.css')}?v=reflection-search-3">`}
-  <link rel="stylesheet" href="${bp('/css/paths.css')}?v=1">
+  <link rel="stylesheet" href="${bp('/css/paths.css')}?v=${PATHS_CSS_VERSION}">
   <meta name="site-mode" content="${IS_PREVIEW ? 'preview' : 'production'}">
 
   ${structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]).map(json => `<!-- Structured Data -->
