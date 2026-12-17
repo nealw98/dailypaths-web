@@ -78,7 +78,7 @@ export function designCmsPage(html, pathname) {
   </div></section>
   <section class="dp-page dp-cms"><div class="dp-wrap">
     <div class="dp-col">
-      ${''/* Dec 16: no top photo on articles and guides (Neal). Social-share images are unchanged. */}
+      ${img && !isGuide ? `<figure class="dp-hero-img">${img}</figure>` : ''/* Dec 17: photos back on articles only (Neal); guides stay without */}
       ${article}
     </div>
     <aside class="dp-side" aria-label="Go deeper">
