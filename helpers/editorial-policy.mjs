@@ -111,19 +111,14 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
 // the approved article is restored, so they reach the published text itself.
 // Each one is a no-op once the same fix is made in the Story Room.
 export const TEXT_CORRECTIONS = {
-  '/articles/the-line-i-kept-moving/': [['alongside Jeff’s story', 'alongside Lance’s story']],
-  '/articles/understanding-the-disease/': [['<p>of us grew up thinking', '<p>Many of us grew up thinking']],
   // Dec 16 review: the Step essay already opens with the Step's wording as a quote,
   // so the first paragraph doesn't repeat it.
   '/steps/al-anon-step-2-hope/': [[' Step Two states that we <strong>Came to believe that a Power greater than ourselves could restore us to sanity</strong>.', '']],
   '/steps/al-anon-step-10-growth/': [[' Step Ten states that we <strong>"Continued to take personal inventory and when we were wrong promptly admitted it"</strong>.', '']],
-  // Dec 16 review: the guide's own "Step 1-5" read like the Twelve Steps; number them plainly.
+  // Boundaries headings ("1." to "5.") and its safety box now come from the Story Room
+  // (published Dec 17). The Story Room has no checklist box, so that one stays here.
   '/guides/boundaries/': [
-    [/(<h3\b[^>]*>)Step ([1-5]): /g, '$1$2. '],
-    // Dec 16: the Story Room edit of Dec 15 left the checklist and the safety note as
-    // plain text; set them back in their boxes (only when they are not boxed already).
     [/(<h3 id="before-you-state-your-boundary">[\s\S]*?<\/h3>\s*<ul>[\s\S]*?<\/ul>)/, '<aside class="boundary-insert boundary-insert--preparation" aria-labelledby="before-you-state-your-boundary">$1</aside>'],
-    [/(<h3 id="when-safety-is-at-risk">[\s\S]*?<\/h3>[\s\S]*?)(?=<h3\b)/, '<aside class="dp-text-panel dp-text-panel--safety" aria-labelledby="when-safety-is-at-risk">$1</aside>\n'],
   ],
 };
 export function correctPublishedText(html, pathname, corrections = TEXT_CORRECTIONS) {
