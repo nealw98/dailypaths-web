@@ -171,7 +171,7 @@ function hubPart(id, heading, line, rows, numbered = false) {
   if (!rows.length) return '';
   const tag = numbered ? 'ol' : 'ul';
   return `<section class="dp-part" aria-labelledby="${id}"><header><h2 id="${id}">${heading}</h2><p>${line}</p></header>
-    <${tag} class="dp-toc${numbered ? '' : ' dp-nonum'}">${rows.map((r, i) => `<li${r.path ? ` data-cms-path="${esc(r.path)}"` : ''}${r.thumb ? ' class="dp-has-thumb"' : ''}>${numbered ? `<span class="dp-num">${i + 1}</span>` : ''}${r.thumb ? `<img class="dp-thumb" src="${esc(r.thumb)}" alt="" width="88" height="88" loading="lazy" decoding="async">` : ''}<div><a class="dp-t" href="${bp(r.href || r.path)}">${esc(r.title)}</a><p class="dp-d">${esc(r.description)}</p></div><span class="dp-meta">${r.meta || ''}</span></li>`).join('\n')}</${tag}></section>`;
+    <${tag} class="dp-toc${numbered ? '' : ' dp-nonum'}">${rows.map((r, i) => `<li${r.path ? ` data-cms-path="${esc(r.path)}"` : ''}${r.thumb ? ' class="dp-has-thumb"' : ''}>${numbered ? `<span class="dp-num">${i + 1}</span>` : ''}${r.thumb ? `<img class="dp-thumb" src="${esc(r.thumb)}" alt="" width="480" height="320" loading="lazy" decoding="async">` : ''}<div><a class="dp-t" href="${bp(r.href || r.path)}">${esc(r.title)}</a><p class="dp-d">${esc(r.description)}</p></div><span class="dp-meta">${r.meta || ''}</span></li>`).join('\n')}</${tag}></section>`;
 }
 
 // Dec 17 (Neal): small square photo beside each article in the Articles list.
