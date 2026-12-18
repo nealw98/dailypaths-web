@@ -102,6 +102,8 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
  html=html.replace(/<script\b[^>]*src="[^\"]*\/js\/(?:boundaries|surrender)\.js[^\"]*"[^>]*><\/script>/gi,'');
  if(!html.includes('src="/js/inserts.js'))html=html.replace('</body>','<script src="/js/inserts.js?v=20260924" defer></script>\n</body>');
  if(!html.includes('href="/css/inserts.css'))html=html.replace('</head>','<link rel="stylesheet" href="/css/inserts.css?v=20260924">\n</head>');
+ // Keep "Al-Anon" on one line in headings and titles (no "Al- / Anon" breaks).
+ html=keepAlAnonTogether(html);
  return html;
 }
 
@@ -109,10 +111,26 @@ export function applyEditorialPolicy(html, pathname, records = inserts) {
 // the approved article is restored, so they reach the published text itself.
 // Each one is a no-op once the same fix is made in the Story Room.
 export const TEXT_CORRECTIONS = {
-  '/articles/the-line-i-kept-moving/': [['alongside Jeff’s story', 'alongside Lance’s story']],
-  '/articles/understanding-the-disease/': [['<p>of us grew up thinking', '<p>Many of us grew up thinking']],
+  // Dec 16 review: the Step essay already opens with the Step's wording as a quote,
+  // so the first paragraph doesn't repeat it.
+  '/steps/al-anon-step-2-hope/': [[' Step Two states that we <strong>Came to believe that a Power greater than ourselves could restore us to sanity</strong>.', '']],
+  '/steps/al-anon-step-10-growth/': [[' Step Ten states that we <strong>"Continued to take personal inventory and when we were wrong promptly admitted it"</strong>.', '']],
+  // Boundaries headings ("1." to "5.") and its safety box now come from the Story Room
+  // (published Dec 17). The Story Room has no checklist box, so that one stays here.
+  '/guides/boundaries/': [
+    [/(<h3 id="before-you-state-your-boundary">[\s\S]*?<\/h3>\s*<ul>[\s\S]*?<\/ul>)/, '<aside class="boundary-insert boundary-insert--preparation" aria-labelledby="before-you-state-your-boundary">$1</aside>'],
+  ],
 };
 export function correctPublishedText(html, pathname, corrections = TEXT_CORRECTIONS) {
-  for (const [from, to] of corrections[pathname] || []) html = html.replaceAll(from, to);
+  for (const [from, to] of corrections[pathname] || []) html = from instanceof RegExp ? html.replace(from, to) : html.replaceAll(from, to);
   return html;
+}
+
+export function keepAlAnonTogether(html){
+ const body=html.search(/<body\b/i);if(body<0)return html;
+ const head=html.slice(0,body),rest=html.slice(body);
+ // Text nodes only, never inside script/style/textarea or tag attributes.
+ const parts=rest.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/i);
+ for(let i=0;i<parts.length;i++){if(i%2===0&&parts[i].includes('Al-Anon')&&parts[i-1]!=='<span class="dp-nw">')parts[i]=parts[i].replace(/Al-Anon/g,'<span class="dp-nw">Al-Anon</span>');}
+ return head+parts.join('');
 }

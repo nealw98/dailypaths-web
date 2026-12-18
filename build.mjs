@@ -24,6 +24,7 @@ import { fetchAllReadings } from './helpers/fetch-readings.mjs';
 import { fetchAllSteps } from './helpers/fetch-steps.mjs';
 import { fetchAllThemes } from './helpers/fetch-themes.mjs';
 import { fetchReadingRatings } from './helpers/fetch-ratings.mjs';
+import { fetchAdjustedFavoriteScores } from './helpers/monthly-favorites.mjs';
 import { fetchApprovedShares } from './helpers/fetch-shares.mjs';
 import { dayToSlug, readingSlug, stepRecordSlug, useFrozenReadingSlugs } from './helpers/slug-utils.mjs';
 import { loadReadingSlugs, createSlugResolver } from './helpers/reading-slugs.mjs';
@@ -49,6 +50,8 @@ import { renderFavoriteReadingsPage } from './templates/favorite-readings.mjs';
 import { renderStartPage } from './templates/start.mjs';
 import { renderAdminPage } from './templates/admin.mjs';
 import { wrapInLayout } from './templates/base.mjs';
+import { designPlainPage } from './templates/ui.mjs';
+import { renderEssentialsPage } from './templates/essentials.mjs';
 import {getPublished,syncCatalog,applyPublished} from './helpers/story-room.mjs';
 import {ARTICLES,GUIDES} from './helpers/content-catalog.mjs';
 import {ARTICLE_PLACEHOLDERS,renderArticlePlaceholder} from './templates/article-placeholders.mjs';
@@ -243,7 +246,19 @@ const todayReading = readings[todayIdx >= 0 ? todayIdx : 0];
 const todayPrev = readings[(todayIdx - 1 + readings.length) % readings.length];
 const todayNext = readings[(todayIdx + 1) % readings.length];
 
-writePage(join(outDir, 'index.html'), renderHomePage(todayReading, readings));
+// "This month's favorites" in the homepage sidebar: app likes and favorites,
+// each reading compared with the others shown the same week (see
+// helpers/monthly-favorites.mjs), read fresh each night. Only the homepage uses
+// these; every other page keeps the captured snapshot above. If Supabase can't
+// be reached, the snapshot's plain totals stand in.
+let monthFavoriteScores = new Map([...ratingsMap].map(([day, c]) => [day, (c.positive || 0) + 2 * (c.favorites || 0)]));
+try {
+  const adjusted = await fetchAdjustedFavoriteScores(readings, now);
+  if (adjusted.size > 0) monthFavoriteScores = adjusted;
+} catch (error) {
+  console.warn(`  Adjusted favorites unavailable (${error.message}); using the snapshot`);
+}
+writePage(join(outDir, 'index.html'), renderHomePage(todayReading, readings, monthFavoriteScores));
 
 for (const [path, render] of [['articles', renderArticlesPage], ['guides', renderGuidesPage], ['reflections', () => renderReflectionsPage(todayReading, readings)]]) {
   mkdirSync(join(outDir, path), {recursive:true});
@@ -286,7 +301,11 @@ if (IS_PREVIEW) {
 
 // Principles index + individual principle pages
 console.log(`Generating principle pages (${TOPICS.length} principles)...`);
-writePage(join(outDir, 'topics', 'index.html'), renderTopicsIndexPage());
+mkdirSync(join(outDir, 'essentials'), { recursive: true });
+writePage(join(outDir, 'essentials', 'index.html'), renderEssentialsPage());
+
+// /topics/ was an old index over the guides and articles; it forwards to Guides.
+writePage(join(outDir, 'topics', 'index.html'), redirectHtml('/guides/'));
 
 // Build a readings lookup by day_of_year for featured reading resolution
 const readingsByDay = new Map();
@@ -382,13 +401,16 @@ const notFoundHtml = wrapInLayout({
   title: 'Page Not Found | Al-Anon Daily Paths',
   description: 'The page you are looking for could not be found.',
   canonicalPath: '/404.html',
-  bodyContent: `
-    <div class="error-page">
-      <h1>404</h1>
-      <p>The page you're looking for isn't here.</p>
-      <a href="${bp('/')}" class="btn-primary">Go Home</a>
-    </div>`,
-  bodyClass: 'page-404',
+  bodyContent: designPlainPage(`
+        <h1 class="page-title">Page not found</h1>
+        <p class="page-description">The page you’re looking for isn’t here.</p>
+        <p>Try one of these:</p>
+        <ul>
+          <li><a href="${bp('/')}">Today’s reading</a></li>
+          <li><a href="${bp('/reflections/')}">All reflections</a></li>
+          <li><a href="${bp('/guides/')}">Guides</a> and <a href="${bp('/articles/')}">articles</a></li>
+        </ul>`),
+  bodyClass: 'page-404 dp-only',
   noindex: true,
 });
 writePage(join(outDir, '404.html'), notFoundHtml);
@@ -453,6 +475,20 @@ if (IS_PREVIEW) for (const article of ARTICLE_PLACEHOLDERS) {
   if (cmsItems.some(item => item.path === article.path)) continue;
   mkdirSync(join(outDir,article.path),{recursive:true});
   writePage(join(outDir,article.path,'index.html'),renderArticlePlaceholder(article));
+}
+// Story Room pages with no template of their own (Finding Help, First Meeting and a
+// few others) get a current page shell, so they carry today's header, footer and
+// styles; applyPublished then puts the approved article into its <main>.
+for (const item of cmsItems) {
+  if (!item.path || !/^\/(articles|guides)\//.test(item.path)) continue;
+  const shellFile = join(outDir, item.path, 'index.html');
+  if (existsSync(shellFile)) continue;
+  mkdirSync(join(outDir, item.path), { recursive: true });
+  writePage(shellFile, wrapInLayout({
+    title: `${item.title || 'Daily Paths'} | Daily Paths`, description: item.summary || '',
+    canonicalPath: item.path, bodyContent: '', bodyClass: 'page-topic-detail',
+    ogType: 'article', navSection: item.path.startsWith('/guides/') ? 'guides' : 'articles',
+  }));
 }
 await applyPublished(outDir,{production:!IS_PREVIEW,origin:BASE_URL,items:cmsItems});
 // The three September 21 review manuscripts — Detachment, Finding Help and Your
@@ -539,8 +575,7 @@ for (const [oldSlug, currentSlug] of slugResolver.retiredSlugs) {
 // handful of one-off retirements.
 const retiredPaths = Object.fromEntries([
   ...movedThemeRedirects(),
-  ['essentials', '/reflections/'],
-  ['prayers', '/reflections/'],
+  ['prayers', '/essentials/'],
 ]);
 for (const [oldPath,newPath] of Object.entries(retiredPaths)) {
  if (liveReadingPaths.has(`/${oldPath}/`)) {
@@ -585,7 +620,7 @@ for (const slug of RETIRED_LITERATURE) {
 // of forwarding to an address that forwards again.
 const LEGACY_TOPIC_SLUGS = { 'letting-go': ['letting-go-of-control'] };
 mkdirSync(join(outDir, 'themes'), { recursive: true });
-writeFileSync(join(outDir, 'themes', 'index.html'), redirectHtml('/topics/'), 'utf-8');
+writeFileSync(join(outDir, 'themes', 'index.html'), redirectHtml('/guides/'), 'utf-8');
 for (const topic of TOPICS) {
   const oldSlugs = [topic.slug, ...(LEGACY_TOPIC_SLUGS[topic.slug] || [])];
   for (const oldSlug of oldSlugs) {
@@ -612,6 +647,7 @@ for (const name of ['soft-daylight.css', 'editorial-home.css', 'boundaries.css',
   writeFileSync(join(outDir, 'css', name), readFileSync(join(ROOT, 'css', name), 'utf8'));
 }
 cpSync(join(ROOT, 'css', 'site-system.css'), join(outDir, 'css', 'site-system.css'));
+cpSync(join(ROOT, 'css', 'paths.css'), join(outDir, 'css', 'paths.css'));
 mkdirSync(join(outDir, 'css', 'tokens'), { recursive: true });
 cpSync(join(ROOT, 'css', 'tokens', 'fonts.css'), join(outDir, 'css', 'tokens', 'fonts.css'));
 cpSync(join(ROOT, 'assets', 'fonts'), join(outDir, 'assets', 'fonts'), { recursive: true });

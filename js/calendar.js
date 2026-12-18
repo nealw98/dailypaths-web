@@ -62,7 +62,7 @@
       '<div class="cal-backdrop" data-cal-close></div>' +
       '<div class="cal-panel">' +
         '<div class="cal-header">' +
-          '<span class="cal-header-title">Select Date</span>' +
+          '<span class="cal-header-title">Reading calendar</span>' +
           '<button class="cal-close" aria-label="Close calendar" data-cal-close>&times;</button>' +
         '</div>' +
         '<div class="cal-nav">' +
@@ -216,14 +216,10 @@
     }
 
     preview.innerHTML =
-      '<div class="cal-preview-date">' + reading.date.toUpperCase() + '</div>' +
-      (reading.theme ? '<div class="cal-preview-theme">' + reading.theme + '</div>' : '') +
+      '<div class="cal-preview-date">' + reading.date + (reading.theme ? ' &nbsp;|&nbsp; ' + reading.theme : '') + '</div>' +
       '<div class="cal-preview-title">' + reading.title + '</div>' +
       (thought ? '<div class="cal-preview-thought">' + thought + '</div>' : '') +
-      '<a href="/' + reading.slug + '/" class="cal-preview-btn">' +
-        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3L6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        'View' +
-      '</a>';
+      '<a href="/' + reading.slug + '/" class="cal-preview-btn">View</a>';
   }
 
   function openModal() {
@@ -261,7 +257,10 @@
       selectedDayOfYear = pageReading.dayOfYear;
     }
 
-    trigger.addEventListener('click', function () {
+    trigger.addEventListener('click', function (e) {
+      // The trigger is a real link to the month's list of readings (so search
+      // engines can follow it); with JavaScript on, open the calendar instead.
+      if (e) e.preventDefault();
       fetchManifest(function () {
         openModal();
       });

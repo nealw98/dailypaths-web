@@ -23,69 +23,70 @@ export function renderMonthArchivePage(monthIndex, readings) {
   const monthName = MONTHS[monthIndex];
   const step = STEPS[monthIndex];
   const stepName = `Step ${STEP_WORDS[monthIndex]}`;
-  const stepOpening = ({ 1: STEP_ONE_OPENING, 2: STEP_TWO_OPENING, 3: STEP_THREE_OPENING, 4: STEP_FOUR_OPENING, 5: STEP_FIVE_OPENING, 6: STEP_SIX_OPENING, 7: STEP_SEVEN_OPENING, 8: STEP_EIGHT_OPENING, 9: STEP_NINE_OPENING, 10: STEP_TEN_OPENING, 11: STEP_ELEVEN_OPENING, 12: STEP_TWELVE_OPENING })[step.number] || (step.description || []).find(p => !/^\s*\*\*/.test(p)) || '';
+  // The month page has its own short introduction; the Step essay keeps its opening.
+  const monthIntro = `In ${monthName[0].toUpperCase() + monthName.slice(1)}, each daily reflection looks at ${stepName} through someone’s own experience of it. Start with today’s reading, or choose any day below.`;
   const previous = MONTHS[(monthIndex + 11) % 12];
   const next = MONTHS[(monthIndex + 1) % 12];
 
+  const cap = m => m[0].toUpperCase() + m.slice(1);
   const stepReadings = readings.filter(r => (r.step_theme || '').trim() === `Step ${step.number}`)
     .sort((a, b) => a.day_of_year - b.day_of_year);
-  const readingItems = stepReadings.map(r => {
+  const item = (r, theme = '') => {
     let day = r.day_of_year;
     let month = 0;
     while (day > DAYS_IN_MONTH[month]) day -= DAYS_IN_MONTH[month++];
     const date = `${MONTHS[month][0].toUpperCase()}${MONTHS[month].slice(1)} ${day}`;
-    return `<li class="ma-reading-item"><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}" class="ma-reading-link"><span class="ma-reading-day">${date}</span><span class="ma-reading-title">${r.title || 'Daily Reading'}</span></a></li>`;
-  });
-  const midpoint = Math.ceil(readingItems.length / 2);
-  const readingColumns = [readingItems.slice(0, midpoint), readingItems.slice(midpoint)]
-    .map(items => `<ul class="ma-week-list">${items.join('\n')}</ul>`).join('\n');
-
+    return `        <li data-day="${r.day_of_year}"><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span>${date}</span><b>${r.title || 'Daily Reading'}${theme ? `<small>${theme}</small>` : ''}</b></a></li>`;
+  };
+  const readingItems = stepReadings.map(r => item(r));
+  // The last days of each month carry that month's Tradition and Concept readings.
+  // They are listed here too, so every day in the month's 1-31 row can be found.
+  const firstDay = DAYS_IN_MONTH.slice(0, monthIndex).reduce((a, b) => a + b, 0) + 1;
+  const lastDay = firstDay + DAYS_IN_MONTH[monthIndex] - 1;
+  const inStep = new Set(stepReadings.map(r => r.day_of_year));
+  const otherReadings = readings.filter(r => r.day_of_year >= firstDay && r.day_of_year <= lastDay && !inStep.has(r.day_of_year))
+    .sort((a, b) => a.day_of_year - b.day_of_year);
+  const themeName = t => String(t || '').trim().replace(/\b(\d+)\b/, m => STEP_WORDS[Number(m) - 1] || m);
+  const otherThemes = [...new Set(otherReadings.map(r => themeName(r.step_theme)).filter(Boolean))];
+  const otherHeading = otherThemes.length ? `Also in ${cap(monthName)}: ${otherThemes.join(' and ')}` : `Also in ${cap(monthName)}`;
+  const otherItems = otherReadings.map(r => item(r, otherThemes.length > 1 ? themeName(r.step_theme) : ''));
+  const prevIndex = (monthIndex + 11) % 12, nextIndex = (monthIndex + 1) % 12;
   const bodyContent = `
-    <div class="wrap section--md">
-      <!-- Back to reflection collections -->
-      <nav class="ma-back-nav">
-        <a href="${bp('/reflections/')}" class="ma-back-link">&larr; All reflection collections</a>
+  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/reflections/')}">Reflections</a></p>
+    <h1 id="page-title">${stepName}: ${step.principle}</h1>
+    <p class="dp-sub">Daily reflections for ${cap(monthName)}.</p>
+  </div></section>
+  <section class="dp-page"><div class="dp-wrap">
+    <div class="dp-col dp-prose">
+      <figure class="dp-quote"><blockquote><p>“${step.text.replace(/\.$/, '')}.”</p></blockquote><figcaption>${stepName}</figcaption></figure>
+      <p>${monthIntro}</p>
+      <p class="dp-about"><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">About ${stepName}</a><span>The essay on this Step, from the Twelve Steps guide</span></p>
+      <h2>Readings on ${stepName}</h2>
+      <ul class="dp-list">
+${readingItems.join('\n')}
+      </ul>${otherItems.length ? `
+      <h2>${otherHeading}</h2>
+      <ul class="dp-list">
+${otherItems.join('\n')}
+      </ul>` : ''}
+      <nav class="dp-pager" aria-label="Other Steps">
+        <a href="${bp('/months/' + previous + '/')}"><span>Previous Step</span><b>Step ${STEP_WORDS[prevIndex]}: ${STEPS[prevIndex].principle}</b></a>
+        <a class="dp-next" href="${bp('/months/' + next + '/')}"><span>Next Step</span><b>Step ${STEP_WORDS[nextIndex]}: ${STEPS[nextIndex].principle}</b></a>
       </nav>
-
-      <!-- Page Header -->
-      <header class="ma-header">
-        <h1 class="ma-title"><span class="eyebrow ma-collection-eyebrow">${stepName}</span><span class="visually-hidden">: </span>${step.principle}</h1>
-        <blockquote class="ma-step-statement"><p>${step.text}</p></blockquote>
-        <div class="ma-essay-preview">
-          <p class="ma-essay-excerpt">${markdownToHtml(stepOpening.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'))}</p>
-          <a class="ma-essay-link" href="${bp(`/steps/${stepRecordSlug(step)}/`)}">Read more about ${stepName} <span aria-hidden="true">→</span></a>
-        </div>
-      </header>
-
-      <div class="ma-reading-intro"><h2>Reflections on ${stepName}</h2></div>
-      <!-- Readings explicitly assigned to this Step -->
-      <div class="ma-chapters">
-${readingColumns}
-      </div>
-
-      <nav class="ma-month-nav" aria-label="Other Steps"><a href="${bp('/months/'+previous+'/')}">← Step ${STEP_WORDS[(monthIndex + 11) % 12]}</a><a href="${bp('/reflections/')}">All reflections</a><a href="${bp('/months/'+next+'/')}">Step ${STEP_WORDS[(monthIndex + 1) % 12]} →</a></nav>
-      <!-- Engine CTA -->
-      <section class="ma-engine-cta bg-navy">
-        <div class="ma-engine-cta-inner">
-          <h2 class="ma-engine-cta-heading">Take your reflections with you</h2>
-          <p class="ma-engine-cta-text">Get all 366 daily reflections and personal journaling tools in the Al-Anon Daily Paths App.</p>
-          <div class="ma-engine-cta-badges">
-            <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" class="ma-engine-cta-badge">
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="ma-engine-cta-badge ma-engine-cta-badge-play">
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>`;
+    </div>
+    <aside class="dp-side" aria-label="Go deeper">
+      <div class="dp-box"><h2>About this Step</h2><ul><li><a href="${bp(`/steps/${stepRecordSlug(step)}/`)}">About ${stepName}</a><span>${STEP_HOOKS[step.number]}</span></li><li><a href="${bp('/guides/twelve-steps/')}">The Twelve Steps</a><span>A summary of every Step</span></li></ul></div>
+      <div class="dp-box"><h2>More reflections</h2><ul><li><a href="${bp('/reflections/')}">All reflections</a><span>Every Step, Tradition and Concept</span></li><li><a href="${bp('/traditions/')}">The Traditions</a><span>Readings on the Twelve Traditions</span></li></ul></div>
+    </aside>
+  </div></section>`;
 
   return wrapInLayout({
     title: `${stepName}: ${step.principle} — Daily Reflections | Daily Paths`,
     description: `Daily reflections on ${stepName}, ${step.principle}. ${STEP_HOOKS[step.number]}`,
     canonicalPath: `/months/${monthName}/`,
     bodyContent,
-    bodyClass: 'page-month-archive',
+    bodyClass: 'page-month-archive dp-only',
+    navSection: 'reflection',
   });
 }
