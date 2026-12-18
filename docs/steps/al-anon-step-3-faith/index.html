@@ -6,12 +6,12 @@
   <title>Step Three: Trusting Our Lives to a Higher Power | Daily Paths</title>
   <meta name="description" content="Step Three explores the decision to turn our will and lives over to a Higher Power, one person and one problem at a time.">
   <link rel="canonical" href="https://dailypaths.org/steps/al-anon-step-3-faith/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Step Three: Trusting Our Lives to a Higher Power | Daily Paths">
   <meta property="og:description" content="Step Three explores the decision to turn our will and lives over to a Higher Power, one person and one problem at a time.">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://dailypaths.org/steps/al-anon-step-3-faith/">
   <meta property="og:image" content="https://dailypaths.org/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -30,12 +30,11 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
-  <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
-  <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
-  <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
+  
+  <link rel="stylesheet" href="/css/paths.css?v=93124ecaae">
   <meta name="site-mode" content="production">
 
   
@@ -99,40 +98,32 @@
 }
   </script>
 </head>
-<body class="page-step-detail">
+<body class="dp page-step-detail dp-only">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link is-active" aria-current="page">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go of The Night Shift</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a href="/guides/trusting-a-higher-power/">Trusting a Higher Power</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/">Reflections</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row is-active" aria-current="page"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row">Articles</a>
+        <a href="/guides/" class="mobile-menu-row" aria-current="page">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
@@ -140,103 +131,97 @@
   
   <main id="main">
 
-<nav class="detail-rail" aria-label="All reflection collections">
-        <div class="detail-rail-inner">
-          <a href="/steps/al-anon-step-2-hope/" class="detail-rail-link">&larr; Step 2: Hope</a>
-          <a href="/reflections/" class="detail-rail-link detail-rail-link--all">All reflection collections</a>
-          <a href="/steps/al-anon-step-4-courage/" class="detail-rail-link detail-rail-link--next">Step 4: Courage &rarr;</a>
-        </div>
-      </nav>
-
-    <header class="step-text-header">
-      <h1><span class="eyebrow step-h1-eyebrow">Step Three</span><span class="visually-hidden">: </span>Trusting Our Lives to a Higher Power</h1>
-    </header>
-
-    <article class="rd-article">
-      <div class="quote-panel">
-        <figure class="quote-block">
-            <span class="quote-block-glyph" aria-hidden="true">&ldquo;</span>
-            <div class="quote-block-body">
-              <blockquote class="quote-block-text">Made a decision to turn our will and our lives over to the care of God <em>as we understood Him</em>.</blockquote>
-              <figcaption class="quote-block-attr">Step Three</figcaption>
-            </div>
-          </figure>
-      </div>
-
-          <div class="step-body-section">
-            <p>Having admitted in <a href="/steps/al-anon-step-1-honesty/">Step One</a> that we are powerless over alcoholism and that our lives have become unmanageable, and having come to believe in <a href="/steps/al-anon-step-2-hope/">Step Two</a> that a Power greater than ourselves could restore us to sanity, we arrive naturally at Step Three. Step Three states that we <strong>"Made a decision to turn our will and our lives over to the care of God as we understood Him"</strong>.</p>
-            <p>For many of us in Al-Anon, this Step marks a pivotal turning point in our recovery. Having discovered that our long-standing efforts to manage our own lives and control others were ineffective and exhausting, Step Three invites us to choose a different path—one grounded in faith, surrender, and spiritual partnership.</p>
+  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="/guides/">Guides</a> &nbsp;/&nbsp; <a href="/guides/twelve-steps/">The Twelve Steps</a></p>
+    <h1 id="page-title">Step Three: Faith</h1>
+    <p class="dp-sub">Trusting Our Lives to a Higher Power</p>
+  </div></section>
+  <section class="dp-page"><div class="dp-wrap">
+    <article class="dp-col dp-prose dp-chapter">
+      <figure class="dp-quote"><blockquote><p>“Made a decision to turn our will and our lives over to the care of God <em>as we understood Him</em>.”</p></blockquote><figcaption>Step Three</figcaption></figure>
+      <div class="dp-essay">
+          <div>
+            <p>Having admitted in <a href="/steps/al-anon-step-1-honesty/">Step One</a> that we are powerless over alcoholism and that our lives have become unmanageable, and having come to believe in <a href="/steps/al-anon-step-2-hope/">Step Two</a> that a Power greater than ourselves could restore us to sanity, we arrive naturally at Step Three.</p>
+            <p>For many of us in <span class="dp-nw">Al-Anon</span>, this Step marks a pivotal turning point in our recovery. Having discovered that our long-standing efforts to manage our own lives and control others were ineffective and exhausting, Step Three invites us to choose a different path—one grounded in faith, surrender, and spiritual partnership.</p>
           </div>
-          <div class="step-body-section"><h2 class="step-body-heading">The Power of Making a Decision</h2>
+          <div><h2>The Power of Making a Decision</h2>
             <p>The opening phrase of Step Three—<strong>"Made a decision"</strong>—reminds us that we have choices. After feeling trapped for years in automatic reactions to the illness of alcoholism, we discover that we possess the freedom to choose how we want to live.</p>
-            <p>Crucially, making a decision is a commitment to try rather than a demand for instant perfection. In Al-Anon, we often share a simple story to illustrate this distinction: three frogs sit on a lily pad, and one decides to jump off. How many frogs are left? The answer is three—because making the decision to jump is not the same as having jumped yet.</p>
+            <p>Crucially, making a decision is a commitment to try rather than a demand for instant perfection. In <span class="dp-nw">Al-Anon</span>, we often share a simple story to illustrate this distinction: three frogs sit on a lily pad, and one decides to jump off. How many frogs are left? The answer is three—because making the decision to jump is not the same as having jumped yet.</p>
             <p>Step Three does not require us to immediately and flawlessly surrender every area of our lives. Instead, it asks for our willingness to begin stepping out of the way, trusting that we can learn to let go one day, one situation, or one person at a time.</p>
           </div>
-          <div class="step-body-section"><h2 class="step-body-heading">Understanding "Our Will and Our Lives"</h2>
-            <p>To turn over "our will and our lives," we must first understand what these words mean in the context of our daily struggles. In Al-Anon, our <strong>will</strong> represents our thinking, our desires, our expectations, and our persistent urge to control people and circumstances. Our <strong>life</strong> encompasses our daily actions, our relationships, our worries, and our future.</p>
+          <div><h2>Understanding "Our Will and Our Lives"</h2>
+            <p>To turn over "our will and our lives," we must first understand what these words mean in the context of our daily struggles. In <span class="dp-nw">Al-Anon</span>, our <strong>will</strong> represents our thinking, our desires, our expectations, and our persistent urge to control people and circumstances. Our <strong>life</strong> encompasses our daily actions, our relationships, our worries, and our future.</p>
             <p>Before recovery, many of us operated out of deep-seated self-sufficiency, acting as the mother, nurse, caretaker, or manager of everyone around us. We believed that if we didn't figure everything out, anticipate every crisis, or manipulate events, everything would collapse.</p>
             <p>Turning over our will and our lives means recognizing that this rigid self-reliance has failed us repeatedly. It means releasing the illusion that we know what is best for everyone else or that we can force a specific outcome. By making this decision, we stop setting ourselves up for failure and step down from trying to manage the universe.</p>
           </div>
-          <div class="step-body-section"><h2 class="step-body-heading">One Person and One Problem at a Time</h2>
+          <div><h2>One Person and One Problem at a Time</h2>
             <p>For most of us, the alcoholic in our lives is the very first person we need to turn over to a <a href="/steps/al-anon-step-2-hope/">Higher Power</a>. Having accepted in Step One that we cannot cure, control, or change their drinking, Step Three asks us to release our obsession with their choices. We hand over our urge to reform them, allowing them the dignity to face their own choices and consequences.</p>
             <p>When facing major decisions or overwhelming crises, we often find it helpful to use concrete, practical tools to practice turning things over:</p><ul class="step-essay-list"><li><strong>The "God Box":</strong> Many members write down a specific worry, fear, or uncontrollable situation on a slip of paper and place it inside a physical box. This physical gesture symbolizes transferring the burden from our minds into the care of our Higher Power.</li><li><strong>Simple, Direct Prayers:</strong> Rather than using frantic prayers to dictate how God should fix a problem or cure the drinker, we use simple requests for guidance. Phrases such as <em>"Please help me,"</em> <em>"Keep me from dwelling on yesterdays and tomorrows,"</em> or <em>"<a href="/articles/letting-go/">Let Go and Let God</a>"</em> help align our spirit with peace.</li><li><strong>Pausing and Releasing Outcomes:</strong> When tempted to intervene or offer unasked-for advice, we remind ourselves that we do not have to know the future in advance. We do our footwork, state our <a href="/guides/boundaries/">personal limits</a>, and leave the ultimate results in God's hands.</li></ul>
           </div>
-          <div class="step-body-section"><h2 class="step-body-heading">Freedom, Relief, and a New Foundation</h2>
+          <div><h2>Freedom, Relief, and a New Foundation</h2>
             <p>Turning our will and our lives over to the care of God as we understand Him does not cause all of our external problems to vanish overnight. However, it fundamental changes our internal relationship to those problems.</p>
             <p>The primary spiritual principle of Step Three is <strong>faith</strong>. When we stop trying to run the show, an immense weight is lifted from our shoulders. We no longer have to carry the suffocating guilt of feeling responsible for another adult's happiness or sobriety.</p>
-            <p>Together, Steps One, Two, and Three form the essential acceptance foundation of the Al-Anon program:</p><ul class="step-essay-list"><li><strong>Step One</strong> provides <strong>honesty</strong>—acknowledging reality and our powerlessness.</li><li><strong>Step Two</strong> provides <strong>hope</strong>—believing that help and sanity are possible.</li><li><strong>Step Three</strong> provides <strong>faith</strong>—making the decision to trust a loving Power greater than ourselves.</li></ul><p>With this foundation firmly in place, we are no longer lost or fighting alone. We opened the door to spiritual guidance and self-discovery, ready to move forward into the active healing Steps that follow.</p>
+            <p>Together, Steps One, Two, and Three form the essential acceptance foundation of the <span class="dp-nw">Al-Anon</span> program:</p><ul class="step-essay-list"><li><strong>Step One</strong> provides <strong>honesty</strong>—acknowledging reality and our powerlessness.</li><li><strong>Step Two</strong> provides <strong>hope</strong>—believing that help and sanity are possible.</li><li><strong>Step Three</strong> provides <strong>faith</strong>—making the decision to trust a loving Power greater than ourselves.</li></ul><p>With this foundation firmly in place, we are no longer lost or fighting alone. We opened the door to spiritual guidance and self-discovery, ready to move forward into the active healing Steps that follow.</p>
           </div>
+      </div>
       
-      <a class="step-return-link" href="/months/march/">Step Three Reflections</a>
-      <a class="step-return-link" href="/guides/twelve-steps/">12 Steps Guide</a>
+      <p class="dp-about"><a href="/months/march/">Daily reflections on Step Three</a><span>The March readings for this Step</span></p>
+      <nav class="dp-pager" aria-label="Previous and next Step">
+        <a href="/steps/al-anon-step-2-hope/"><span>Previous Step</span><b>Step Two: Hope</b></a>
+        <a class="dp-next" href="/steps/al-anon-step-4-courage/"><span>Next Step</span><b>Step Four: Courage</b></a>
+      </nav>
     </article>
+    <aside class="dp-side" aria-label="The Twelve Steps">
+      <div class="dp-box dp-contents dp-ts-contents"><h2>The Twelve Steps</h2><ul><li><a href="/steps/al-anon-step-1-honesty/">Step One: Acceptance</a></li><li><a href="/steps/al-anon-step-2-hope/">Step Two: Hope</a></li><li><a href="/steps/al-anon-step-3-faith/" aria-current="page">Step Three: Faith</a></li><li><a href="/steps/al-anon-step-4-courage/">Step Four: Courage</a></li><li><a href="/steps/al-anon-step-5-integrity/">Step Five: Honesty</a></li><li><a href="/steps/al-anon-step-6-willingness/">Step Six: Patience</a></li><li><a href="/steps/al-anon-step-7-humility/">Step Seven: Humility</a></li><li><a href="/steps/al-anon-step-8-responsibility/">Step Eight: Willingness</a></li><li><a href="/steps/al-anon-step-9-repair/">Step Nine: Brotherly Love</a></li><li><a href="/steps/al-anon-step-10-growth/">Step Ten: Integrity</a></li><li><a href="/steps/al-anon-step-11-connection/">Step Eleven: Spiritual Awareness</a></li><li><a href="/steps/al-anon-step-12-service/">Step Twelve: Service</a></li></ul><p class="dp-side-more"><a href="/guides/twelve-steps/">Back to the guide</a></p></div>
+    </aside>
+  </div></section>
 
   </main>
 
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
+      </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
+        </div>
+    </div>
+  </section>
   <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+      </div>
       <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
 ">
         <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
         <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
       <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
-    </div>
+    </div></div>
   </section>
 
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to <span class="dp-nw">Al-Anon</span></a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with <span class="dp-nw">Al-Anon</span> Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 
   <script src="/js/newsletter.js?v=signup-done-4" defer></script>
-  <script src="/js/main.js?v=remove-contributions-2" defer></script>
+  <script src="/js/main.js?v=today-fill-1" defer></script>
 
 
 <script src="/js/inserts.js?v=20260924" defer></script>

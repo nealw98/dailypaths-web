@@ -6,12 +6,12 @@
   <title>Step Twelve: Living the Steps and Sharing What Helps | Daily Paths</title>
   <meta name="description" content="Step Twelve explores spiritual awakening, carrying the message through attraction, and practicing recovery principles in daily life.">
   <link rel="canonical" href="https://dailypaths.org/steps/al-anon-step-12-service/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Step Twelve: Living the Steps and Sharing What Helps | Daily Paths">
   <meta property="og:description" content="Step Twelve explores spiritual awakening, carrying the message through attraction, and practicing recovery principles in daily life.">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://dailypaths.org/steps/al-anon-step-12-service/">
   <meta property="og:image" content="https://dailypaths.org/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -30,12 +30,11 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
-  <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
-  <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
-  <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
+  
+  <link rel="stylesheet" href="/css/paths.css?v=93124ecaae">
   <meta name="site-mode" content="production">
 
   
@@ -99,40 +98,32 @@
 }
   </script>
 </head>
-<body class="page-step-detail">
+<body class="dp page-step-detail dp-only">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link is-active" aria-current="page">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go of The Night Shift</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a href="/guides/trusting-a-higher-power/">Trusting a Higher Power</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/">Reflections</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row is-active" aria-current="page"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row">Articles</a>
+        <a href="/guides/" class="mobile-menu-row" aria-current="page">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
@@ -140,100 +131,94 @@
   
   <main id="main">
 
-<nav class="detail-rail" aria-label="All reflection collections">
-        <div class="detail-rail-inner">
-          <a href="/steps/al-anon-step-11-connection/" class="detail-rail-link">&larr; Step 11: Spiritual Awareness</a>
-          <a href="/reflections/" class="detail-rail-link detail-rail-link--all">All reflection collections</a>
-          <a href="/steps/al-anon-step-1-honesty/" class="detail-rail-link detail-rail-link--next">Step 1: Acceptance &rarr;</a>
-        </div>
-      </nav>
-
-    <header class="step-text-header">
-      <h1><span class="eyebrow step-h1-eyebrow">Step Twelve</span><span class="visually-hidden">: </span>Living the Steps and Sharing What Helps</h1>
-    </header>
-
-    <article class="rd-article">
-      <div class="quote-panel">
-        <figure class="quote-block">
-            <span class="quote-block-glyph" aria-hidden="true">&ldquo;</span>
-            <div class="quote-block-body">
-              <blockquote class="quote-block-text">Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs.</blockquote>
-              <figcaption class="quote-block-attr">Step Twelve</figcaption>
-            </div>
-          </figure>
+  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="/guides/">Guides</a> &nbsp;/&nbsp; <a href="/guides/twelve-steps/">The Twelve Steps</a></p>
+    <h1 id="page-title">Step Twelve: Service</h1>
+    <p class="dp-sub">Living the Steps and Sharing What Helps</p>
+  </div></section>
+  <section class="dp-page"><div class="dp-wrap">
+    <article class="dp-col dp-prose dp-chapter">
+      <figure class="dp-quote"><blockquote><p>“Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs.”</p></blockquote><figcaption>Step Twelve</figcaption></figure>
+      <div class="dp-essay">
+          <div>
+            <p>Step Twelve is where we put the first eleven Steps into action, and we keep practicing it for the rest of our lives.</p>
+            <p>When we work the Steps, we change. Step Twelve asks us to share what helped us with others who are still hurting from someone else's drinking, and to practice the program's principles everywhere in our lives, not only at meetings.</p>
+          </div>
+          <div><h2>The Nature of a Spiritual Awakening</h2>
+            <p>A spiritual awakening is the waking up of a spirit many of us had buried. We buried it trying to control the alcoholic, keeping everything looking fine, and ignoring our own feelings and needs. Working the first eleven Steps brings it back to life. For a few of us this happens all at once; for most of us it comes slowly, as we begin to see ourselves, other people and God differently.</p>
+            <p>Before <span class="dp-nw">Al-Anon</span>, many of us felt alone, hopeless, and stuck in fear or resentment. Working the Steps, we slowly found our own worth and learned that we belong. The awakening doesn't depend on the alcoholic changing. Our lives get better because we see ourselves and the people around us more clearly and more kindly.</p>
+          </div>
+          <div><h2>Carrying the Message Through Love and Attraction</h2>
+            <p>Once we have found some peace, we often want to pass it on to family, friends and newcomers who are still hurting. We do that in simple ways: welcoming newcomers at meetings, sharing our experience, strength and hope, taking a service job in our group, or becoming a sponsor.</p>
+            <p>In <span class="dp-nw">Al-Anon</span>, we carry the message by <strong>attraction rather than promotion</strong>: our example does the talking. We don't push recovery or advice on the people we love, or try to manage their choices; that only leaves everyone frustrated. We carry the message best by how we live: practicing <a href="/guides/detachment-with-love/">detachment with love</a> and staying calm in our own day. When we pass on the comfort and support we were given, our own recovery grows stronger, and service becomes a joy.</p>
+          </div>
+          <div><h2>Practicing These Principles in All Our Affairs</h2>
+            <p>The last words of Step Twelve remind us that recovery isn’t only for meetings or for problems with drinking. It applies to <strong>all our affairs</strong>: at home, at work, with money, with friends and in our community. We bring honesty, detachment, forgiveness, humility and open-mindedness to all of it.</p>
+            <p>Living with alcoholism taught many of us unhealthy ways of dealing with people. The principles give us better ways to handle grief, disagreements and stress. When we catch ourselves slipping back into worry, criticism or control, we use our program tools, turn to our <a href="/steps/al-anon-step-11-connection/">Higher Power</a>, and start again.</p>
+          </div>
+          <div><h2>A Lifelong Journey of Growth and Serenity</h2>
+            <p>Step Twelve is not an ending, but a new beginning. Recovery keeps going. As we stay in contact with our Higher Power, keep coming back to meetings and practice these principles one day at a time, we keep growing into the people we were meant to be.</p>
+            <p>With the Twelve Steps as our guide, fear and chaos no longer get to decide our future.</p>
+          </div>
       </div>
-
-          <div class="step-body-section">
-            <p>Having worked the previous eleven Steps, we arrive at the culmination and ongoing practice of the Al-Anon program. Step Twelve states that <strong>"Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs"</strong>.</p>
-            <p>This Step acknowledges the profound transformation that occurs when we actively apply the Twelve Steps to our lives. It invites us to share the gift of recovery with others who still suffer from the effects of family alcoholism and to integrate universal spiritual principles into every area of our daily living.</p>
-          </div>
-          <div class="step-body-section"><h2 class="step-body-heading">The Nature of a Spiritual Awakening</h2>
-            <p>In Al-Anon, a spiritual awakening is defined as a radical change in perception and a gentle awakening of the human spirit. While a spiritual awakening occasionally happens abruptly in a sudden flash of insight, it far more commonly unfolds as a slow, subtle metamorphosis in how we view ourselves, others, and God.</p>
-            <p>Before recovery, many of us felt isolated, hopeless, and paralyzed by fear or resentment due to the disease of alcoholism. Through the Steps, we experience a quiet unfolding of our inner beauty and self-worth, discovering that we belong and are deeply loved. Crucially, a spiritual awakening does not require our external circumstances or the alcoholic's behavior to change; rather, our lives improve dramatically because we perceive ourselves and our world in a new, clearer, and more compassionate light.</p>
-          </div>
-          <div class="step-body-section"><h2 class="step-body-heading">Carrying the Message Through Love and Attraction</h2>
-            <p>Having experienced healing and peace, it is natural to feel immense gratitude and a desire to share this message of hope with family members, friends, and newcomers who are still hurting. We break out of our past isolation by reaching out to others—welcoming newcomers at meetings, sharing our experience, strength, and hope, taking on group service duties, or becoming a sponsor.</p>
-            <p>In Al-Anon, we learn that carrying the message is based on <strong>attraction rather than promotion</strong>. We do not attempt to force recovery on loved ones, push unwanted advice, or manage someone else's choices, which only leads to frustration and disappointment. Instead, we carry the message most effectively by modeling the Al-Anon way of life—demonstrating <a href="/guides/detachment-with-love/">detachment with love</a>, emotional stability, and genuine serenity in our own daily conduct. In giving away the comfort and support we so generously received, we strengthen our own recovery and discover the deep joy of service.</p>
-          </div>
-          <div class="step-body-section"><h2 class="step-body-heading">Practicing These Principles in All Our Affairs</h2>
-            <p>The final phrase of Step Twelve reminds us that recovery is not confined to meeting rooms or alcohol-related situations; it is a code for living that applies to <strong>all our affairs</strong>. We apply principles like honesty, detachment, forgiveness, humility, and open-mindedness in our homes, workplaces, financial matters, friendships, and community interactions.</p>
-            <p>Living in an alcoholic environment often taught us distorted ways of relating to others, but practicing these spiritual principles gives us universal tools to navigate life's inevitable challenges—including grief, disagreement, and stress—with dignity and composure. When we catch ourselves falling back into old habits of worry, criticism, or control, we simply use our program tools, consult our <a href="/steps/al-anon-step-11-connection/">Higher Power</a>, and return to the principles of recovery.</p>
-          </div>
-          <div class="step-body-section"><h2 class="step-body-heading">A Lifelong Journey of Growth and Serenity</h2>
-            <p>Step Twelve is not an ending, but a new beginning. Recovery is an ongoing process of spiritual growth rather than a static destination. By maintaining our conscious contact with a Higher Power, staying active in fellowship, and practicing these principles day by day, we continue to unfold into the full, loving human beings we were meant to be.</p>
-            <p>With the Twelve Steps as our guide, our unwritten futures are no longer defined by fear or chaos, but are filled with lasting peace, constructive action, and spiritual well-being.</p>
-          </div>
       
-      <a class="step-return-link" href="/months/december/">Step Twelve Reflections</a>
-      <a class="step-return-link" href="/guides/twelve-steps/">12 Steps Guide</a>
+      <p class="dp-about"><a href="/months/december/">Daily reflections on Step Twelve</a><span>The December readings for this Step</span></p>
+      <nav class="dp-pager" aria-label="Previous and next Step">
+        <a href="/steps/al-anon-step-11-connection/"><span>Previous Step</span><b>Step Eleven: Spiritual Awareness</b></a>
+        <a class="dp-next" href="/steps/al-anon-step-1-honesty/"><span>Back to the beginning</span><b>Step One: Acceptance</b></a>
+      </nav>
     </article>
+    <aside class="dp-side" aria-label="The Twelve Steps">
+      <div class="dp-box dp-contents dp-ts-contents"><h2>The Twelve Steps</h2><ul><li><a href="/steps/al-anon-step-1-honesty/">Step One: Acceptance</a></li><li><a href="/steps/al-anon-step-2-hope/">Step Two: Hope</a></li><li><a href="/steps/al-anon-step-3-faith/">Step Three: Faith</a></li><li><a href="/steps/al-anon-step-4-courage/">Step Four: Courage</a></li><li><a href="/steps/al-anon-step-5-integrity/">Step Five: Honesty</a></li><li><a href="/steps/al-anon-step-6-willingness/">Step Six: Patience</a></li><li><a href="/steps/al-anon-step-7-humility/">Step Seven: Humility</a></li><li><a href="/steps/al-anon-step-8-responsibility/">Step Eight: Willingness</a></li><li><a href="/steps/al-anon-step-9-repair/">Step Nine: Brotherly Love</a></li><li><a href="/steps/al-anon-step-10-growth/">Step Ten: Integrity</a></li><li><a href="/steps/al-anon-step-11-connection/">Step Eleven: Spiritual Awareness</a></li><li><a href="/steps/al-anon-step-12-service/" aria-current="page">Step Twelve: Service</a></li></ul><p class="dp-side-more"><a href="/guides/twelve-steps/">Back to the guide</a></p></div>
+    </aside>
+  </div></section>
 
   </main>
 
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
+      </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
+        </div>
+    </div>
+  </section>
   <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+      </div>
       <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
 ">
         <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
         <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
       <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
-    </div>
+    </div></div>
   </section>
 
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to <span class="dp-nw">Al-Anon</span></a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with <span class="dp-nw">Al-Anon</span> Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 
   <script src="/js/newsletter.js?v=signup-done-4" defer></script>
-  <script src="/js/main.js?v=remove-contributions-2" defer></script>
+  <script src="/js/main.js?v=today-fill-1" defer></script>
 
 
 <script src="/js/inserts.js?v=20260924" defer></script>

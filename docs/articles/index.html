@@ -6,7 +6,7 @@
   <title>Articles — Daily Paths</title>
   <meta name="description" content="Personal stories and articles about living with the effects of someone else’s drinking.">
   <link rel="canonical" href="https://dailypaths.org/articles/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Articles — Daily Paths">
@@ -30,12 +30,11 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
-  <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
-  <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
-  <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
+  
+  <link rel="stylesheet" href="/css/paths.css?v=93124ecaae">
   <meta name="site-mode" content="production">
 
   
@@ -93,111 +92,104 @@
 }
   </script>
 </head>
-<body class="page-editorial">
+<body class="dp page-editorial page-articles-hub dp-only">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link is-active" aria-current="page">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go of The Night Shift</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a href="/guides/trusting-a-higher-power/">Trusting a Higher Power</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/">Reflections</a></li>
+          <li><a href="/articles/" aria-current="page">Articles</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row is-active" aria-current="page"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row" aria-current="page">Articles</a>
+        <a href="/guides/" class="mobile-menu-row">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
 
   
   <main id="main">
-<header class="hub-intro sd-wrap" aria-labelledby="articles-title">
-          
-          <h1 class="hub-title" id="articles-title">Articles</h1>
-          
-          <p class="hub-deck">Personal stories and articles about living with the effects of someone else’s drinking.</p>
-        </header><section class="sd-stories sd-wrap sd-article-library" aria-labelledby="article-library-heading"><h2 class="visually-hidden" id="article-library-heading">All articles</h2><article class="sd-story" data-cms-path="/articles/letting-go/"><a class="sd-story-image" href="/articles/letting-go/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/1ed912df-bc3e-46df-87dc-2ed8a2cf627b.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/letting-go/">Letting Go of The Night Shift</a></h3><p class="cms-card-summary">When worry keeps you rehearsing tomorrow and replaying yesterday.</p><a class="sd-text-link" href="/articles/letting-go/" aria-label="Read Letting Go of The Night Shift">Read the article</a></article><article class="sd-story" data-cms-path="/articles/who-am-i-behind-the-mask/"><a class="sd-story-image" href="/articles/who-am-i-behind-the-mask/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/8be39967-ae6b-48a8-9ed1-b298d28bbc62.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a></h3><p class="cms-card-summary">I knew how to be what other people wanted. I wasn’t sure who I was.</p><a class="sd-text-link" href="/articles/who-am-i-behind-the-mask/" aria-label="Read Who Am I Behind the Mask?">Read the article</a></article><article class="sd-story" data-cms-path="/articles/the-stories-we-tell-ourselves/"><a class="sd-story-image" href="/articles/the-stories-we-tell-ourselves/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/06236c0c-8ca8-4697-afee-c5d3c266c3a2.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a></h3><p class="cms-card-summary">Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them.</p><a class="sd-text-link" href="/articles/the-stories-we-tell-ourselves/" aria-label="Read The Stories We Tell Ourselves">Read the article</a></article><article class="sd-story" data-cms-path="/articles/the-line-i-kept-moving/"><a class="sd-story-image" href="/articles/the-line-i-kept-moving/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/0dd35a35-7fba-47bc-b9f2-2ae3571a01e8.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a></h3><p class="cms-card-summary">Learning to set boundaries with my mother—and to stop disappearing in the effort to earn her love.</p><a class="sd-text-link" href="/articles/the-line-i-kept-moving/" aria-label="Read The Line I Kept Moving">Read the article</a></article><article class="sd-story" data-cms-path="/articles/voices-from-the-grave/"><a class="sd-story-image" href="/articles/voices-from-the-grave/" tabindex="-1" aria-hidden="true"><img src="/assets/articles/voices-from-the-grave/voices-from-the-grave-hero.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/voices-from-the-grave/">Voices from the Grave</a></h3><p class="cms-card-summary">Old family rules can follow you into adult relationships. Al-Anon can help you release their authority, find your own voice, and live in the present.</p><a class="sd-text-link" href="/articles/voices-from-the-grave/" aria-label="Read Voices from the Grave">Read the article</a></article><article class="sd-story" data-cms-path="/articles/learning-to-trust/"><a class="sd-story-image" href="/articles/learning-to-trust/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/0b56fffd-a21e-462c-801d-f76dee9671a5.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/learning-to-trust/">Learning to Trust</a></h3><p class="cms-card-summary">My husband got sober, but I was still angry and afraid. In Al-Anon, I began learning to trust my sponsor, my Higher Power, and eventually my husband.</p><a class="sd-text-link" href="/articles/learning-to-trust/" aria-label="Read Learning to Trust">Read the article</a></article><article class="sd-story" data-cms-path="/articles/your-first-al-anon-meeting/"><a class="sd-story-image" href="/articles/your-first-al-anon-meeting/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/72c8cc2a-9666-4a7e-bbfe-237270014df6.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a></h3><p class="cms-card-summary">An introduction to your first meeting: whether you belong, what happens, whether you need to speak, and what you might take away. </p><a class="sd-text-link" href="/articles/your-first-al-anon-meeting/" aria-label="Read Your First Al-Anon Meeting: What to Expect">Read the article</a></article><article class="sd-story" data-cms-path="/articles/understanding-the-disease/"><a class="sd-story-image" href="/articles/understanding-the-disease/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/61abc885-efa2-4c9e-8862-e75c8779dcc7.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/understanding-the-disease/">Understanding the Disease</a></h3><p class="cms-card-summary">Seeing alcoholism as an illness, not a moral failing.</p><a class="sd-text-link" href="/articles/understanding-the-disease/" aria-label="Read Understanding the Disease">Read the article</a></article><article class="sd-story" data-cms-path="/articles/one-day-at-a-time/"><a class="sd-story-image" href="/articles/one-day-at-a-time/" tabindex="-1" aria-hidden="true"><img src="/assets/story-room/5fd2ea5b-c130-4076-8d39-dd1427008bb6.webp" alt="" width="960" height="600" loading="lazy"></a><h3><a href="/articles/one-day-at-a-time/">One Day at a Time</a></h3><p class="cms-card-summary">Through separation and uncertainty, a father learns to live one day at a time—making choices he can live with today and letting go of tomorrow’s worries.</p><a class="sd-text-link" href="/articles/one-day-at-a-time/" aria-label="Read One Day at a Time">Read the article</a></article></section><section class="sd-app" id="get-the-app" aria-label="The Daily Paths app">
-    <img class="sd-app-background" src="/assets/articles/soft-daylight-journal.webp" alt="" width="1672" height="941" loading="lazy">
-    <div class="sd-app-inner sd-wrap">
-      <div class="sd-phone"><img src="/assets/Screenshots/today-actual.webp" alt="The actual Daily Paths app: today’s reflection, journal, and daily tools" width="944" height="2048" loading="lazy"></div>
-      <div class="sd-app-copy"><p class="sd-app-heading">Make room for yourself, <br><em>every day.</em></p><p>A daily reflection. A place for your thoughts. Small ways to bring the focus back to you.</p><div class="store-badges">
-          <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download Al-Anon Daily Paths on the App Store" class="store-badge store-badge--ios" width="120" height="40" loading="lazy">
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get Al-Anon Daily Paths on Google Play" class="store-badge store-badge--play" width="154" height="60" loading="lazy">
-          </a>
-        </div></div>
-    </div>
-  </section>
+<section class="dp-band" aria-labelledby="hub-title"><div class="dp-wrap">
+  <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; Articles</p>
+  <h1 id="hub-title">Articles</h1>
+  <p class="dp-sub">Personal stories and articles about living with the effects of someone else’s drinking.</p>
+</div></section>
+<section class="dp-hub"><div class="dp-wrap">
+  <section class="dp-part" aria-labelledby="articles-basics"><header><h2 id="articles-basics">Understanding <span class="dp-nw">Al-Anon</span></h2><p>The basics, in plain words.</p></header>
+    <ul class="dp-toc dp-nonum"><li data-cms-path="/articles/your-first-al-anon-meeting/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/72c8cc2a-9666-4a7e-bbfe-237270014df6.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/your-first-al-anon-meeting/">Your First <span class="dp-nw">Al-Anon</span> Meeting: What to Expect</a><p class="dp-d">An introduction to your first meeting: whether you belong, what happens, whether you need to speak, and what you might take away. </p></div><span class="dp-meta"></span></li>
+<li data-cms-path="/articles/understanding-the-disease/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/61abc885-efa2-4c9e-8862-e75c8779dcc7.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/understanding-the-disease/">Understanding the Disease</a><p class="dp-d">Seeing alcoholism as an illness, not a moral failing.</p></div><span class="dp-meta"></span></li></ul></section>
+  <section class="dp-part" aria-labelledby="articles-stories"><header><h2 id="articles-stories">Stories and reflections</h2><p>Members writing about what changed for them.</p></header>
+    <ul class="dp-toc dp-nonum"><li data-cms-path="/articles/letting-go/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/1ed912df-bc3e-46df-87dc-2ed8a2cf627b.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/letting-go/">Letting Go of The Night Shift</a><p class="dp-d">When worry keeps you rehearsing tomorrow and replaying yesterday.</p></div><span class="dp-meta"></span></li>
+<li data-cms-path="/articles/who-am-i-behind-the-mask/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/8be39967-ae6b-48a8-9ed1-b298d28bbc62.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><p class="dp-d">I knew how to be what other people wanted. I wasn’t sure who I was.</p></div><span class="dp-meta"></span></li>
+<li data-cms-path="/articles/the-stories-we-tell-ourselves/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/06236c0c-8ca8-4697-afee-c5d3c266c3a2.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><p class="dp-d">Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them.</p></div><span class="dp-meta">By Neal W</span></li>
+<li data-cms-path="/articles/the-line-i-kept-moving/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/0dd35a35-7fba-47bc-b9f2-2ae3571a01e8.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><p class="dp-d">Learning to set boundaries with my mother—and to stop disappearing in the effort to earn her love.</p></div><span class="dp-meta">By Lance W</span></li>
+<li data-cms-path="/articles/voices-from-the-grave/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/articles/voices-from-the-grave/voices-from-the-grave-hero.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/voices-from-the-grave/">Voices from the Grave</a><p class="dp-d">Old family rules can follow you into adult relationships. <span class="dp-nw">Al-Anon</span> can help you release their authority, find your own voice, and live in the present.</p></div><span class="dp-meta">By Lance W</span></li>
+<li data-cms-path="/articles/learning-to-trust/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/0b56fffd-a21e-462c-801d-f76dee9671a5.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/learning-to-trust/">Learning to Trust</a><p class="dp-d">My husband got sober, but I was still angry and afraid. In <span class="dp-nw">Al-Anon</span>, I began learning to trust my sponsor, my Higher Power, and eventually my husband.</p></div><span class="dp-meta">By Celina R</span></li>
+<li data-cms-path="/articles/one-day-at-a-time/" class="dp-has-thumb"><img class="dp-thumb" src="/assets/story-room/5fd2ea5b-c130-4076-8d39-dd1427008bb6.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><div><a class="dp-t" href="/articles/one-day-at-a-time/">One Day at a Time</a><p class="dp-d">Through separation and uncertainty, a father learns to live one day at a time—making choices he can live with today and letting go of tomorrow’s worries.</p></div><span class="dp-meta">By Lance T</span></li></ul></section>
+  <section class="dp-part" aria-labelledby="articles-guides"><header><h2 id="articles-guides">Looking for practical help?</h2><p>Guides walk through one skill, step by step.</p></header>
+    <ul class="dp-toc dp-nonum"><li><div><a class="dp-t" href="/guides/">See all guides</a><p class="dp-d">Surrender, detachment with love, setting boundaries, and finding help.</p></div><span class="dp-meta">6 guides</span></li></ul></section>
+</div></section>
   </main>
 
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
+      </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
+        </div>
+    </div>
+  </section>
   <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+      </div>
       <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
 ">
         <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
         <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
       <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
-    </div>
+    </div></div>
   </section>
 
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to <span class="dp-nw">Al-Anon</span></a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with <span class="dp-nw">Al-Anon</span> Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 
   <script src="/js/newsletter.js?v=signup-done-4" defer></script>
-  <script src="/js/main.js?v=remove-contributions-2" defer></script>
+  <script src="/js/main.js?v=today-fill-1" defer></script>
 
 
 <script src="/js/inserts.js?v=20260924" defer></script>

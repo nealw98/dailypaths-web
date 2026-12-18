@@ -6,7 +6,7 @@
   <title>Step Three: Faith — Daily Reflections | Daily Paths</title>
   <meta name="description" content="Daily reflections on Step Three, Faith. Choosing trust over self-will.">
   <link rel="canonical" href="https://dailypaths.org/months/march/">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Step Three: Faith — Daily Reflections | Daily Paths">
@@ -30,12 +30,11 @@
   <link rel="icon" type="image/x-icon" sizes="256x256" href="/assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/favicon.png">
 
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Page structure first, then the shared Daily Paths design system. -->
-  <link rel="stylesheet" href="/css/style.css?v=brand-icon-1"><link rel="stylesheet" href="/css/soft-daylight.css?v=brand-icon-1">
-  <link rel="stylesheet" href="/css/tokens/fonts.css?v=wordmark-loading-1">
-  <link rel="stylesheet" href="/css/site-system.css?v=reflection-search-3">
+  <!-- Older pages keep their own structure styles; css/paths.css (the new design) loads last everywhere. -->
+  
+  <link rel="stylesheet" href="/css/paths.css?v=93124ecaae">
   <meta name="site-mode" content="production">
 
   
@@ -99,40 +98,32 @@
 }
   </script>
 </head>
-<body class="page-month-archive">
+<body class="dp page-month-archive dp-only">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand">
-        <img class="brand-mark-icon" src="/assets/favicon-48.png" srcset="/assets/favicon-48.png 48w, /assets/app-icon.png 192w" sizes="42px" width="42" height="42" alt=""><span class="brand-name">Daily Paths</span>
-      </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/reflections/" class="nav-link">Reflections</a>
-        <div class="nav-item" data-nav-item>
-          <a href="/articles/" class="nav-link">Articles</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Articles menu"></button>
-          <div class="nav-dropdown nav-dropdown--long"><a href="/articles/letting-go/">Letting Go of The Night Shift</a><a href="/articles/who-am-i-behind-the-mask/">Who Am I Behind the Mask?</a><a href="/articles/the-stories-we-tell-ourselves/">The Stories We Tell Ourselves</a><a href="/articles/the-line-i-kept-moving/">The Line I Kept Moving</a><a href="/articles/voices-from-the-grave/">Voices from the Grave</a><a href="/articles/learning-to-trust/">Learning to Trust</a><a href="/articles/your-first-al-anon-meeting/">Your First Al-Anon Meeting: What to Expect</a><a href="/articles/understanding-the-disease/">Understanding the Disease</a><a href="/articles/one-day-at-a-time/">One Day at a Time</a><a class="nav-dropdown-all" href="/articles/">All articles</a></div>
-        </div>
-        <div class="nav-item" data-nav-item>
-          <a href="/guides/" class="nav-link">Guides</a>
-          <button type="button" class="nav-caret" aria-expanded="false" aria-label="Show Guides menu"></button>
-          <div class="nav-dropdown"><a href="/guides/finding-help/">Finding Help: Could Al-Anon Be for You?</a><a href="/guides/twelve-steps/">The Twelve Steps</a><a href="/guides/surrender/">Surrender</a><a href="/guides/detachment-with-love/">Detachment with Love</a><a href="/guides/boundaries/">Setting Boundaries</a><a href="/guides/trusting-a-higher-power/">Trusting a Higher Power</a><a class="nav-dropdown-all" href="/guides/">All guides</a></div>
-        </div>
+  <header class="dp-header">
+    <div class="dp-wrap">
+      <a href="/" class="dp-brand"><img src="/assets/favicon-48.png" width="30" height="30" alt="">Daily Paths</a>
+      <nav class="dp-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/reflections/" aria-current="page">Reflections</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/essentials/">Essentials</a></li>
+          <li><a href="/#app">The app</a></li>
+        </ul>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span data-menu-label>Menu</span>
-      </button>
+      <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
-        <a href="/reflections/" class="mobile-menu-row"><span class="mobile-menu-label">Reflections</span></a>
-        <a href="/articles/" class="mobile-menu-row"><span class="mobile-menu-label">Articles</span></a>
-        <a href="/guides/" class="mobile-menu-row"><span class="mobile-menu-label">Guides</span></a>
+    <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
+      <nav aria-label="Mobile navigation"><a href="/" class="mobile-menu-row"><span class="mobile-menu-label">Home</span></a>
+        <a href="/" class="mobile-menu-row">Today</a>
+        <a href="/reflections/" class="mobile-menu-row" aria-current="page">Reflections</a>
+        <a href="/articles/" class="mobile-menu-row">Articles</a>
+        <a href="/guides/" class="mobile-menu-row">Guides</a>
+        <a href="/essentials/" class="mobile-menu-row">Essentials</a>
+        <a href="/#app" class="mobile-menu-row">The app</a>
       </nav>
     </div>
   </header>
@@ -140,116 +131,109 @@
   
   <main id="main">
 
-    <div class="wrap section--md">
-      <!-- Back to reflection collections -->
-      <nav class="ma-back-nav">
-        <a href="/reflections/" class="ma-back-link">&larr; All reflection collections</a>
+  <section class="dp-band" aria-labelledby="page-title"><div class="dp-wrap">
+    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="/reflections/">Reflections</a></p>
+    <h1 id="page-title">Step Three: Faith</h1>
+    <p class="dp-sub">Daily reflections for March.</p>
+  </div></section>
+  <section class="dp-page"><div class="dp-wrap">
+    <div class="dp-col dp-prose">
+      <figure class="dp-quote"><blockquote><p>“Made a decision to turn our will and our lives over to the care of God <em>as we understood Him</em>.”</p></blockquote><figcaption>Step Three</figcaption></figure>
+      <p>In March, each daily reflection looks at Step Three through someone’s own experience of it. Start with today’s reading, or choose any day below.</p>
+      <p class="dp-about"><a href="/steps/al-anon-step-3-faith/">About Step Three</a><span>The essay on this Step, from the Twelve Steps guide</span></p>
+      <h2>Readings on Step Three</h2>
+      <ul class="dp-list">
+        <li data-day="61"><a href="/march-1-the-power-of-choice/"><span>March 1</span><b>The Power of Choice</b></a></li>
+        <li data-day="62"><a href="/march-2-the-nature-of-willingness/"><span>March 2</span><b>The Nature of Willingness</b></a></li>
+        <li data-day="63"><a href="/march-3-the-solid-misery-of-the-lily-pad/"><span>March 3</span><b>The Solid Misery of the Lily Pad</b></a></li>
+        <li data-day="64"><a href="/march-4-one-at-a-time/"><span>March 4</span><b>One at a Time</b></a></li>
+        <li data-day="65"><a href="/march-5-the-geography-of-relief/"><span>March 5</span><b>The Geography of Relief</b></a></li>
+        <li data-day="66"><a href="/march-6-the-hardest-admission/"><span>March 6</span><b>The Hardest Admission</b></a></li>
+        <li data-day="67"><a href="/march-7-freedom-to-define/"><span>March 7</span><b>Freedom to Define</b></a></li>
+        <li data-day="68"><a href="/march-8-setting-aside-willfulness/"><span>March 8</span><b>Setting Aside Willfulness</b></a></li>
+        <li data-day="69"><a href="/march-9-outcomes-in-gods-hands/"><span>March 9</span><b>Outcomes in God's Hands</b></a></li>
+        <li data-day="70"><a href="/march-10-the-practice-of-release/"><span>March 10</span><b>The Practice of Release</b></a></li>
+        <li data-day="71"><a href="/march-11-taking-responsibility-off-my-shoulders/"><span>March 11</span><b>Taking Responsibility Off My Shoulders</b></a></li>
+        <li data-day="72"><a href="/march-12-the-limits-of-control/"><span>March 12</span><b>The Limits of Control</b></a></li>
+        <li data-day="73"><a href="/march-13-my-way/"><span>March 13</span><b>My Way</b></a></li>
+        <li data-day="74"><a href="/march-14-examining-my-beliefs/"><span>March 14</span><b>Examining My Beliefs</b></a></li>
+        <li data-day="75"><a href="/march-15-personal-relationship/"><span>March 15</span><b>Personal Relationship</b></a></li>
+        <li data-day="76"><a href="/march-16-much-different-today/"><span>March 16</span><b>Much Different Today</b></a></li>
+        <li data-day="77"><a href="/march-17-the-privilege-of-choice/"><span>March 17</span><b>The Privilege of Choice</b></a></li>
+        <li data-day="78"><a href="/march-18-patient-with-mistakes/"><span>March 18</span><b>Patient with Mistakes</b></a></li>
+        <li data-day="79"><a href="/march-19-things-i-never-thought-i-could/"><span>March 19</span><b>Things I Never Thought I Could</b></a></li>
+        <li data-day="80"><a href="/march-20-comfortable-turning-over/"><span>March 20</span><b>Comfortable Turning Over</b></a></li>
+        <li data-day="81"><a href="/march-21-the-principle-of-faith/"><span>March 21</span><b>The Principle of Faith</b></a></li>
+        <li data-day="82"><a href="/march-22-belief-in-help/"><span>March 22</span><b>Belief in Help</b></a></li>
+        <li data-day="83"><a href="/march-23-the-acceptance-steps/"><span>March 23</span><b>The Acceptance Steps</b></a></li>
+        <li data-day="84"><a href="/march-24-any-concept-i-wanted/"><span>March 24</span><b>Any Concept I Wanted</b></a></li>
+        <li data-day="85"><a href="/march-25-a-friend-always-there/"><span>March 25</span><b>A Friend Always There</b></a></li>
+        <li data-day="86"><a href="/march-26-understanding-made-it-easy/"><span>March 26</span><b>Understanding Made It Easy</b></a></li>
+      </ul>
+      <h2>Also in March: Tradition Three and Concept Three</h2>
+      <ul class="dp-list">
+        <li data-day="87"><a href="/march-27-similarities-outweigh-differences/"><span>March 27</span><b>Similarities Outweigh Differences<small>Tradition Three</small></b></a></li>
+        <li data-day="88"><a href="/march-28-accepting-al-anon-as-it-is/"><span>March 28</span><b>Accepting <span class="dp-nw">Al-Anon</span> as It Is<small>Tradition Three</small></b></a></li>
+        <li data-day="89"><a href="/march-29-faith-in-a-power-greater/"><span>March 29</span><b>Faith in a Power Greater<small>Concept Three</small></b></a></li>
+        <li data-day="90"><a href="/march-30-supporting-competence-and-dignity/"><span>March 30</span><b>Supporting Competence and Dignity<small>Concept Three</small></b></a></li>
+        <li data-day="91"><a href="/march-31-three-trusts/"><span>March 31</span><b>Three Trusts<small>Concept Three</small></b></a></li>
+      </ul>
+      <nav class="dp-pager" aria-label="Other Steps">
+        <a href="/months/february/"><span>Previous Step</span><b>Step Two: Hope</b></a>
+        <a class="dp-next" href="/months/april/"><span>Next Step</span><b>Step Four: Courage</b></a>
       </nav>
-
-      <!-- Page Header -->
-      <header class="ma-header">
-        <h1 class="ma-title"><span class="eyebrow ma-collection-eyebrow">Step Three</span><span class="visually-hidden">: </span>Faith</h1>
-        <blockquote class="ma-step-statement"><p>Made a decision to turn our will and our lives over to the care of God <em>as we understood Him</em>.</p></blockquote>
-        <div class="ma-essay-preview">
-          <p class="ma-essay-excerpt">Having admitted in Step One that we are powerless over alcoholism and that our lives have become unmanageable, and having come to believe in Step Two that a Power greater than ourselves could restore us to sanity, we arrive naturally at Step Three. Step Three states that we <strong>"Made a decision to turn our will and our lives over to the care of God as we understood Him"</strong>.</p>
-          <a class="ma-essay-link" href="/steps/al-anon-step-3-faith/">Read more about Step Three <span aria-hidden="true">→</span></a>
-        </div>
-      </header>
-
-      <div class="ma-reading-intro"><h2>Reflections on Step Three</h2></div>
-      <!-- Readings explicitly assigned to this Step -->
-      <div class="ma-chapters">
-<ul class="ma-week-list"><li class="ma-reading-item"><a href="/march-1-the-power-of-choice/" class="ma-reading-link"><span class="ma-reading-day">March 1</span><span class="ma-reading-title">The Power of Choice</span></a></li>
-<li class="ma-reading-item"><a href="/march-2-the-nature-of-willingness/" class="ma-reading-link"><span class="ma-reading-day">March 2</span><span class="ma-reading-title">The Nature of Willingness</span></a></li>
-<li class="ma-reading-item"><a href="/march-3-the-solid-misery-of-the-lily-pad/" class="ma-reading-link"><span class="ma-reading-day">March 3</span><span class="ma-reading-title">The Solid Misery of the Lily Pad</span></a></li>
-<li class="ma-reading-item"><a href="/march-4-one-at-a-time/" class="ma-reading-link"><span class="ma-reading-day">March 4</span><span class="ma-reading-title">One at a Time</span></a></li>
-<li class="ma-reading-item"><a href="/march-5-the-geography-of-relief/" class="ma-reading-link"><span class="ma-reading-day">March 5</span><span class="ma-reading-title">The Geography of Relief</span></a></li>
-<li class="ma-reading-item"><a href="/march-6-the-hardest-admission/" class="ma-reading-link"><span class="ma-reading-day">March 6</span><span class="ma-reading-title">The Hardest Admission</span></a></li>
-<li class="ma-reading-item"><a href="/march-7-freedom-to-define/" class="ma-reading-link"><span class="ma-reading-day">March 7</span><span class="ma-reading-title">Freedom to Define</span></a></li>
-<li class="ma-reading-item"><a href="/march-8-setting-aside-willfulness/" class="ma-reading-link"><span class="ma-reading-day">March 8</span><span class="ma-reading-title">Setting Aside Willfulness</span></a></li>
-<li class="ma-reading-item"><a href="/march-9-outcomes-in-gods-hands/" class="ma-reading-link"><span class="ma-reading-day">March 9</span><span class="ma-reading-title">Outcomes in God's Hands</span></a></li>
-<li class="ma-reading-item"><a href="/march-10-the-practice-of-release/" class="ma-reading-link"><span class="ma-reading-day">March 10</span><span class="ma-reading-title">The Practice of Release</span></a></li>
-<li class="ma-reading-item"><a href="/march-11-taking-responsibility-off-my-shoulders/" class="ma-reading-link"><span class="ma-reading-day">March 11</span><span class="ma-reading-title">Taking Responsibility Off My Shoulders</span></a></li>
-<li class="ma-reading-item"><a href="/march-12-the-limits-of-control/" class="ma-reading-link"><span class="ma-reading-day">March 12</span><span class="ma-reading-title">The Limits of Control</span></a></li>
-<li class="ma-reading-item"><a href="/march-13-my-way/" class="ma-reading-link"><span class="ma-reading-day">March 13</span><span class="ma-reading-title">My Way</span></a></li></ul>
-<ul class="ma-week-list"><li class="ma-reading-item"><a href="/march-14-examining-my-beliefs/" class="ma-reading-link"><span class="ma-reading-day">March 14</span><span class="ma-reading-title">Examining My Beliefs</span></a></li>
-<li class="ma-reading-item"><a href="/march-15-personal-relationship/" class="ma-reading-link"><span class="ma-reading-day">March 15</span><span class="ma-reading-title">Personal Relationship</span></a></li>
-<li class="ma-reading-item"><a href="/march-16-much-different-today/" class="ma-reading-link"><span class="ma-reading-day">March 16</span><span class="ma-reading-title">Much Different Today</span></a></li>
-<li class="ma-reading-item"><a href="/march-17-the-privilege-of-choice/" class="ma-reading-link"><span class="ma-reading-day">March 17</span><span class="ma-reading-title">The Privilege of Choice</span></a></li>
-<li class="ma-reading-item"><a href="/march-18-patient-with-mistakes/" class="ma-reading-link"><span class="ma-reading-day">March 18</span><span class="ma-reading-title">Patient with Mistakes</span></a></li>
-<li class="ma-reading-item"><a href="/march-19-things-i-never-thought-i-could/" class="ma-reading-link"><span class="ma-reading-day">March 19</span><span class="ma-reading-title">Things I Never Thought I Could</span></a></li>
-<li class="ma-reading-item"><a href="/march-20-comfortable-turning-over/" class="ma-reading-link"><span class="ma-reading-day">March 20</span><span class="ma-reading-title">Comfortable Turning Over</span></a></li>
-<li class="ma-reading-item"><a href="/march-21-the-principle-of-faith/" class="ma-reading-link"><span class="ma-reading-day">March 21</span><span class="ma-reading-title">The Principle of Faith</span></a></li>
-<li class="ma-reading-item"><a href="/march-22-belief-in-help/" class="ma-reading-link"><span class="ma-reading-day">March 22</span><span class="ma-reading-title">Belief in Help</span></a></li>
-<li class="ma-reading-item"><a href="/march-23-the-acceptance-steps/" class="ma-reading-link"><span class="ma-reading-day">March 23</span><span class="ma-reading-title">The Acceptance Steps</span></a></li>
-<li class="ma-reading-item"><a href="/march-24-any-concept-i-wanted/" class="ma-reading-link"><span class="ma-reading-day">March 24</span><span class="ma-reading-title">Any Concept I Wanted</span></a></li>
-<li class="ma-reading-item"><a href="/march-25-a-friend-always-there/" class="ma-reading-link"><span class="ma-reading-day">March 25</span><span class="ma-reading-title">A Friend Always There</span></a></li>
-<li class="ma-reading-item"><a href="/march-26-understanding-made-it-easy/" class="ma-reading-link"><span class="ma-reading-day">March 26</span><span class="ma-reading-title">Understanding Made It Easy</span></a></li></ul>
-      </div>
-
-      <nav class="ma-month-nav" aria-label="Other Steps"><a href="/months/february/">← Step Two</a><a href="/reflections/">All reflections</a><a href="/months/april/">Step Four →</a></nav>
-      <!-- Engine CTA -->
-      <section class="ma-engine-cta bg-navy">
-        <div class="ma-engine-cta-inner">
-          <h2 class="ma-engine-cta-heading">Take your reflections with you</h2>
-          <p class="ma-engine-cta-text">Get all 366 daily reflections and personal journaling tools in the Al-Anon Daily Paths App.</p>
-          <div class="ma-engine-cta-badges">
-            <a href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" class="ma-engine-cta-badge">
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer" class="ma-engine-cta-badge-link">
-              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="ma-engine-cta-badge ma-engine-cta-badge-play">
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
+    <aside class="dp-side" aria-label="Go deeper">
+      <div class="dp-box"><h2>About this Step</h2><ul><li><a href="/steps/al-anon-step-3-faith/">About Step Three</a><span>Choosing trust over self-will.</span></li><li><a href="/guides/twelve-steps/">The Twelve Steps</a><span>A summary of every Step</span></li></ul></div>
+      <div class="dp-box"><h2>More reflections</h2><ul><li><a href="/reflections/">All reflections</a><span>Every Step, Tradition and Concept</span></li><li><a href="/traditions/">The Traditions</a><span>Readings on the Twelve Traditions</span></li></ul></div>
+    </aside>
+  </div></section>
   </main>
 
+  <section class="dp-appslim" aria-labelledby="app-strip-heading">
+    <div class="dp-wrap">
+      <img src="/assets/Screenshots/app/daily-reading.webp" alt="" width="64" height="139" loading="lazy">
+      <div class="dp-txt">
+        <h2 id="app-strip-heading">Read it in the app</h2>
+        <p>The same daily reading on your phone, with speaker talks, a private journal, spot check and prayers.</p>
+      </div>
+      <div class="dp-get">
+          <a class="dp-ios" href="https://apps.apple.com/app/id6755981862" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store</a>
+          <a class="dp-and" href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6zm12.6 8.4L6.9 2.2l12.3 7.1-2.6 1.7zm0 2-2.6 1.7-7.1 7 12.3-7.1-2.6-1.6zm3.9-2.8-2.6 1.6 2.6 1.6c.8-.5.8-1.7 0-3.2z"/></svg>Google Play</a>
+        </div>
+    </div>
+  </section>
   <section class="site-newsletter" aria-labelledby="site-newsletter-heading">
-    <div class="site-newsletter-inner">
-      <p class="site-newsletter-title" id="site-newsletter-heading">Get the Daily Reflection in your inbox.</p>
-      <p class="site-newsletter-copy">Sign up to receive a daily email with the Daily Reflection and a link to an article worth reading.</p>
+    <div class="dp-mail"><div class="dp-wrap">
+      <div class="dp-mail-copy">
+        <h2 id="site-newsletter-heading">Get the daily reading by email</h2>
+        <p>One reflection each morning. We’ll send a link to confirm. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+      </div>
       <form class="site-newsletter-form" data-newsletter-form data-endpoint="https://ofmqgqaoubsiwujgvcil.supabase.co/functions/v1/newsletter-signup" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9mbXFncWFvdWJzaXd1amd2Y2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5MDI1NzEsImV4cCI6MjA3OTQ3ODU3MX0.85ile88Honj3SdXzxGEPFA04LG0B4OjRsbChZ8oUnmE
 ">
         <label class="sr-only" for="site-newsletter-email">Your email address</label>
-        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" required>
-        <button class="site-newsletter-button" type="submit">Sign me up</button>
+        <input id="site-newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <button class="site-newsletter-button" type="submit">Sign up</button>
         <div class="newsletter-trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label class="newsletter-consent"><input name="consent" type="checkbox" required> <span>Yes, send me Daily Paths reflections and article updates.</span></label>
-        <p class="site-newsletter-note newsletter-status" role="status" aria-live="polite"></p>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="site-newsletter-note">We&rsquo;ll send a link to confirm your address. Unsubscribe at any time. <a href="/privacy/">Privacy</a></p>
       <noscript><p>Please enable JavaScript to join the email list.</p></noscript>
-    </div>
+    </div></div>
   </section>
 
-
-    <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <p class="footer-col-title">About</p>
-        <nav class="footer-links" aria-label="About">
-          <a href="/about-project/">About the project</a>
-          <a href="/support/">Support</a><a href="mailto:support@dailypaths.org">Contact Us</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <p class="footer-col-title">Legal</p>
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <p>&copy; 2026 Daily Growth, LLC. All rights reserved.</p>
-      <p>In crisis? Help is available 24/7. Call or text <strong>988</strong> (USA).</p>
+  <footer class="dp-footer">
+    <div class="dp-wrap">
+      <div><h2>Read</h2><ul><li><a href="/">Today’s reading</a></li><li><a href="/reflections/">All reflections</a></li><li><a href="/traditions/">Traditions</a></li><li><a href="/concepts/">Concepts</a></li><li><a href="/essentials/">Essentials</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/guides/finding-help/">New to <span class="dp-nw">Al-Anon</span></a></li><li><a href="/articles/">Articles</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h2>App</h2><ul><li><a href="https://apps.apple.com/app/id6755981862" rel="noopener noreferrer">iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=com.nealw98.dailypaths" rel="noopener noreferrer">Android</a></li><li><a href="/support/">Support</a></li></ul></div>
+      <div><h2>About</h2><ul><li><a href="/about-project/">About the project</a></li><li><a href="mailto:support@dailypaths.org">Contact Us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div class="dp-legal"><p>Daily Paths is independent and not affiliated with <span class="dp-nw">Al-Anon</span> Family Groups. &copy; 2026 Daily Growth, LLC.</p><p><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</p></div>
     </div>
   </footer>
 
   <script src="/js/newsletter.js?v=signup-done-4" defer></script>
-  <script src="/js/main.js?v=remove-contributions-2" defer></script>
+  <script src="/js/main.js?v=today-fill-1" defer></script>
 
 
 <script src="/js/inserts.js?v=20260924" defer></script>
