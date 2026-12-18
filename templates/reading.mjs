@@ -207,7 +207,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
         </div>
         ${thoughtHtml ? `<div class="dp-call"><h2>Thought for the Day</h2><p>${thoughtHtml}</p></div>` : ''}
         ${applicationHtml ? `<section class="dp-prose dp-practice" aria-labelledby="practice-heading">
-          <h2 id="practice-heading">Practice</h2>
+          <h2 id="practice-heading">Today's Practice</h2>
           ${applicationHtml}
         </section>` : ''}
         <nav class="dp-pager" aria-label="Previous and next reading">
