@@ -1,0 +1,100 @@
+{
+  "_about": "When a search finds nothing, the search page also looks for these related words and tells the reader. Add a line for any word readers search for that the site never uses. A word also finds longer words that start with it: 'obsess' finds obsessing and obsession. The first few different words in each list are named on the page.",
+  "overthinking": [
+    "obsess",
+    "worry",
+    "worries",
+    "worried",
+    "worrying",
+    "replay",
+    "rehearse",
+    "rehearsing",
+    "rehearsed",
+    "racing thoughts",
+    "ruminate",
+    "ruminating"
+  ],
+  "overthink": [
+    "obsess",
+    "worry",
+    "worries",
+    "worried",
+    "worrying",
+    "replay",
+    "rehearse",
+    "rehearsing",
+    "rehearsed",
+    "racing thoughts",
+    "ruminate",
+    "ruminating"
+  ],
+  "rumination": [
+    "obsess",
+    "worry",
+    "worried",
+    "worrying",
+    "replay",
+    "rehearse",
+    "rehearsing",
+    "overthink"
+  ],
+  "anxiety": [
+    "fear",
+    "afraid",
+    "worry",
+    "worried",
+    "anxious"
+  ],
+  "anxious": [
+    "fear",
+    "afraid",
+    "worry",
+    "worried",
+    "anxiety"
+  ],
+  "codependency": [
+    "codependent",
+    "caretaking",
+    "caretaker",
+    "people-pleasing",
+    "control"
+  ],
+  "codependent": [
+    "codependency",
+    "caretaking",
+    "caretaker",
+    "people-pleasing",
+    "control"
+  ],
+  "people pleasing": [
+    "people-pleasing",
+    "people-pleaser",
+    "approval",
+    "please others"
+  ],
+  "enabling": [
+    "enable",
+    "enabled",
+    "rescue",
+    "rescuing",
+    "fixing",
+    "covering for"
+  ],
+  "addiction": [
+    "alcoholism",
+    "drinking",
+    "disease"
+  ],
+  "addict": [
+    "alcoholic",
+    "drinking",
+    "disease"
+  ],
+  "sponsor": [
+    "sponsor"
+  ],
+  "god": [
+    "Higher Power",
+    "God"
+  ]
+}
