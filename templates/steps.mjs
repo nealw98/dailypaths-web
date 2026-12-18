@@ -315,9 +315,10 @@ export function renderReflectionsIndexPage(todayReading, allReadings = []) {
   <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; Reflections</p>
   <h1 id="hub-title">Daily reflections</h1>
   <p class="dp-sub">366 readings, one for every day of the year. Each month follows one of the Twelve Steps, with a few readings on that month’s Tradition and Concept.</p>
-  <form class="dp-search" role="search" data-reflection-search>
-    <label class="sr-only" for="reflection-search-input">Search reflections</label>
-    <input id="reflection-search-input" type="search" name="q" autocomplete="off" placeholder="Search by title, word or theme" aria-controls="reflection-search-results">
+  <form class="dp-search" role="search" action="${bp('/search/')}" data-reflection-search>
+    <label class="sr-only" for="reflection-search-input">Search Daily Paths</label>
+    <input id="reflection-search-input" type="search" name="q" autocomplete="off" placeholder="Search readings, articles and guides">
+    <input type="hidden" name="from" value="reflections">
     <button type="submit">Search</button>
   </form>
 </div></section>
