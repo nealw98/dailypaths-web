@@ -197,6 +197,7 @@ ${json}
 ${desktopNav}
         </ul>
       </nav>
+      <a class="dp-search-link" href="${bp('/search/')}"${navSection === 'search' ? ' aria-current="page"' : ''} aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a>
       <button type="button" class="dp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span data-menu-label>Menu</span></button>
     </div>
     <div class="dp-mobile-nav" id="mobile-menu" data-mobile-menu hidden>
@@ -226,7 +227,8 @@ ${bodyContent}
 
   <script src="${bp('/js/newsletter.js')}?v=signup-done-4" defer></script>
   <script src="${bp('/js/main.js')}?v=today-fill-1" defer></script>
-${bodyClass.includes('page-reflections-index') ? `  <script src="${bp('/js/reflection-search.js')}?v=3" defer></script>` : ''}
+${bodyClass.includes('page-reflections-index') ? `  <script src="${bp('/js/reflection-search.js')}?v=4" defer></script>` : ''}
+${bodyClass.split(' ').includes('page-search') ? `  <script src="${bp('/js/site-search.js')}?v=1" defer></script>` : ''}
 ${bodyClass.split(' ').includes('page-reading') ? `  <script src="${bp('/js/calendar.js')}" defer></script>` : ''}
 </body>
 </html>`, BASE_URL);
