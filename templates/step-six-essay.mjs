@@ -1,7 +1,7 @@
 // Step Six essay. Links wrap existing words.
 export const STEP_SIX_ESSAY_TITLE = 'Step Six: Becoming Willing to Change';
 
-export const STEP_SIX_OPENING = 'Having taken a searching and fearless moral inventory in [Step Four](/steps/al-anon-step-4-courage/) and admitted the exact nature of our wrongs in [Step Five](/steps/al-anon-step-5-integrity/), we arrive at Step Six. Step Six states that we **"Were entirely ready to have God remove all these defects of character"**.';
+export const STEP_SIX_OPENING = 'Having taken a searching and fearless moral inventory in [Step Four](/steps/al-anon-step-4-courage/) and admitted the exact nature of our wrongs in [Step Five](/steps/al-anon-step-5-integrity/), we arrive at Step Six.';
 
 export const STEP_SIX_ESSAY = [
   { paragraphs: [
@@ -23,7 +23,7 @@ export const STEP_SIX_ESSAY = [
     'Like the bark of a birch tree that peels away naturally as the tree expands and grows, our old defenses fall away when we are ready. We do not need to strip them off prematurely; we only need to stay willing and let the process unfold at its own pace.',
   ] },
   { heading: 'Preparing the Heart for Spiritual Transformation', paragraphs: [
-    'The core spiritual principles of Step Six are **willingness, patience, humility, and trust**. By practicing non-judgmental self-awareness, we align ourselves with the slogan *"[Let Go and Let God](/topics/letting-go/)"*.',
+    'The core spiritual principles of Step Six are **willingness, patience, humility, and trust**. By practicing non-judgmental self-awareness, we align ourselves with the slogan *"[Let Go and Let God](/articles/letting-go/)"*.',
     'Step Six does not require immediate perfection or dramatic action. It is a quiet, internal commitment to cooperate with our [Higher Power](/steps/al-anon-step-3-faith/). By acknowledging that we need help, accepting ourselves as we are today, and expressing gratitude for our ongoing growth, we prepare our hearts for the healing work that follows. Unburdened by the need to manage our own transformation, we rest in the quiet assurance that when the time is right, our Higher Power will do for us what we could never accomplish on our own.',
   ] },
 ];

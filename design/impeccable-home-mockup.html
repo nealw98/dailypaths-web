@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Paths — Al-Anon daily reflections</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../assets/fonts/source-serif-4-latin.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("../assets/fonts/public-sans-latin.woff2") format("woff2")}
+:root{
+  --ink:#1d232b; --ink-2:#4a535e; --rule:#dfe3e8; --ground:#ffffff; --soft:#f3f5f7;
+  --s1:#8a3b2e; --s2:#8f5d1d; --s3:#3f6b3a; --s4:#2f5d6e; --s5:#6b4a7a; --s6:#9a4656;
+  --s7:#556227; --s8:#2d4f8a; --s9:#93541f; --s10:#356a5d; --s11:#5a4d8a; --s12:#1f4e6b;
+  --today:var(--s12);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+::selection{background:#cfe0ec}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{font:700 21px/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink);text-decoration:underline}
+.nav ul a[aria-current]{color:var(--ink);font-weight:600}
+
+/* today's band: the pamphlet cover */
+.cover{background:var(--today);color:#fff}
+.cover .wrap{padding-top:56px;padding-bottom:52px;display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;align-items:end}
+.cover-date{font-size:16px;margin:0 0 14px;color:#d6e3ec}
+.cover-date strong{color:#fff;font-weight:600}
+.cover h1{font:600 clamp(40px,5.4vw,64px)/1.05 var(--serif);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.cover blockquote{margin:0;padding:0;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.cover blockquote p{font:400 22px/1.4 var(--serif);margin:0 0 8px}
+.cover blockquote cite{font-style:normal;font-size:14px;color:#d6e3ec}
+
+/* reading */
+.reading .wrap{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;padding-top:48px;padding-bottom:64px}
+.reading-col p{font:400 20px/1.65 var(--serif);margin:0 0 1.1em}
+.reading-col p.fade{color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.btn{display:inline-block;background:var(--today);color:#fff;font:600 16px/1 var(--sans);padding:15px 22px;border-radius:4px;text-decoration:none}
+.btn:hover{background:#163a51}
+.actions a.plain{font-size:16px;color:var(--ink-2)}
+.side h2{font:600 15px/1.3 var(--sans);margin:4px 0 10px}
+.week{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.week li{border-bottom:1px solid var(--rule)}
+.week a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;text-decoration:none;font-size:16px}
+.week a:hover .t{text-decoration:underline}
+.week .d{color:var(--ink-2);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.side .more{display:inline-block;margin-top:14px;font-size:15px}
+.reminder{margin-top:36px;background:var(--soft);padding:18px 20px;border-radius:4px}
+.reminder h2{margin-top:0}
+.reminder p{font:400 18px/1.45 var(--serif);margin:0}
+
+/* section heads */
+section.block{border-top:1px solid var(--rule)}
+section.block > .wrap{padding-top:56px;padding-bottom:60px}
+.block h2.sec{font:600 30px/1.2 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+.block .lede{color:var(--ink-2);margin:0 0 28px;max-width:62ch}
+
+/* the rack: one cover per Step */
+.rack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.rack a{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:14px 14px 12px;color:#fff;text-decoration:none;border-radius:3px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.rack a:hover{transform:translateY(-4px)}
+.rack .n{font:600 34px/1 var(--serif)}
+.rack .m{font-size:14px;line-height:1.3}
+.rack .m b{display:block;font-weight:600;font-size:15px}
+.rack a.now{outline:3px solid var(--ink);outline-offset:3px}
+.rack-foot{margin-top:22px;font-size:16px;display:flex;gap:24px;flex-wrap:wrap}
+
+/* newcomer */
+.newcomer{background:var(--soft)}
+.newcomer .wrap{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px}
+.newcomer p{font:400 18px/1.65 var(--serif);margin:0 0 1em}
+.newcomer .fine{font:400 15px/1.55 var(--sans);color:var(--ink-2)}
+.links{list-style:none;margin:0;padding:0;border-top:1px solid #cfd5db}
+.links li{border-bottom:1px solid #cfd5db}
+.links a{display:block;padding:13px 0;text-decoration:none;font-size:16px}
+.links a:hover{text-decoration:underline}
+
+/* read more */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two h3{font:600 20px/1.3 var(--serif);margin:0 0 12px}
+.entry{padding:14px 0;border-top:1px solid var(--rule)}
+.entry a{font-weight:600;text-decoration:none}
+.entry a:hover{text-decoration:underline}
+.entry p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+.two .all{display:inline-block;margin-top:12px;font-size:15px}
+
+/* app + email */
+.app{background:var(--ink);color:#fff}
+.app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.app h2.sec{color:#fff}
+.app p{color:#c9d1da;margin:0 0 20px}
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+.stores a{border:1px solid #8b96a3;color:#fff;padding:12px 16px;border-radius:4px;text-decoration:none;font-size:15px}
+.stores a:hover{border-color:#fff}
+form label{display:block;font-size:15px;margin-bottom:8px;color:#e6ebf0}
+.row{display:flex;gap:10px}
+input[type=email]{flex:1;min-width:0;font:400 16px var(--sans);padding:13px 14px;border:1px solid #8b96a3;background:#fff;color:var(--ink);border-radius:4px}
+button{font:600 16px var(--sans);padding:13px 20px;border:0;border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+.app .note{font-size:14px;margin-top:10px;color:#aab4bf}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-top:40px;padding-bottom:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;font-size:15px}
+footer h3{font-size:15px;margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 8px}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--ink)}
+.legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;color:var(--ink-2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.legal strong{color:var(--ink)}
+
+.menu{display:none;font:600 15px var(--sans);background:none;color:var(--ink);border:1px solid var(--rule);padding:9px 14px}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .menu{display:inline-block}
+  .cover .wrap,.reading .wrap,.newcomer .wrap,.two,.app .wrap{grid-template-columns:1fr;gap:32px}
+  .cover .wrap{padding-top:36px;padding-bottom:36px}
+  .reading-col p{font-size:19px}
+  .rack{grid-template-columns:repeat(4,1fr);gap:8px}
+  .rack a{aspect-ratio:auto;min-height:88px;padding:10px}
+  .rack .n{font-size:26px}
+  .rack .m{font-size:12px}
+  .rack .m b{font-size:13px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.rack a{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">Daily Paths</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Today</a></li>
+        <li><a href="#steps">Reflections</a></li>
+        <li><a href="#new">New to Al-Anon</a></li>
+        <li><a href="#read">Articles and guides</a></li>
+        <li><a href="#app">The app</a></li>
+      </ul>
+    </nav>
+    <button class="menu" type="button">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="cover" aria-labelledby="today-title">
+    <div class="wrap">
+      <div>
+        <p class="cover-date"><strong>Today, Monday, December 14</strong> &nbsp;|&nbsp; Step Twelve</p>
+        <h1 id="today-title">Life Still Happens</h1>
+      </div>
+      <blockquote>
+        <p>“Recovery doesn’t protect us from life.”</p>
+        <cite>Paths to Recovery, page 122</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="reading" aria-label="Today’s reading">
+    <div class="wrap">
+      <div class="reading-col">
+        <p>I’ve been sitting with a hard truth lately. I’ve worked this program diligently for years. I attend meetings, have a sponsor, and practice the Steps. I pray and meditate. My life is immeasurably better than when I first walked through Al-Anon’s doors. Yet, difficult things still happen.</p>
+        <p>Recovery doesn’t protect us from life’s challenges. My car still breaks down. My body still gets sick. People I love still die. Relationships still end. Money is sometimes tight. The alcoholic still drinks. Recovery didn’t make me immune to pain or shield me from loss or guarantee smooth sailing. Life’s difficulties persist.</p>
+        <p class="fade">What recovery did change is how I navigate hardship. I don’t face hard things alone anymore. I have tools when crisis comes. I know how to ask for help…</p>
+        <div class="actions">
+          <a class="btn" href="#">Continue reading</a>
+          <a class="plain" href="#">Reading calendar</a>
+        </div>
+      </div>
+      <aside class="side" aria-label="Earlier readings">
+        <h2>Earlier this week</h2>
+        <ul class="week">
+          <li><a href="#"><span class="t">Beyond the Meetings</span><span class="d">Dec 13</span></a></li>
+          <li><a href="#"><span class="t">Being the Message</span><span class="d">Dec 12</span></a></li>
+          <li><a href="#"><span class="t">Share and Let Go</span><span class="d">Dec 11</span></a></li>
+          <li><a href="#"><span class="t">The Balance of Service</span><span class="d">Dec 10</span></a></li>
+          <li><a href="#"><span class="t">Challenged to Continue</span><span class="d">Dec 9</span></a></li>
+          <li><a href="#"><span class="t">Supporting My Own Recovery</span><span class="d">Dec 8</span></a></li>
+        </ul>
+        <a class="more" href="#">All 366 readings</a>
+        <div class="reminder">
+          <h2>Today’s reminder</h2>
+          <p>Recovery changes how I face life, not what life brings.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h2 class="sec" id="steps-h">A reading for every day of the year</h2>
+      <p class="lede">Each month follows one of the Twelve Steps. Pick a Step to read that month’s reflections.</p>
+      <ul class="rack">
+        <li><a href="#" style="background:var(--s1)"><span class="n">1</span><span class="m"><b>Step One</b>January</span></a></li>
+        <li><a href="#" style="background:var(--s2)"><span class="n">2</span><span class="m"><b>Step Two</b>February</span></a></li>
+        <li><a href="#" style="background:var(--s3)"><span class="n">3</span><span class="m"><b>Step Three</b>March</span></a></li>
+        <li><a href="#" style="background:var(--s4)"><span class="n">4</span><span class="m"><b>Step Four</b>April</span></a></li>
+        <li><a href="#" style="background:var(--s5)"><span class="n">5</span><span class="m"><b>Step Five</b>May</span></a></li>
+        <li><a href="#" style="background:var(--s6)"><span class="n">6</span><span class="m"><b>Step Six</b>June</span></a></li>
+        <li><a href="#" style="background:var(--s7)"><span class="n">7</span><span class="m"><b>Step Seven</b>July</span></a></li>
+        <li><a href="#" style="background:var(--s8)"><span class="n">8</span><span class="m"><b>Step Eight</b>August</span></a></li>
+        <li><a href="#" style="background:var(--s9)"><span class="n">9</span><span class="m"><b>Step Nine</b>September</span></a></li>
+        <li><a href="#" style="background:var(--s10)"><span class="n">10</span><span class="m"><b>Step Ten</b>October</span></a></li>
+        <li><a href="#" style="background:var(--s11)"><span class="n">11</span><span class="m"><b>Step Eleven</b>November</span></a></li>
+        <li><a href="#" class="now" aria-current="true" style="background:var(--s12)"><span class="n">12</span><span class="m"><b>Step Twelve</b>December, this month</span></a></li>
+      </ul>
+      <p class="rack-foot"><a href="#">Reading calendar</a><a href="#">The Traditions</a><a href="#">The Concepts</a><a href="#">Readers’ favorites</a></p>
+    </div>
+  </section>
+
+  <section class="block newcomer" id="new" aria-labelledby="new-h">
+    <div class="wrap">
+      <div>
+        <h2 class="sec" id="new-h">Is someone else’s drinking affecting your life?</h2>
+        <p>You may have come here because of someone else, a partner, a parent, a grown child, and because their drinking has begun to shape your days.</p>
+        <p>Al-Anon is a fellowship of people in that position. It is not treatment for the drinker, and it is not advice on how to make them stop. You don’t need a diagnosis, a referral, or a clear story to begin. You can spend your first meeting listening.</p>
+        <p class="fine">Daily Paths is an independent project, not part of Al-Anon Family Groups. For meeting times and official information, go to <a href="https://al-anon.org">al-anon.org</a>.</p>
+      </div>
+      <div>
+        <ul class="links">
+          <li><a href="#">Could Al-Anon be for you?</a></li>
+          <li><a href="#">Your first Al-Anon meeting: what to expect</a></li>
+          <li><a href="#">Understanding the disease</a></li>
+          <li><a href="#">The Twelve Steps, in plain words</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="read" aria-labelledby="read-h">
+    <div class="wrap">
+      <h2 class="sec" id="read-h">Articles and guides</h2>
+      <p class="lede">Longer reading on the hard parts: letting go, boundaries, and caring without taking over.</p>
+      <div class="two">
+        <div>
+          <h3>Articles</h3>
+          <div class="entry"><a href="#">Letting Go</a><p>When worry keeps you rehearsing tomorrow and replaying yesterday.</p></div>
+          <div class="entry"><a href="#">The Line I Kept Moving</a><p>Learning to set boundaries with my mother, and to stop disappearing in the effort to earn her love. By Lance W.</p></div>
+          <div class="entry"><a href="#">The Stories We Tell Ourselves</a><p>Noticing the explanations we build to make someone else’s drinking make sense.</p></div>
+          <a class="all" href="#">All articles</a>
+        </div>
+        <div>
+          <h3>Guides</h3>
+          <div class="entry"><a href="#">Surrender</a><p>Understand powerlessness, recognize what dropping the rope looks like, and decide what remains yours to do.</p></div>
+          <div class="entry"><a href="#">Setting Boundaries</a><p>Decide what you’ll accept, explain your limit, and follow through.</p></div>
+          <div class="entry"><a href="#">Detachment with Love</a><p>Caring about someone whose drinking affects you without making their life your responsibility.</p></div>
+          <a class="all" href="#">All guides</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block app" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div>
+        <h2 class="sec" id="app-h">Get the daily reading</h2>
+        <p>On your phone: the Daily Paths app has today’s reflection, a private journal and speaker talks, on iPhone and Android.</p>
+        <div class="stores"><a href="#">Download on the App Store</a><a href="#">Get it on Google Play</a></div>
+      </div>
+      <form>
+        <label for="em">Or by email, each morning</label>
+        <div class="row"><input id="em" type="email" autocomplete="email" placeholder="you@example.com"><button type="submit">Sign up</button></div>
+        <p class="note">We’ll send a link to confirm your address. Unsubscribe any time.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h3>Read</h3><ul><li><a href="#">Today’s reading</a></li><li><a href="#">Reading calendar</a></li><li><a href="#">Traditions and Concepts</a></li></ul></div>
+    <div><h3>Learn</h3><ul><li><a href="#">New to Al-Anon</a></li><li><a href="#">Articles</a></li><li><a href="#">Guides</a></li></ul></div>
+    <div><h3>App</h3><ul><li><a href="#">iPhone</a></li><li><a href="#">Android</a></li><li><a href="#">Support</a></li></ul></div>
+    <div><h3>About</h3><ul><li><a href="#">About the project</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    <div class="legal"><span>Daily Paths is independent and not affiliated with Al-Anon Family Groups. © 2026 Daily Growth, LLC.</span><span><strong>In crisis?</strong> Call or text <strong>988</strong> (USA), any time.</span></div>
+  </div>
+</footer>
+</body>
+</html>

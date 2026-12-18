@@ -24,10 +24,13 @@ for (const [route,html] of Object.entries(fallback)) {
  }
 }
 // Five guides including The Twelve Steps;
-// seven articles since the first-meeting piece, Who Am I Behind the Mask, The
+// nine articles since the first-meeting piece, Who Am I Behind the Mask, The
 // Stories We Tell Ourselves and Learning to Trust were published.
-assert.equal((fallback['/guides/'].match(/<li data-cms-path=/g)||[]).length,5);
-assert.equal((fallback['/articles/'].match(/<article class="sd-story"/g)||[]).length,7);
+// The hubs list each piece once by its data-cms-path (the guides hub also
+// links two related articles, which are not counted here).
+const listed=(route,prefix)=>new Set([...fallback[route].matchAll(/data-cms-path="([^"]+)"/g)].map(m=>m[1]).filter(p=>p.startsWith(prefix))).size;
+assert.equal(listed('/guides/','/guides/'),5);
+assert.equal(listed('/articles/','/articles/'),9);
 assert.match(fallback['/guides/'],/Finding Help/);
 assert.doesNotMatch(fallback['/guides/'],/about-alanon/);
 // Articles hub eyebrows were removed at Neal's request; article bylines remain on detail pages.
@@ -92,4 +95,4 @@ try{
  assert.match(await unpublished.text(),/Your First Al-Anon Meeting/);
  const offline=await worker.fetch(new Request('https://review.test/guides/'));assert.equal(offline.status,200);assert.match(await offline.text(),/Finding Help/);
 } finally {globalThis.fetch=originalFetch;globalThis.HTMLRewriter=originalRewriter;}
-console.log('Launch review checks passed: retained routes, five guides / seven articles, consolidated redirects, CMS filtering/outage fallback, canonical preservation, and 366 reflections.');
+console.log('Launch review checks passed: retained routes, five guides / nine articles, consolidated redirects, CMS filtering/outage fallback, canonical preservation, and 366 reflections.');

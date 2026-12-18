@@ -1,27 +1,27 @@
 // Step Twelve essay. Links wrap existing words.
 export const STEP_TWELVE_ESSAY_TITLE = "Step Twelve: Living the Steps and Sharing What Helps";
 
-export const STEP_TWELVE_OPENING = 'Having worked the previous eleven Steps, we arrive at the culmination and ongoing practice of the Al-Anon program. Step Twelve states that **"Having had a spiritual awakening as the result of these steps, we tried to carry this message to others, and to practice these principles in all our affairs"**.';
+export const STEP_TWELVE_OPENING = 'Step Twelve is where we put the first eleven Steps into action, and we keep practicing it for the rest of our lives.';
 
 export const STEP_TWELVE_ESSAY = [
   { paragraphs: [
     STEP_TWELVE_OPENING,
-    'This Step acknowledges the profound transformation that occurs when we actively apply the Twelve Steps to our lives. It invites us to share the gift of recovery with others who still suffer from the effects of family alcoholism and to integrate universal spiritual principles into every area of our daily living.',
+    "When we work the Steps, we change. Step Twelve asks us to share what helped us with others who are still hurting from someone else's drinking, and to practice the program's principles everywhere in our lives, not only at meetings.",
   ] },
   { heading: 'The Nature of a Spiritual Awakening', paragraphs: [
-    'In Al-Anon, a spiritual awakening is defined as a radical change in perception and a gentle awakening of the human spirit. While a spiritual awakening occasionally happens abruptly in a sudden flash of insight, it far more commonly unfolds as a slow, subtle metamorphosis in how we view ourselves, others, and God.',
-    "Before recovery, many of us felt isolated, hopeless, and paralyzed by fear or resentment due to the disease of alcoholism. Through the Steps, we experience a quiet unfolding of our inner beauty and self-worth, discovering that we belong and are deeply loved. Crucially, a spiritual awakening does not require our external circumstances or the alcoholic's behavior to change; rather, our lives improve dramatically because we perceive ourselves and our world in a new, clearer, and more compassionate light.",
+    'A spiritual awakening is the waking up of a spirit many of us had buried. We buried it trying to control the alcoholic, keeping everything looking fine, and ignoring our own feelings and needs. Working the first eleven Steps brings it back to life. For a few of us this happens all at once; for most of us it comes slowly, as we begin to see ourselves, other people and God differently.',
+    "Before Al-Anon, many of us felt alone, hopeless, and stuck in fear or resentment. Working the Steps, we slowly found our own worth and learned that we belong. The awakening doesn't depend on the alcoholic changing. Our lives get better because we see ourselves and the people around us more clearly and more kindly.",
   ] },
   { heading: 'Carrying the Message Through Love and Attraction', paragraphs: [
-    'Having experienced healing and peace, it is natural to feel immense gratitude and a desire to share this message of hope with family members, friends, and newcomers who are still hurting. We break out of our past isolation by reaching out to others—welcoming newcomers at meetings, sharing our experience, strength, and hope, taking on group service duties, or becoming a sponsor.',
-    "In Al-Anon, we learn that carrying the message is based on **attraction rather than promotion**. We do not attempt to force recovery on loved ones, push unwanted advice, or manage someone else's choices, which only leads to frustration and disappointment. Instead, we carry the message most effectively by modeling the Al-Anon way of life—demonstrating [detachment with love](/guides/detachment-with-love/), emotional stability, and genuine serenity in our own daily conduct. In giving away the comfort and support we so generously received, we strengthen our own recovery and discover the deep joy of service.",
+    'Once we have found some peace, we often want to pass it on to family, friends and newcomers who are still hurting. We do that in simple ways: welcoming newcomers at meetings, sharing our experience, strength and hope, taking a service job in our group, or becoming a sponsor.',
+    "In Al-Anon, we carry the message by **attraction rather than promotion**: our example does the talking. We don't push recovery or advice on the people we love, or try to manage their choices; that only leaves everyone frustrated. We carry the message best by how we live: practicing [detachment with love](/guides/detachment-with-love/) and staying calm in our own day. When we pass on the comfort and support we were given, our own recovery grows stronger, and service becomes a joy.",
   ] },
   { heading: 'Practicing These Principles in All Our Affairs', paragraphs: [
-    'The final phrase of Step Twelve reminds us that recovery is not confined to meeting rooms or alcohol-related situations; it is a code for living that applies to **all our affairs**. We apply principles like honesty, detachment, forgiveness, humility, and open-mindedness in our homes, workplaces, financial matters, friendships, and community interactions.',
-    "Living in an alcoholic environment often taught us distorted ways of relating to others, but practicing these spiritual principles gives us universal tools to navigate life's inevitable challenges—including grief, disagreement, and stress—with dignity and composure. When we catch ourselves falling back into old habits of worry, criticism, or control, we simply use our program tools, consult our [Higher Power](/steps/al-anon-step-11-connection/), and return to the principles of recovery.",
+    'The last words of Step Twelve remind us that recovery isn’t only for meetings or for problems with drinking. It applies to **all our affairs**: at home, at work, with money, with friends and in our community. We bring honesty, detachment, forgiveness, humility and open-mindedness to all of it.',
+    'Living with alcoholism taught many of us unhealthy ways of dealing with people. The principles give us better ways to handle grief, disagreements and stress. When we catch ourselves slipping back into worry, criticism or control, we use our program tools, turn to our [Higher Power](/steps/al-anon-step-11-connection/), and start again.',
   ] },
   { heading: 'A Lifelong Journey of Growth and Serenity', paragraphs: [
-    'Step Twelve is not an ending, but a new beginning. Recovery is an ongoing process of spiritual growth rather than a static destination. By maintaining our conscious contact with a Higher Power, staying active in fellowship, and practicing these principles day by day, we continue to unfold into the full, loving human beings we were meant to be.',
-    'With the Twelve Steps as our guide, our unwritten futures are no longer defined by fear or chaos, but are filled with lasting peace, constructive action, and spiritual well-being.',
+    'Step Twelve is not an ending, but a new beginning. Recovery keeps going. As we stay in contact with our Higher Power, keep coming back to meetings and practice these principles one day at a time, we keep growing into the people we were meant to be.',
+    'With the Twelve Steps as our guide, fear and chaos no longer get to decide our future.',
   ] },
 ];
