@@ -659,6 +659,7 @@ if (IS_PREVIEW) {
 // JS
 cpSync(join(__dirname, 'js', 'newsletter.js'), join(outDir, 'js', 'newsletter.js'));
 cpSync(join(__dirname, 'js', 'submit.js'), join(outDir, 'js', 'submit.js'));
+cpSync(join(__dirname, 'js', 'edit-link.js'), join(outDir, 'js', 'edit-link.js'));
 cpSync(join(__dirname, 'js', 'email-manage.js'), join(outDir, 'js', 'email-manage.js'));
 cpSync(join(__dirname, 'js', 'story-insert-view.js'), join(outDir, 'js', 'story-insert-view.js'));
 cpSync(join(__dirname, 'js', 'main.js'), join(outDir, 'js', 'main.js'));

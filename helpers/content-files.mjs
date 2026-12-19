@@ -184,9 +184,15 @@ export function renderContentPage(item, { origin = '' } = {}) {
   });
   const css = ['/css/article-content.css', ...(style.css || []), '/css/inserts.css?v=20260924'];
   html = html.replace('</head>', () => css.map(href => `<link rel="stylesheet" href="${href}">`).join('\n') + '\n</head>');
-  const scripts = [body.includes('data-story-insert') ? '<script defer src="/js/story-insert-view.js"></script>' : '', '<script src="/js/inserts.js?v=20260924" defer></script>'].filter(Boolean);
+  const scripts = [body.includes('data-story-insert') ? '<script defer src="/js/story-insert-view.js"></script>' : '', '<script src="/js/inserts.js?v=20260924" defer></script>', editLink(item)].filter(Boolean);
   html = html.replace('</body>', () => scripts.join('\n') + '\n</body>');
   return keepAlAnonTogether(html);
+}
+
+/** The "Edit this page" button (js/edit-link.js shows it only to people signed in to the editor). */
+export function editLink(item) {
+  const collection = { article: 'articles', guide: 'guides', step: 'steps' }[item.content_type];
+  return `<script defer src="/js/edit-link.js" data-entry="${collection}/${esc(item.slug)}"></script>`;
 }
 
 /** A Step essay goes into the Step's own chapter page, which the build has already written. */
@@ -195,7 +201,8 @@ export function placeStepEssay(page, item) {
   const pagerAt = page.indexOf('<p class="dp-about">', start);
   const close = page.lastIndexOf('</div>', pagerAt);
   if (start < 0 || pagerAt < 0 || close < start) throw new Error(`Could not find where the essay goes on ${item.path}.`);
-  return keepAlAnonTogether(page.slice(0, start) + `<div class="dp-essay">\n<div>\n${renderBody(item.body)}\n</div>\n      ` + page.slice(close));
+  const html = page.slice(0, start) + `<div class="dp-essay">\n<div>\n${renderBody(item.body)}\n</div>\n      ` + page.slice(close);
+  return keepAlAnonTogether(html.replace('</body>', () => editLink(item) + '\n</body>'));
 }
 
 /** Writes every piece's page into the built site. */
