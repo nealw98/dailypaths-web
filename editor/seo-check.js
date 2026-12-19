@@ -24,7 +24,7 @@
   function analyze(d, collection, slug) {
     var out = [];
     function add(level, text) { out.push({ level: level, text: text }); }
-    var kind = collection === 'guides' ? 'guides' : 'articles';
+    var kind = collection === 'guides' || collection === 'steps' ? collection : 'articles';
     var title = String(d.title || '').trim();
     var googleTitle = (String(d.seo_title || '').trim() || title) + SUFFIX;
     var desc = String(d.description || '').trim() || String(d.summary || '').trim();
@@ -112,7 +112,7 @@
     var title = (String(d.seo_title || '').trim() || String(d.title || '').trim() || 'Your title') + SUFFIX;
     var desc = String(d.description || '').trim() || String(d.summary || '').trim() || 'Add a summary so Google has something to show here.';
     var cut = function (s, n) { return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + ' …' : s; };
-    var kind = collection === 'guides' ? 'guides' : 'articles';
+    var kind = collection === 'guides' || collection === 'steps' ? collection : 'articles';
     return h('div', { style: { border: '1px solid #dfe1e5', borderRadius: '8px', padding: '12px 14px', background: '#fff', fontFamily: 'Arial, sans-serif', maxWidth: '600px' } },
       h('div', { style: { fontSize: '12px', color: '#4d5156' } }, SITE + ' › ' + kind + ' › ' + (slug || slugify(d.title || '') || '…')),
       h('div', { style: { fontSize: '19px', color: '#1a0dab', lineHeight: '1.3', margin: '4px 0' } }, cut(title, 62)),

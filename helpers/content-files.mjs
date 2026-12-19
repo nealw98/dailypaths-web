@@ -195,25 +195,11 @@ export function editLink(item) {
   return `<script defer src="/js/edit-link.js" data-entry="${collection}/${esc(item.slug)}"></script>`;
 }
 
-/** A Step essay goes into the Step's own chapter page, which the build has already written. */
-export function placeStepEssay(page, item) {
-  const start = page.indexOf('<div class="dp-essay">');
-  const pagerAt = page.indexOf('<p class="dp-about">', start);
-  const close = page.lastIndexOf('</div>', pagerAt);
-  if (start < 0 || pagerAt < 0 || close < start) throw new Error(`Could not find where the essay goes on ${item.path}.`);
-  const html = page.slice(0, start) + `<div class="dp-essay">\n<div>\n${renderBody(item.body)}\n</div>\n      ` + page.slice(close);
-  return keepAlAnonTogether(html.replace('</body>', () => editLink(item) + '\n</body>'));
-}
-
 /** Writes every piece's page into the built site. */
 export function applyContent(outDir, items, { origin } = {}) {
   for (const item of items) {
     const dest = join(outDir, item.path, 'index.html');
-    if (item.content_type === 'step') {
-      if (!existsSync(dest)) throw new Error(`${item.id}: no Step page at ${item.path} to put the essay in.`);
-      writeFileSync(dest, placeStepEssay(readFileSync(dest, 'utf8'), item));
-      continue;
-    }
+    if (item.content_type === 'step') continue; // templates/steps.mjs builds the whole Step page
     mkdirSync(dirname(dest), { recursive: true });
     writeFileSync(dest, renderContentPage(item, { origin }));
   }

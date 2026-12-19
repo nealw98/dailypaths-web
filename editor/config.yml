@@ -251,12 +251,35 @@ collections:
   delete: false
   preview_path: steps/{{slug}}/
   fields:
-  - label: Title
+  - label: 'Essay title (shown under the Step''s name, for example "Step Five: Being Honest About Our Wrongs")'
     name: title
     widget: string
   - label: Step page address
     name: step_page
     widget: hidden
+  - label: Google title (optional; if different from the essay title)
+    name: seo_title
+    widget: string
+    required: false
+    hint: Aim for 30 to 60 characters. " | Daily Paths" is added after it.
+  - label: Google description
+    name: description
+    widget: text
+    required: false
+    hint: Aim for 70 to 160 characters. This is the grey text under the title in Google.
+  - label: Main search phrase (optional; used only by the SEO check)
+    name: focus_keyphrase
+    widget: string
+    required: false
+  - label: Sharing picture (optional)
+    name: share_image
+    widget: image
+    required: false
+    choose_url: false
+  - label: SEO check
+    name: seo_check
+    widget: seo
+    required: false
   - label: Published
     name: published
     widget: datetime
