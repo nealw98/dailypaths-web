@@ -25,7 +25,12 @@ function loadPage(path) {
   if (!pages[path]) {
     pages[path] = fetch(url(path), { cache: 'no-cache' })
       .then(r => (r.ok ? r.text() : null))
-      .then(text => (text && /<main\b/.test(text) ? new DOMParser().parseFromString(text, 'text/html') : null))
+      .then(text => {
+        if (!text || !/<main\b/.test(text)) return null;
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        fixUrls(doc, url(path));
+        return doc;
+      })
       .catch(() => null);
   }
   return pages[path];
@@ -37,12 +42,14 @@ async function pageFor(kind, name, data) {
   return (own && name && await loadPage(own)) || (FALLBACK[kind] && await loadPage(FALLBACK[kind])) || null;
 }
 
-// Root-relative links and pictures point at the site, wherever the editor runs.
-const fixUrls = (root) => {
-  root.querySelectorAll('[src^="/"], [href^="/"]').forEach(el => {
+// Links and pictures point at the site, wherever the editor runs. "/x" means the
+// site's home; other relative addresses are relative to the page they are on.
+const fixUrls = (root, base) => {
+  root.querySelectorAll('[src], [href]').forEach(el => {
     for (const attr of ['src', 'href']) {
       const v = el.getAttribute(attr);
-      if (v && v.startsWith('/') && !v.startsWith('//')) el.setAttribute(attr, url(v));
+      if (!v || /^(?:[a-z]+:|#|\/\/)/i.test(v)) continue;
+      el.setAttribute(attr, v.startsWith('/') ? url(v) : new URL(v, base).href);
     }
   });
 };
@@ -162,7 +169,7 @@ const SitePreview = createClass({
 
     // The page's own style sheets and body class, so the preview is styled exactly like the site.
     if (frame) {
-      const wanted = [...page.querySelectorAll('link[rel="stylesheet"]')].map(l => url(l.getAttribute('href')));
+      const wanted = [...page.querySelectorAll('link[rel="stylesheet"]')].map(l => l.href);
       frame.head.querySelectorAll('link[data-site-style]').forEach(l => { if (!wanted.includes(l.href)) l.remove(); });
       wanted.forEach(href => {
         if (![...frame.head.querySelectorAll('link[data-site-style]')].some(l => l.href === href)) {
@@ -178,7 +185,7 @@ const SitePreview = createClass({
     const doc = page.cloneNode(true);
     doc.querySelectorAll('script, .skip-link, noscript').forEach(el => el.remove());
     fill(doc, kind, name, data, this.props.getAsset);
-    fixUrls(doc.body);
+    fixUrls(doc.body, location.href);
     return h('div', { className: 'dp-site-preview', dangerouslySetInnerHTML: { __html: doc.body.innerHTML } });
   },
 });
