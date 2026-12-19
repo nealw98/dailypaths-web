@@ -43,9 +43,29 @@ collections:
   - label: Summary (shown on cards and in search results)
     name: summary
     widget: text
-  - label: Search description, if different from the summary
+  - label: Google title (optional; the title Google shows, if different from the title above)
+    name: seo_title
+    widget: string
+    required: false
+    hint: Aim for 30 to 60 characters. " | Daily Paths" is added after it.
+  - label: Google description (optional; if empty, the summary is used)
     name: description
     widget: text
+    required: false
+    hint: Aim for 70 to 160 characters. This is the grey text under the title in Google.
+  - label: Main search phrase (optional; what someone might type into Google to find this)
+    name: focus_keyphrase
+    widget: string
+    required: false
+    hint: For example "letting go of control". Used only by the SEO check below.
+  - label: Sharing picture (optional; shown when the page is shared on Facebook, text messages and so on. If empty, the main picture is used)
+    name: share_image
+    widget: image
+    required: false
+    choose_url: false
+  - label: SEO check
+    name: seo_check
+    widget: seo
     required: false
   - label: Author (leave empty for no byline)
     name: author
@@ -132,9 +152,29 @@ collections:
   - label: Summary (shown on cards and in search results)
     name: summary
     widget: text
-  - label: Search description, if different from the summary
+  - label: Google title (optional; the title Google shows, if different from the title above)
+    name: seo_title
+    widget: string
+    required: false
+    hint: Aim for 30 to 60 characters. " | Daily Paths" is added after it.
+  - label: Google description (optional; if empty, the summary is used)
     name: description
     widget: text
+    required: false
+    hint: Aim for 70 to 160 characters. This is the grey text under the title in Google.
+  - label: Main search phrase (optional; what someone might type into Google to find this)
+    name: focus_keyphrase
+    widget: string
+    required: false
+    hint: For example "letting go of control". Used only by the SEO check below.
+  - label: Sharing picture (optional; shown when the page is shared on Facebook, text messages and so on. If empty, the main picture is used)
+    name: share_image
+    widget: image
+    required: false
+    choose_url: false
+  - label: SEO check
+    name: seo_check
+    widget: seo
     required: false
   - label: Author (leave empty for no byline)
     name: author

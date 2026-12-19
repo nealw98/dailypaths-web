@@ -178,7 +178,7 @@ export function renderContentPage(item, { origin = '' } = {}) {
     bodyContent: main,
     structuredData: structured,
     ogType: 'article',
-    ogImage: item.hero_url || undefined,
+    ogImage: item.share_image || item.hero_url || undefined,
     bodyClass: `page-topic-detail page-${item.slug}`,
     navSection: isGuide ? 'guides' : 'articles',
   });
