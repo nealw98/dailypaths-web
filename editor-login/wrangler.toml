@@ -1,0 +1,6 @@
+name = "dailypaths-editor-login"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_ORIGIN = "https://dailypaths.org"

@@ -1,8 +1,8 @@
 // Builds /search-pages.json for the site-wide search page (js/site-search.js).
 // Daily readings already have their own index (/readings-search.json); this one
 // covers the longer pieces: articles, guides, the Step essays and the reference
-// pages. It reads the finished pages in the output folder, so whatever the Story
-// Room published is what gets searched.
+// pages. It reads the finished pages in the output folder, so whatever content/
+// holds is what gets searched.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 

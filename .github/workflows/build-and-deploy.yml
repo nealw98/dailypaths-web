@@ -8,6 +8,16 @@ on:
   schedule:
     - cron: '23 6 * * *'
   workflow_dispatch:  # Supabase job, or by hand from the Actions tab
+  # Publishing or editing an article in the editor saves it to content/; rebuild right away
+  # instead of waiting for the nightly run.
+  push:
+    branches: ['2.0']
+    paths: ['content/**', 'editor/**', 'assets/uploads/**']
+
+# One build at a time, so two pushes of docs/ never race.
+concurrency:
+  group: build-and-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -41,10 +51,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/ seo-lastmod.json data/favorites-snapshot.json data/reading-slugs.json data/story-room-cache.json
+          git add docs/ seo-lastmod.json data/favorites-snapshot.json data/reading-slugs.json
           if git diff --staged --quiet; then
             echo "No changes to deploy"
           else
             git commit -m "Daily rebuild — $(date -u +'%Y-%m-%d %H:%M UTC')"
+            # An article may have been published while this ran; build on top of it.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

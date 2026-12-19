@@ -1,3 +1,20 @@
+## December 19 — Story Room retired; articles live in `content/`
+
+Articles, guides and the two Step essays the Story Room published are now text files in
+`content/articles/`, `content/guides/` and `content/steps/` (Markdown with labelled fields
+at the top). `helpers/content-files.mjs` turns them into pages in the current design; the
+build no longer calls the Story Room. Formatting belongs in code and style sheets only:
+the pull-quote and box styles that used to travel inside each saved page are now
+`css/article-content.css`. The files were made by `scripts/import-story-room.mjs` from the
+built pages, so every correction the old build layered on top is kept; the old fix-up code
+in `editorial-policy.mjs`, `page-design.mjs` and `launch-review.mjs` no longer touches them.
+
+Editing: Decap CMS at `/editor/` (`editor/config.yml`), signing in through the Worker in
+`editor-login/` (setup in its README). Outside authors use `/submit/`, which saves to the
+private `article_submissions` table and emails the editor (`supabase/functions/article-submit`).
+Pushing to `content/` triggers a rebuild. `data/story-room-cache.json` is kept only as the
+record of the last Story Room state; `data/content-redirects.json` holds the moved addresses.
+
 ## October 5 — /start/ retired into Finding Help; /steps/ goes to the Twelve Steps guide
 
 `/start/` now forwards to `/guides/finding-help/` and is out of the sitemap. The homepage

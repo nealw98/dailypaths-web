@@ -1,6 +1,5 @@
 await import('../build.mjs');
-const {readFileSync}=await import('node:fs');
 const {applyCmsRouting}=await import('../helpers/cms-routing.mjs');
-const snapshot=JSON.parse(readFileSync(new URL('../data/story-room-cache.json',import.meta.url),'utf8'));
-applyCmsRouting(process.env.SITE_ENV==='production'?'docs':'dist',snapshot.routes||[]);
-if(process.env.SITE_ENV!=='production')await import('./package-cms-preview.mjs');
+const {REDIRECTS}=await import('../helpers/content-files.mjs');
+// Old addresses of pieces that moved (data/content-redirects.json) become redirect pages in the preview.
+applyCmsRouting(process.env.SITE_ENV==='production'?'docs':'dist',REDIRECTS.map(r=>({...r,kind:'redirect'})));

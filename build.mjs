@@ -39,6 +39,7 @@ import { TOPIC_PULL_QUOTES, TOPIC_TOOLS, TOPIC_THEME_TAGS, THEME_TO_TOPIC } from
 import { reflectionHeroImage } from './helpers/reflection-images.mjs';
 import { renderPrivacyPage } from './templates/privacy.mjs';
 import { renderSupportPage } from './templates/support.mjs';
+import { renderSubmitPage } from './templates/submit.mjs';
 import { renderTermsPage } from './templates/terms.mjs';
 import { renderEmailManagePage } from './templates/email-manage.mjs';
 import { renderAboutProjectPage } from './templates/about-project.mjs';
@@ -53,7 +54,7 @@ import { wrapInLayout } from './templates/base.mjs';
 import { designPlainPage } from './templates/ui.mjs';
 import { renderEssentialsPage } from './templates/essentials.mjs';
 import { renderSearchPage } from './templates/search.mjs';
-import {getPublished,syncCatalog,applyPublished} from './helpers/story-room.mjs';
+import {loadContent,syncCatalog,applyContent} from './helpers/content-files.mjs';
 import {ARTICLES,GUIDES} from './helpers/content-catalog.mjs';
 import {ARTICLE_PLACEHOLDERS,renderArticlePlaceholder} from './templates/article-placeholders.mjs';
 import {LAUNCH_REVIEW,transformLaunchPreview} from './helpers/launch-review.mjs';
@@ -78,7 +79,9 @@ console.log(`  CSS version: ${cssVersion}`);
 console.log(`  Output: ${outDir}\n`);
 
 const start = Date.now();
-const cmsItems=await getPublished();
+// Articles, guides and Step essays come from the text files in content/.
+const cmsItems=loadContent();
+console.log(`  Content: ${cmsItems.length} articles, guides and Step essays`);
 syncCatalog(cmsItems,ARTICLES,GUIDES);
 
 // --- Step 1: Fetch readings, steps, themes ---
@@ -358,6 +361,8 @@ for (const topic of TOPICS) {
 console.log('Generating static pages...');
 writePage(join(outDir, 'privacy', 'index.html'), renderPrivacyPage());
 writePage(join(outDir, 'support', 'index.html'), renderSupportPage());
+mkdirSync(join(outDir, 'submit'), { recursive: true });
+writePage(join(outDir, 'submit', 'index.html'), renderSubmitPage());
 writePage(join(outDir, 'terms', 'index.html'), renderTermsPage());
 writePage(join(outDir, 'email', 'confirm', 'index.html'), renderEmailManagePage('confirm'));
 writePage(join(outDir, 'email', 'unsubscribe', 'index.html'), renderEmailManagePage('unsubscribe'));
@@ -472,7 +477,7 @@ const ogElapsed = ((Date.now() - ogStart) / 1000).toFixed(1);
 console.log(`  OG images generated in ${ogElapsed}s`);
 
 // --- Step 5: Generate SEO artifacts ---
-// A reserved address holds a coming-soon page until the Story Room publishes
+// A reserved address holds a coming-soon page until a file in content/ publishes
 // something there, at which point the real article takes over. applyPublished
 // would overwrite the placeholder below anyway, but skipping it keeps the
 // changeover legible: once the piece exists, nothing builds a placeholder for it.
@@ -481,21 +486,8 @@ if (IS_PREVIEW) for (const article of ARTICLE_PLACEHOLDERS) {
   mkdirSync(join(outDir,article.path),{recursive:true});
   writePage(join(outDir,article.path,'index.html'),renderArticlePlaceholder(article));
 }
-// Story Room pages with no template of their own (Finding Help, First Meeting and a
-// few others) get a current page shell, so they carry today's header, footer and
-// styles; applyPublished then puts the approved article into its <main>.
-for (const item of cmsItems) {
-  if (!item.path || !/^\/(articles|guides)\//.test(item.path)) continue;
-  const shellFile = join(outDir, item.path, 'index.html');
-  if (existsSync(shellFile)) continue;
-  mkdirSync(join(outDir, item.path), { recursive: true });
-  writePage(shellFile, wrapInLayout({
-    title: `${item.title || 'Daily Paths'} | Daily Paths`, description: item.summary || '',
-    canonicalPath: item.path, bodyContent: '', bodyClass: 'page-topic-detail',
-    ogType: 'article', navSection: item.path.startsWith('/guides/') ? 'guides' : 'articles',
-  }));
-}
-await applyPublished(outDir,{production:!IS_PREVIEW,origin:BASE_URL,items:cmsItems});
+// Each article, guide and Step essay in content/ is set in the current page design.
+applyContent(outDir,cmsItems,{origin:BASE_URL});
 // The three September 21 review manuscripts — Detachment, Finding Help and Your
 // First Al-Anon Meeting — are published from the Story Room and reviewed, so the
 // preview renders the approved pages like every other route. FOUNDATION.md asked
@@ -648,7 +640,7 @@ if (!existsSync(cssSource)) {
 // owns the final typography cascade; attempting to remove declarations with a
 // regex also removed resets, tokens, and layout rules from complex selectors.
 writeFileSync(join(outDir, 'css', 'style.css'), readFileSync(cssSource, 'utf8'));
-for (const name of ['soft-daylight.css', 'editorial-home.css', 'boundaries.css', 'surrender.css', 'launch-review.css', 'inserts.css']) {
+for (const name of ['soft-daylight.css', 'editorial-home.css', 'boundaries.css', 'surrender.css', 'launch-review.css', 'inserts.css', 'article-content.css']) {
   writeFileSync(join(outDir, 'css', name), readFileSync(join(ROOT, 'css', name), 'utf8'));
 }
 cpSync(join(ROOT, 'css', 'site-system.css'), join(outDir, 'css', 'site-system.css'));
@@ -666,6 +658,8 @@ if (IS_PREVIEW) {
 
 // JS
 cpSync(join(__dirname, 'js', 'newsletter.js'), join(outDir, 'js', 'newsletter.js'));
+cpSync(join(__dirname, 'js', 'submit.js'), join(outDir, 'js', 'submit.js'));
+cpSync(join(__dirname, 'js', 'edit-link.js'), join(outDir, 'js', 'edit-link.js'));
 cpSync(join(__dirname, 'js', 'email-manage.js'), join(outDir, 'js', 'email-manage.js'));
 cpSync(join(__dirname, 'js', 'story-insert-view.js'), join(outDir, 'js', 'story-insert-view.js'));
 cpSync(join(__dirname, 'js', 'main.js'), join(outDir, 'js', 'main.js'));
@@ -761,10 +755,14 @@ if (existsSync(themesAssetsDir)) {
 }
 
 
-// Copy Story Room images into the site (as WebP) so pages don't depend on its address
-import { localizeStoryRoomMedia } from './helpers/localize-media.mjs';
-const media = await localizeStoryRoomMedia({ outDir, assetsDir: localAssetsDir, origin: BASE_URL });
-console.log(`Story Room images: ${media.copied} newly copied, ${media.kept} still linked`);
+// Pictures used by articles and guides: the ones brought over from the Story Room,
+// and ones added later through the editor.
+for (const folder of ['story-room', 'uploads']) {
+  if (existsSync(join(localAssetsDir, folder))) cpSync(join(localAssetsDir, folder), join(outDir, 'assets', folder), { recursive: true });
+}
+
+// The article editor (Decap CMS) at /editor/. It saves into content/ in GitHub.
+cpSync(join(__dirname, 'editor'), join(outDir, 'editor'), { recursive: true });
 
 // Serve remaining JPG/PNG photos and diagrams as WebP
 import { optimizeImages } from './helpers/optimize-images.mjs';

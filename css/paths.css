@@ -522,3 +522,15 @@ body.dp .dp-cms .boundary-insert--preparation li p{margin:0}
 .dp-sr-more:hover{border-color:var(--dp-brand)}
 .dp-sr-empty h2{font:600 22px/1.3 var(--dp-serif);margin:8px 0 10px}
 .dp-sr-empty ul{margin:0;padding-left:1.2em;line-height:2}
+
+/* "Share your experience" form (templates/submit.mjs) */
+.dp-submit-form input[type="text"], .dp-submit-form input[type="email"], .dp-submit-form textarea {
+  width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px;
+  font: inherit; font-size: 17px; border: 1px solid #c9cbbf; border-radius: 4px; background: #fff;
+}
+.dp-submit-form textarea { min-height: 22em; line-height: 1.6; }
+.dp-submit-form label { font-weight: 600; }
+.dp-submit-form .dp-submit-consent { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; }
+.dp-submit-hint { font-size: 15px; color: #66685d; }
+.dp-submit-status { font-weight: 600; }
+.dp-submit-form .newsletter-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

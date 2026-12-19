@@ -193,6 +193,7 @@ export function renderArticlesPage() {
 <section class="dp-hub"><div class="dp-wrap">
   ${hubPart('articles-basics', 'Understanding Al-Anon', 'The basics, in plain words.', understanding.map(a => ({ ...a, meta: byline(a), thumb: thumbSrc(a.image) })))}
   ${hubPart('articles-stories', 'Stories and reflections', 'Members writing about what changed for them.', stories.map(a => ({ ...a, meta: byline(a), thumb: thumbSrc(a.image) })))}
+  ${hubPart('articles-share', 'Share your experience', 'Members write most of these articles. You can send yours privately.', [{ title: 'Send us an article', href: '/submit/', description: 'We read every submission and will let you know if we’d like to publish it.' }])}
   ${hubPart('articles-guides', 'Looking for practical help?', 'Guides walk through one skill, step by step.', [{ title: 'See all guides', href: '/guides/', description: 'Surrender, detachment with love, setting boundaries, and finding help.', meta: `${guides.length} guides` }])}
 </div></section>`});
 }
