@@ -1,11 +1,12 @@
 ---
-title: "Understanding the Disease"
-subtitle: "Seeing alcoholism as an illness, not a moral failing."
-summary: "Seeing alcoholism as an illness, not a moral failing."
-author: ""
-hero_image: "/assets/story-room/61abc885-efa2-4c9e-8862-e75c8779dcc7.webp"
-hero_alt: "A worried woman on the phone at her kitchen table in the evening, her chin resting on her hand."
-published: "2026-12-17"
+title: Understanding the Disease
+subtitle: Seeing alcoholism as an illness, not a moral failing.
+summary: Seeing alcoholism as an illness, not a moral failing.
+author: Daily Paths
+hero_image: /assets/story-room/61abc885-efa2-4c9e-8862-e75c8779dcc7.webp
+hero_alt: A worried woman on the phone at her kitchen table in the evening, her
+  chin resting on her hand.
+published: 2026-12-17
 readings: []
 ---
 
