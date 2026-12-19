@@ -13,11 +13,6 @@
   <script src="seo-check.js"></script>
   <script>
   (function () {
-    // The preview uses the website's own style sheets, so it looks like the live page.
-    ['/css/style.css', '/css/soft-daylight.css', '/css/tokens/fonts.css', '/css/site-system.css', '/css/paths.css', '/css/article-content.css', '/css/inserts.css']
-      .forEach(function (href) { CMS.registerPreviewStyle(href); });
-    CMS.registerPreviewStyle('body{background:#fff;padding:24px}.dp-col{max-width:680px}');
-
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var para = function (s) { return String(s || '').split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()) + '</p>'; }).join(''); };
 
@@ -98,38 +93,10 @@
       toPreview: function () { return '<p><strong>[App Store] [Google Play]</strong></p>'; },
     });
 
-    var PagePreview = createClass({
-      render: function () {
-        var entry = this.props.entry, get = function (k) { return entry.getIn(['data', k]); };
-        return h('div', { className: 'dp' },
-          h('section', { className: 'dp-band' }, h('div', { className: 'dp-wrap' },
-            h('h1', {}, get('title')),
-            get('subtitle') ? h('p', { className: 'dp-sub' }, get('subtitle')) : null)),
-          h('section', { className: 'dp-page dp-plain' }, h('div', { className: 'dp-wrap' }, h('div', { className: 'dp-col dp-prose' },
-            get('updated') ? h('p', { className: 'page-meta' }, 'Last updated: ' + get('updated')) : null,
-            h('div', { className: 'content-section' }, this.props.widgetFor('body'))))));
-      },
-    });
-    ['pages', 'about-project', 'support', 'privacy', 'terms', 'twelve-steps', 'essentials', 'traditions', 'concepts'].forEach(function (name) { CMS.registerPreviewTemplate(name, PagePreview); });
-
-    // The preview pane: the page's title band and reading column, as on the site.
-    var Preview = createClass({
-      render: function () {
-        var entry = this.props.entry, get = function (k) { return entry.getIn(['data', k]); };
-        var picture = get('hero_image') ? this.props.getAsset(get('hero_image')) : null;
-        return h('div', { className: 'dp' },
-          h('section', { className: 'dp-band dp-band--light' }, h('div', { className: 'dp-wrap' },
-            h('h1', {}, get('title')),
-            get('subtitle') ? h('p', { className: 'dp-sub' }, get('subtitle')) : null)),
-          h('section', { className: 'dp-page dp-cms' }, h('div', { className: 'dp-wrap' }, h('div', { className: 'dp-col' },
-            picture && this.props.collection.get('name') === 'articles' ? h('figure', { className: 'dp-hero-img' }, h('img', { src: picture.toString(), alt: get('hero_alt') || '' })) : null,
-            h('article', { className: 'rd-article tg-article' },
-              get('author') ? h('p', { className: 'story-byline' }, 'By ' + get('author')) : null,
-              h('div', { className: 'tg-section prose-reading' }, this.props.widgetFor('body')))))));
-      },
-    });
-    ['articles', 'guides', 'steps'].forEach(function (name) { CMS.registerPreviewTemplate(name, Preview); });
   })();
   </script>
+  <!-- The preview pane shows the real page: same layout, styles and text rendering as the website. -->
+  <script type="importmap">{ "imports": { "marked": "./lib/marked.esm.js" } }</script>
+  <script type="module" src="site-preview.js"></script>
 </body>
 </html>
