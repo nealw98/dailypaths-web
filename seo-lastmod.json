@@ -2,1687 +2,1687 @@
   "version": 1,
   "pages": {
     "/": {
-      "hash": "842a93f28635e176",
+      "hash": "e0b0efec56a726dc",
       "lastmod": "2026-12-19"
     },
     "/articles/": {
-      "hash": "f0688be9bdc72536",
+      "hash": "b005acc399d0ba31",
       "lastmod": "2026-12-19"
     },
     "/guides/": {
-      "hash": "0b79b5b35db848a6",
+      "hash": "95991c83431bf94b",
       "lastmod": "2026-12-19"
     },
     "/reflections/": {
-      "hash": "f393617855fa05d9",
+      "hash": "329e9c633fc0c698",
       "lastmod": "2026-12-19"
     },
     "/reflections/favorites/": {
-      "hash": "ba87f079d1f6a050",
+      "hash": "e53123efe3d1b8c0",
       "lastmod": "2026-12-19"
     },
     "/articles/letting-go/": {
-      "hash": "70e7ae79aefd27a0",
+      "hash": "25fe500f682603c5",
       "lastmod": "2026-12-19"
     },
     "/articles/who-am-i-behind-the-mask/": {
-      "hash": "c54811fcfea7f7a0",
+      "hash": "589b07d6463e12dd",
       "lastmod": "2026-12-19"
     },
     "/articles/the-stories-we-tell-ourselves/": {
-      "hash": "2fbcc4b83b21effb",
+      "hash": "5d778396315fc39e",
       "lastmod": "2026-12-19"
     },
     "/articles/the-line-i-kept-moving/": {
-      "hash": "76878aa307d4b808",
+      "hash": "e396f0245793f00a",
       "lastmod": "2026-12-19"
     },
     "/articles/voices-from-the-grave/": {
-      "hash": "5d33a474f000b114",
+      "hash": "223e080fd5d22503",
       "lastmod": "2026-12-19"
     },
     "/articles/learning-to-trust/": {
-      "hash": "f514254f1020edb9",
+      "hash": "330b716199942bb7",
       "lastmod": "2026-12-19"
     },
     "/articles/your-first-al-anon-meeting/": {
-      "hash": "c787c1d26ab2c219",
-      "lastmod": "2026-12-19"
-    },
-    "/articles/understanding-the-disease/": {
-      "hash": "aa8f775d5107aab2",
+      "hash": "768b91ab58a76687",
       "lastmod": "2026-12-19"
     },
     "/articles/one-day-at-a-time/": {
-      "hash": "cd1faa09dd8b613e",
+      "hash": "c8572b767390c8f3",
+      "lastmod": "2026-12-19"
+    },
+    "/articles/understanding-the-disease/": {
+      "hash": "15c15d021e713897",
       "lastmod": "2026-12-19"
     },
     "/guides/finding-help/": {
-      "hash": "96313c4d5eaab598",
+      "hash": "6e62f99bfed320f3",
       "lastmod": "2026-12-19"
     },
     "/guides/twelve-steps/": {
-      "hash": "4119b4782877ed93",
+      "hash": "9bb3d03a009fe2ee",
       "lastmod": "2026-12-19"
     },
     "/guides/surrender/": {
-      "hash": "6d17b8518481f103",
+      "hash": "0a0d4ddbd6906cba",
       "lastmod": "2026-12-19"
     },
     "/guides/detachment-with-love/": {
-      "hash": "dda58d228b680f74",
+      "hash": "b5e4f4012045a476",
       "lastmod": "2026-12-19"
     },
     "/guides/boundaries/": {
-      "hash": "b2d5b0c627507f5b",
+      "hash": "d0b703a3ef988f30",
       "lastmod": "2026-12-19"
     },
     "/guides/trusting-a-higher-power/": {
-      "hash": "f713bc617a42e4be",
+      "hash": "99d8b752ccc3b2d5",
       "lastmod": "2026-12-19"
     },
     "/january-1-the-power-of-we/": {
-      "hash": "5cc648987edbfbc3",
+      "hash": "d57f00c182ccf830",
       "lastmod": "2026-12-19"
     },
     "/january-2-coming-for-relief/": {
-      "hash": "f32745ac603a259a",
+      "hash": "d03b4206a5979dac",
       "lastmod": "2026-12-19"
     },
     "/january-3-the-convincing-game/": {
-      "hash": "2b84805c08a43b22",
+      "hash": "fd971f9c3a51201e",
       "lastmod": "2026-12-19"
     },
     "/january-4-taking-things-into-our-own-hands/": {
-      "hash": "abbcdb4dcd5a14bc",
+      "hash": "05a8c1110b356223",
       "lastmod": "2026-12-19"
     },
     "/january-5-a-family-disease/": {
-      "hash": "2a89ca3f50d1fa93",
+      "hash": "dc52c4472a9881d9",
       "lastmod": "2026-12-19"
     },
     "/january-6-shifting-the-focus/": {
-      "hash": "5d62de2cd34240ff",
+      "hash": "161f02ad3c251211",
       "lastmod": "2026-12-19"
     },
     "/january-7-impossible-responsibilities/": {
-      "hash": "0854d2d7bd37d62e",
+      "hash": "aae57cad7ec3dacd",
       "lastmod": "2026-12-19"
     },
     "/january-8-fixing-someone-elses-disease/": {
-      "hash": "a80e1777f71f8110",
+      "hash": "fe1788efc6a3d1db",
       "lastmod": "2026-12-19"
     },
     "/january-9-our-proper-relationship/": {
-      "hash": "f54b94f47d859589",
+      "hash": "145828186ea44437",
       "lastmod": "2026-12-19"
     },
     "/january-10-well-meaning-efforts/": {
-      "hash": "3b273cd222a527e3",
+      "hash": "647faf9418da281b",
       "lastmod": "2026-12-19"
     },
     "/january-11-nothing-we-do-or-dont-do/": {
-      "hash": "f461d3525d7dac69",
+      "hash": "f4dd404474ae1d38",
       "lastmod": "2026-12-19"
     },
     "/january-12-paths-to-recovery/": {
-      "hash": "132ffef28a524f33",
+      "hash": "fa586acaa59b5205",
       "lastmod": "2026-12-19"
     },
     "/january-13-my-actions-have-no-power/": {
-      "hash": "8412767f0fb2f0a4",
+      "hash": "96b36d0cd95d0ab8",
       "lastmod": "2026-12-19"
     },
     "/january-14-accepting-the-truth/": {
-      "hash": "f3b2117a3e53a774",
+      "hash": "1555dc923cc110c9",
       "lastmod": "2026-12-19"
     },
     "/january-15-the-hardest-thing/": {
-      "hash": "756bc56a9c214a79",
+      "hash": "901a21f355627590",
       "lastmod": "2026-12-19"
     },
     "/january-16-putting-down-the-rock/": {
-      "hash": "10cd7318ed68c190",
+      "hash": "9c0d091578fd32bb",
       "lastmod": "2026-12-19"
     },
     "/january-17-what-can-be-changed/": {
-      "hash": "4a62a25673bc1ce3",
+      "hash": "ab200074d2e00bc7",
       "lastmod": "2026-12-19"
     },
     "/january-18-the-burden-lifted/": {
-      "hash": "ea26327252e1bfba",
+      "hash": "7983d3204ade73f0",
       "lastmod": "2026-12-19"
     },
     "/january-19-freeing-my-mind/": {
-      "hash": "06709fbb3fb31602",
+      "hash": "629b221e40185c8f",
       "lastmod": "2026-12-19"
     },
     "/january-20-the-martyr-role/": {
-      "hash": "6f58282a1a63a078",
+      "hash": "dd9efb53b75f4c34",
       "lastmod": "2026-12-19"
     },
     "/january-21-discovering-what-im-not-powerless-over/": {
-      "hash": "fd7acfadc7b3fc2e",
+      "hash": "8113023ad9759b6c",
       "lastmod": "2026-12-19"
     },
     "/january-22-responsible-for-me/": {
-      "hash": "b622e3bffd72efc6",
+      "hash": "33a9da780b78d0bf",
       "lastmod": "2026-12-19"
     },
     "/january-23-the-boundaries-of-happiness/": {
-      "hash": "2eb6e06609d998b6",
+      "hash": "a73013620f9e8d59",
       "lastmod": "2026-12-19"
     },
     "/january-24-my-emotions-are-my-own/": {
-      "hash": "0d77e395796eea5d",
+      "hash": "d0cd5e262c4497de",
       "lastmod": "2026-12-19"
     },
     "/january-25-conscious-choices/": {
-      "hash": "8a32f3e9ab3aa58b",
+      "hash": "1f59b46218519696",
       "lastmod": "2026-12-19"
     },
     "/january-26-traditions-at-home/": {
-      "hash": "1ee0b55fe4ab76c3",
+      "hash": "ec387a9ab1d46a5e",
       "lastmod": "2026-12-19"
     },
     "/january-27-equal-in-importance/": {
-      "hash": "234a56300c1fa7fb",
+      "hash": "2f1c95e794896cee",
       "lastmod": "2026-12-19"
     },
     "/january-28-the-warm-bath-of-victimhood/": {
-      "hash": "05c2662d66fa6001",
+      "hash": "15b7f75a519cbf5a",
       "lastmod": "2026-12-19"
     },
     "/january-29-ultimate-responsibility/": {
-      "hash": "9864a2317d01c71a",
+      "hash": "63c605a2805c1631",
       "lastmod": "2026-12-19"
     },
     "/january-30-a-tool-for-my-recovery/": {
-      "hash": "5524c93fabed3e42",
+      "hash": "8f3e85c32b1ceb2a",
       "lastmod": "2026-12-19"
     },
     "/january-31-the-knot-in-my-stomach/": {
-      "hash": "bc425c18d91dc6d3",
+      "hash": "d621ac8ebaf00ac6",
       "lastmod": "2026-12-19"
     },
     "/february-1-not-helpless/": {
-      "hash": "91a9b2a6efdc2b9f",
+      "hash": "5018147cf9d28bb5",
       "lastmod": "2026-12-19"
     },
     "/february-2-the-past-tense-of-belief/": {
-      "hash": "90bd87cd2c831908",
+      "hash": "4e41734ef3183f4c",
       "lastmod": "2026-12-19"
     },
     "/february-3-growing-encouragement/": {
-      "hash": "9e28f981109764c5",
+      "hash": "9247efc7e01bdcaf",
       "lastmod": "2026-12-19"
     },
     "/february-4-seeking-a-power-greater/": {
-      "hash": "cde918eac22e804f",
+      "hash": "36f565549308f26a",
       "lastmod": "2026-12-19"
     },
     "/february-5-the-group-as-higher-power/": {
-      "hash": "4f2b466f9a8572f0",
+      "hash": "5b7660e9914d67e2",
       "lastmod": "2026-12-19"
     },
     "/february-6-desiring-sanity/": {
-      "hash": "55591e0eca2af3c9",
+      "hash": "c50a34ac048d34fa",
       "lastmod": "2026-12-19"
     },
     "/february-7-defining-sanity/": {
-      "hash": "2e885b6e40abe758",
+      "hash": "0569bdc8a06fd1e9",
       "lastmod": "2026-12-19"
     },
     "/february-8-acting-as-if/": {
-      "hash": "e61890aebf32cc42",
+      "hash": "6b68e67fbcd539cb",
       "lastmod": "2026-12-19"
     },
     "/february-9-faith-in-daily-living/": {
-      "hash": "0e172e6d4cfb91ed",
+      "hash": "76c6ccab853f8369",
       "lastmod": "2026-12-19"
     },
     "/february-10-new-found-hope/": {
-      "hash": "78e2a28988101ce0",
+      "hash": "845b649767a5a8bb",
       "lastmod": "2026-12-19"
     },
     "/february-11-humbled-by-frailty/": {
-      "hash": "3e7754e44600e757",
+      "hash": "2f7e7e0ec65b3427",
       "lastmod": "2026-12-19"
     },
     "/february-12-let-go-and-let-god/": {
-      "hash": "5d3f52e973ce75d9",
+      "hash": "b8a1af4c0b25b007",
       "lastmod": "2026-12-19"
     },
     "/february-13-courage-to-change/": {
-      "hash": "4e64aee46960c0aa",
+      "hash": "1509abd8301ce862",
       "lastmod": "2026-12-19"
     },
     "/february-14-restored-to-sanity/": {
-      "hash": "e7d1a9f48f85c886",
+      "hash": "9d1ec08a273729dc",
       "lastmod": "2026-12-19"
     },
     "/february-15-the-moment-i-came-to-believe/": {
-      "hash": "ce7c9c0ac3f6b170",
+      "hash": "12a41817ae851224",
       "lastmod": "2026-12-19"
     },
     "/february-16-meaning-takes-time/": {
-      "hash": "bf0e6736e1017401",
+      "hash": "5fb1303ebe9308e7",
       "lastmod": "2026-12-19"
     },
     "/february-17-consistency-i-never-found/": {
-      "hash": "4e7f9a326584bfae",
+      "hash": "60a6de8c5b2ce450",
       "lastmod": "2026-12-19"
     },
     "/february-18-learning-to-trust/": {
-      "hash": "104ac34a9d7b255f",
+      "hash": "7d4475e3aa99929e",
       "lastmod": "2026-12-19"
     },
     "/february-19-breaking-denial/": {
-      "hash": "243f6e0faae1d1b6",
+      "hash": "3250e2d2ce2bb3f9",
       "lastmod": "2026-12-19"
     },
     "/february-20-not-instantly-sane/": {
-      "hash": "7f1783ca85be984b",
+      "hash": "d2489e8d02d641d2",
       "lastmod": "2026-12-19"
     },
     "/february-21-turning-to-my-higher-power/": {
-      "hash": "24186232024afed9",
+      "hash": "cebac5fa1a906126",
       "lastmod": "2026-12-19"
     },
     "/february-22-praying-for-restoration/": {
-      "hash": "ca4f63de716c52fd",
+      "hash": "e1b68fba097031b4",
       "lastmod": "2026-12-19"
     },
     "/february-23-resigning-as-general-manager/": {
-      "hash": "bb02d4101739edd9",
+      "hash": "3955647f83ff3246",
       "lastmod": "2026-12-19"
     },
     "/february-24-listening-with-respect/": {
-      "hash": "6d150ba4004bfa2b",
+      "hash": "985de62583ded6b4",
       "lastmod": "2026-12-19"
     },
     "/february-25-obedience-to-the-unenforceable/": {
-      "hash": "c46319c8c232f01c",
+      "hash": "ae92a68d7e0314e5",
       "lastmod": "2026-12-19"
     },
     "/february-26-advising-is-not-al-anon/": {
-      "hash": "91255d8c999910f2",
+      "hash": "49d0cc649660c4ce",
       "lastmod": "2026-12-19"
     },
     "/february-27-i-cant-do-everything/": {
-      "hash": "6649861a32e9ba41",
+      "hash": "99f81727cbf8528c",
       "lastmod": "2026-12-19"
     },
     "/february-28-relying-on-others/": {
-      "hash": "8976dd65d5c6cc99",
+      "hash": "4f1ee80f81082006",
       "lastmod": "2026-12-19"
     },
     "/february-29-one-day-at-a-time/": {
-      "hash": "605d567f5d65d634",
+      "hash": "acd176b8e03a7478",
       "lastmod": "2026-12-19"
     },
     "/march-1-the-power-of-choice/": {
-      "hash": "8e9a90e30dfa639a",
+      "hash": "fa8d9b6f995d36cf",
       "lastmod": "2026-12-19"
     },
     "/march-2-the-nature-of-willingness/": {
-      "hash": "1dca656966adb6f4",
+      "hash": "bb7eee7c429832ad",
       "lastmod": "2026-12-19"
     },
     "/march-3-the-solid-misery-of-the-lily-pad/": {
-      "hash": "2e0606858eaeae64",
+      "hash": "3c2c815327114bb3",
       "lastmod": "2026-12-19"
     },
     "/march-4-one-at-a-time/": {
-      "hash": "bfe850a86a56aa80",
+      "hash": "ae2dd1bc4eade4d5",
       "lastmod": "2026-12-19"
     },
     "/march-5-the-geography-of-relief/": {
-      "hash": "528c2b44af780aba",
+      "hash": "9b2a6017f9a3d44b",
       "lastmod": "2026-12-19"
     },
     "/march-6-the-hardest-admission/": {
-      "hash": "667d8e469951350b",
+      "hash": "1519446046cd5e8e",
       "lastmod": "2026-12-19"
     },
     "/march-7-freedom-to-define/": {
-      "hash": "588877f0319f483f",
+      "hash": "dd6459a10b6c4904",
       "lastmod": "2026-12-19"
     },
     "/march-8-setting-aside-willfulness/": {
-      "hash": "dff9444b209c3aa2",
+      "hash": "71943f68d04de89d",
       "lastmod": "2026-12-19"
     },
     "/march-9-outcomes-in-gods-hands/": {
-      "hash": "87eb51d939fbf1a6",
+      "hash": "7e75e84f92b647cd",
       "lastmod": "2026-12-19"
     },
     "/march-10-the-practice-of-release/": {
-      "hash": "57f83284291e64ff",
+      "hash": "86a99e0f729ae15c",
       "lastmod": "2026-12-19"
     },
     "/march-11-taking-responsibility-off-my-shoulders/": {
-      "hash": "f6df5814172256d5",
+      "hash": "792b9f2a0dfa15a9",
       "lastmod": "2026-12-19"
     },
     "/march-12-the-limits-of-control/": {
-      "hash": "1977b21577ebf6b5",
+      "hash": "1470f9b5bb47b9c7",
       "lastmod": "2026-12-19"
     },
     "/march-13-my-way/": {
-      "hash": "98a801d91653e146",
+      "hash": "02245effe1679677",
       "lastmod": "2026-12-19"
     },
     "/march-14-examining-my-beliefs/": {
-      "hash": "5076cc91d28a1ee4",
+      "hash": "e454114dabe3b08d",
       "lastmod": "2026-12-19"
     },
     "/march-15-personal-relationship/": {
-      "hash": "f021c56792a19ff8",
+      "hash": "a3e5dc206a899d4a",
       "lastmod": "2026-12-19"
     },
     "/march-16-much-different-today/": {
-      "hash": "14a80b23623e60ae",
+      "hash": "cd14bf68ae3d9536",
       "lastmod": "2026-12-19"
     },
     "/march-17-the-privilege-of-choice/": {
-      "hash": "86cc74d274541b5b",
+      "hash": "66c5538f6677a8e5",
       "lastmod": "2026-12-19"
     },
     "/march-18-patient-with-mistakes/": {
-      "hash": "f308d75983193b52",
+      "hash": "7eff7a26783cf874",
       "lastmod": "2026-12-19"
     },
     "/march-19-things-i-never-thought-i-could/": {
-      "hash": "55e846d85390d89f",
+      "hash": "220f878ae5c135c2",
       "lastmod": "2026-12-19"
     },
     "/march-20-comfortable-turning-over/": {
-      "hash": "0dc6d071d417c509",
+      "hash": "da1d47750e703d1c",
       "lastmod": "2026-12-19"
     },
     "/march-21-the-principle-of-faith/": {
-      "hash": "73e0e806394602b0",
+      "hash": "3536dc884563ff8c",
       "lastmod": "2026-12-19"
     },
     "/march-22-belief-in-help/": {
-      "hash": "c60e9a74b36d0b1d",
+      "hash": "6753f78a36842e66",
       "lastmod": "2026-12-19"
     },
     "/march-23-the-acceptance-steps/": {
-      "hash": "7cb533be2c49f866",
+      "hash": "6a0509d5d44b456a",
       "lastmod": "2026-12-19"
     },
     "/march-24-any-concept-i-wanted/": {
-      "hash": "18634778ec62df34",
+      "hash": "65f1a63c953597ed",
       "lastmod": "2026-12-19"
     },
     "/march-25-a-friend-always-there/": {
-      "hash": "20498b77fbf1a105",
+      "hash": "f4c24de562911938",
       "lastmod": "2026-12-19"
     },
     "/march-26-understanding-made-it-easy/": {
-      "hash": "e67930f2bdff05f4",
+      "hash": "f2c55898ec08d2f7",
       "lastmod": "2026-12-19"
     },
     "/march-27-similarities-outweigh-differences/": {
-      "hash": "30e91a6bd23086f7",
+      "hash": "6aa59148165e2c34",
       "lastmod": "2026-12-19"
     },
     "/march-28-accepting-al-anon-as-it-is/": {
-      "hash": "d2c80da4c920793d",
+      "hash": "238a70dab3290b9a",
       "lastmod": "2026-12-19"
     },
     "/march-29-faith-in-a-power-greater/": {
-      "hash": "b4b175014341c8c5",
+      "hash": "58a84ab0ded1329e",
       "lastmod": "2026-12-19"
     },
     "/march-30-supporting-competence-and-dignity/": {
-      "hash": "284450e68f66655c",
+      "hash": "a801ae14191641c6",
       "lastmod": "2026-12-19"
     },
     "/march-31-three-trusts/": {
-      "hash": "feea4cef304169a7",
+      "hash": "5d2120ce7788a3f5",
       "lastmod": "2026-12-19"
     },
     "/april-1-both-sides-of-myself/": {
-      "hash": "caa655de8327403d",
+      "hash": "38ac0588347b27b6",
       "lastmod": "2026-12-19"
     },
     "/april-2-the-gap-between-deciding-and-doing/": {
-      "hash": "6d74b79edab96aed",
+      "hash": "bc5b61d0ff2cd24a",
       "lastmod": "2026-12-19"
     },
     "/april-3-addicted-to-chaos/": {
-      "hash": "ba5b7fcec125fd5f",
+      "hash": "142c0784ba1923e6",
       "lastmod": "2026-12-19"
     },
     "/april-4-not-perfect-just-done/": {
-      "hash": "45299b36c8f78af6",
+      "hash": "31e59522a747ef75",
       "lastmod": "2026-12-19"
     },
     "/april-5-the-door-opens/": {
-      "hash": "e546b227eca064ed",
+      "hash": "a6faf0ee67503674",
       "lastmod": "2026-12-19"
     },
     "/april-6-the-structure-that-set-me-free/": {
-      "hash": "c5e1d1e121615aac",
+      "hash": "7a059a333a7fe731",
       "lastmod": "2026-12-19"
     },
     "/april-7-the-right-to-be-wrong/": {
-      "hash": "c454a516817a9c0b",
+      "hash": "f97dbaffc0a73681",
       "lastmod": "2026-12-19"
     },
     "/april-8-seeing-myself-as-separate/": {
-      "hash": "b08395a379717dc5",
+      "hash": "60eee51d49a6dd87",
       "lastmod": "2026-12-19"
     },
     "/april-9-the-need-i-didnt-know-i-had/": {
-      "hash": "248a0dcb88a3b9b8",
+      "hash": "44fde4d0b7e53291",
       "lastmod": "2026-12-19"
     },
     "/april-10-respect-makes-harmony/": {
-      "hash": "d3a3a3b928c8d429",
+      "hash": "636e8206cfe08ca5",
       "lastmod": "2026-12-19"
     },
     "/april-11-a-change-in-perspective/": {
-      "hash": "84bfdb8fa658eec0",
+      "hash": "e848c7bfe0c8b9d0",
       "lastmod": "2026-12-19"
     },
     "/april-12-what-alcoholism-destroyed/": {
-      "hash": "b8e4fc419322e5ac",
+      "hash": "b31bc1332fe407af",
       "lastmod": "2026-12-19"
     },
     "/april-13-best-friends-and-worst-enemies/": {
-      "hash": "d9a66f2efd7e6ff9",
+      "hash": "dcc40210fe8ee226",
       "lastmod": "2026-12-19"
     },
     "/april-14-blaming-and-excusing/": {
-      "hash": "75bbb7d5d7021fe0",
+      "hash": "3fd4cdeb0450691d",
       "lastmod": "2026-12-19"
     },
     "/april-15-no-longer-acceptable/": {
-      "hash": "3a0ea948036f237c",
+      "hash": "1cadf0e91dc4422b",
       "lastmod": "2026-12-19"
     },
     "/april-16-new-horizons-opening/": {
-      "hash": "2154875c7f1bdc62",
+      "hash": "3a83da8aa88fd118",
       "lastmod": "2026-12-19"
     },
     "/april-17-guidance-and-encouragement/": {
-      "hash": "c6465c16ada9f525",
+      "hash": "9a2035706b63dd45",
       "lastmod": "2026-12-19"
     },
     "/april-18-honest-open-willing/": {
-      "hash": "f63e3b2fd7bf3f28",
+      "hash": "206eeb159f34c22f",
       "lastmod": "2026-12-19"
     },
     "/april-19-the-balance-of-honesty/": {
-      "hash": "1e822fdadcd4ba26",
+      "hash": "f7edd0941107974b",
       "lastmod": "2026-12-19"
     },
     "/april-20-true-perspective/": {
-      "hash": "b8c5d0b851c31d27",
+      "hash": "e2eb2bf66fab4707",
       "lastmod": "2026-12-19"
     },
     "/april-21-facing-what-haunts-me/": {
-      "hash": "b7034b511a8b9542",
+      "hash": "4256fe6ae385bb1f",
       "lastmod": "2026-12-19"
     },
     "/april-22-taking-back-power/": {
-      "hash": "86d3d334f2ee373f",
+      "hash": "841470a98a993f43",
       "lastmod": "2026-12-19"
     },
     "/april-23-the-risk-of-disapproval/": {
-      "hash": "469618afd97e7510",
+      "hash": "616bbc00457f2e67",
       "lastmod": "2026-12-19"
     },
     "/april-24-honest-equals-improved/": {
-      "hash": "bf44908cd0cc3857",
+      "hash": "f31b38be500754eb",
       "lastmod": "2026-12-19"
     },
     "/april-25-candles-in-darkness/": {
-      "hash": "97a4e87f557a4bf6",
+      "hash": "ce1a6b7208bc6b92",
       "lastmod": "2026-12-19"
     },
     "/april-26-the-starting-point/": {
-      "hash": "e620e7236bf1e29b",
+      "hash": "e8d832f1945c66a3",
       "lastmod": "2026-12-19"
     },
     "/april-27-the-courage-to-see/": {
-      "hash": "27ea03bbea349f17",
+      "hash": "3c5c2ed024d7434f",
       "lastmod": "2026-12-19"
     },
     "/april-28-inventorying-beliefs/": {
-      "hash": "cf43ab178eb801ac",
+      "hash": "5a312d19f9315b1d",
       "lastmod": "2026-12-19"
     },
     "/april-29-acting-on-beliefs/": {
-      "hash": "1586ce4f1dd0f05b",
+      "hash": "00b172d3eb637e7e",
       "lastmod": "2026-12-19"
     },
     "/april-30-the-inventory-grows-with-me/": {
-      "hash": "34caaa2e2104ebc9",
+      "hash": "225c1ac5d095f99b",
       "lastmod": "2026-12-19"
     },
     "/may-1-beginning-to-unburden/": {
-      "hash": "7024ed925edf616a",
+      "hash": "3e4e941bca46a85c",
       "lastmod": "2026-12-19"
     },
     "/may-2-no-more-martyrdom/": {
-      "hash": "cd7ba81fb9576c2f",
+      "hash": "4859fda77f31d6ea",
       "lastmod": "2026-12-19"
     },
     "/may-3-the-humiliation-of-needing-help/": {
-      "hash": "bbb81d513bfedd87",
+      "hash": "b3dc358565dc0f3f",
       "lastmod": "2026-12-19"
     },
     "/may-4-acceptance-despite-wrongs/": {
-      "hash": "76c7dead16580dda",
+      "hash": "1be71993267c1790",
       "lastmod": "2026-12-19"
     },
     "/may-5-stripping-away-excuses/": {
-      "hash": "beeaf04d497d9084",
+      "hash": "4ec3983fbe44d8cc",
       "lastmod": "2026-12-19"
     },
     "/may-6-breaking-isolation/": {
-      "hash": "da86d07de95205ce",
+      "hash": "97682b8ed560cadf",
       "lastmod": "2026-12-19"
     },
     "/may-7-the-gift-of-honesty/": {
-      "hash": "78bac8bc8a06db1c",
+      "hash": "fc3f839aec3eb85e",
       "lastmod": "2026-12-19"
     },
     "/may-8-the-architecture-of-trust/": {
-      "hash": "76c7ae5b9d8bbf62",
+      "hash": "0c461e421d239096",
       "lastmod": "2026-12-19"
     },
     "/may-9-lovingly-received/": {
-      "hash": "28d208686e750767",
+      "hash": "1c890cbd350c85b0",
       "lastmod": "2026-12-19"
     },
     "/may-10-faith-in-necessity/": {
-      "hash": "8a170024c33e048a",
+      "hash": "4edf080b54d056e3",
       "lastmod": "2026-12-19"
     },
     "/may-11-the-verdict-you-are-seen/": {
-      "hash": "7e15e2b02615a1aa",
+      "hash": "55e65d9460c781a0",
       "lastmod": "2026-12-19"
     },
     "/may-12-defenses-that-no-longer-serve/": {
-      "hash": "b21e4a55a902b65e",
+      "hash": "ea89c322e270b913",
       "lastmod": "2026-12-19"
     },
     "/may-13-not-the-worst/": {
-      "hash": "20b8f73e1424ee5e",
+      "hash": "031d19ca289b5787",
       "lastmod": "2026-12-19"
     },
     "/may-14-closer-to-god-and-people/": {
-      "hash": "c59f4c6fde48fdbc",
+      "hash": "253269614fce0c3e",
       "lastmod": "2026-12-19"
     },
     "/may-15-the-truth-sets-me-free/": {
-      "hash": "04f44ab583b502fc",
+      "hash": "f660bce87c819fa4",
       "lastmod": "2026-12-19"
     },
     "/may-16-the-pattern-beneath-the-pain/": {
-      "hash": "fa42a30359d3f30c",
+      "hash": "35d7dac87245e3f3",
       "lastmod": "2026-12-19"
     },
     "/may-17-the-strength-of-a-phone-call/": {
-      "hash": "efe357ff0a427867",
+      "hash": "e30638f9e3e864fa",
       "lastmod": "2026-12-19"
     },
     "/may-18-never-alone-again/": {
-      "hash": "ed4884feb3ff28ce",
+      "hash": "68d122e195d1c233",
       "lastmod": "2026-12-19"
     },
     "/may-19-healing-the-hidden-self/": {
-      "hash": "3a2822897bbbf505",
+      "hash": "8d963eaa44c299f3",
       "lastmod": "2026-12-19"
     },
     "/may-20-reasoning-together/": {
-      "hash": "711d84de01221db3",
+      "hash": "7d00eb72d3859127",
       "lastmod": "2026-12-19"
     },
     "/may-21-not-all-by-myself/": {
-      "hash": "02df3afd4b07db1c",
+      "hash": "8bd281e5046cc332",
       "lastmod": "2026-12-19"
     },
     "/may-22-nothing-hidden-from-god/": {
-      "hash": "1017e79c0ed7354f",
+      "hash": "f4801d862c827090",
       "lastmod": "2026-12-19"
     },
     "/may-23-cleaning-the-house/": {
-      "hash": "04ba8d09f555c9dd",
+      "hash": "479c86e4dc9da312",
       "lastmod": "2026-12-19"
     },
     "/may-24-feeling-free/": {
-      "hash": "bd2468044aef545d",
+      "hash": "9f8cc538121c4e60",
       "lastmod": "2026-12-19"
     },
     "/may-25-burden-lifted/": {
-      "hash": "b6ae8eb66b731ff8",
+      "hash": "3114c58b2823e39b",
       "lastmod": "2026-12-19"
     },
     "/may-26-the-discipline-of-one-thing/": {
-      "hash": "6dd11d1c73c658ec",
+      "hash": "34ac6e2ac3bebf68",
       "lastmod": "2026-12-19"
     },
     "/may-27-the-most-difficult-part/": {
-      "hash": "32910c632540d08b",
+      "hash": "f8f599e22b7e3ed2",
       "lastmod": "2026-12-19"
     },
     "/may-28-growing-compassion/": {
-      "hash": "50e83b0ee6202df5",
+      "hash": "2f32cbdc3ecb1aad",
       "lastmod": "2026-12-19"
     },
     "/may-29-freedom-and-belonging/": {
-      "hash": "a8d2814bd49ecc90",
+      "hash": "d1f284f8b90f959b",
       "lastmod": "2026-12-19"
     },
     "/may-30-minority-voices/": {
-      "hash": "cd383357093759de",
+      "hash": "3fb9c7d3d9a353bb",
       "lastmod": "2026-12-19"
     },
     "/may-31-helped-and-helping/": {
-      "hash": "70b8479c8acb45cc",
+      "hash": "eccf51d6144fc55f",
       "lastmod": "2026-12-19"
     },
     "/june-1-readiness-not-control/": {
-      "hash": "ff72da465a0b359b",
+      "hash": "3173442fd82b3fc7",
       "lastmod": "2026-12-19"
     },
     "/june-2-the-key-principle/": {
-      "hash": "5a9b9fd342f6ae06",
+      "hash": "e660bda69c34c78d",
       "lastmod": "2026-12-19"
     },
     "/june-3-unconditional-acceptance/": {
-      "hash": "8f6f0c289345cdb0",
+      "hash": "61497b72fc29d802",
       "lastmod": "2026-12-19"
     },
     "/june-4-saying-versus-being/": {
-      "hash": "42f2442bf08cbfd3",
+      "hash": "e63d0bc2c736e3dd",
       "lastmod": "2026-12-19"
     },
     "/june-5-becoming-entirely-ready/": {
-      "hash": "4e85420a4113dbf3",
+      "hash": "1a472d4c108e68bc",
       "lastmod": "2026-12-19"
     },
     "/june-6-the-defect-that-feels-like-me/": {
-      "hash": "3f0360b0ff3c1fc6",
+      "hash": "645eb046718066b1",
       "lastmod": "2026-12-19"
     },
     "/june-7-making-conscious-decisions/": {
-      "hash": "060c7f4ca5a21708",
+      "hash": "cdfee98c2de5ba15",
       "lastmod": "2026-12-19"
     },
     "/june-8-the-defect-that-protects-me/": {
-      "hash": "7c0a5ff5f0db04d1",
+      "hash": "cc7558a5b3d14969",
       "lastmod": "2026-12-19"
     },
     "/june-9-not-our-friends/": {
-      "hash": "90441cff0c4f894a",
+      "hash": "944be60a6d238268",
       "lastmod": "2026-12-19"
     },
     "/june-10-unconditional-faith/": {
-      "hash": "c533fc0b65e303f6",
+      "hash": "6d841454efb2309b",
       "lastmod": "2026-12-19"
     },
     "/june-11-no-reason-to-doubt/": {
-      "hash": "ad567dd8d27cf056",
+      "hash": "42b32e961676c3fc",
       "lastmod": "2026-12-19"
     },
     "/june-12-ready-and-knowing/": {
-      "hash": "d4461bfb1b0a6f18",
+      "hash": "3d3db06abe8f3c9a",
       "lastmod": "2026-12-19"
     },
     "/june-13-the-ones-i-need/": {
-      "hash": "08eda9ba98e7e54c",
+      "hash": "80cc13b232f25f8a",
       "lastmod": "2026-12-19"
     },
     "/june-14-the-silence-after-surrender/": {
-      "hash": "ca889f6211e937b9",
+      "hash": "c10938858426d300",
       "lastmod": "2026-12-19"
     },
     "/june-15-not-giving-up/": {
-      "hash": "0a82757274398901",
+      "hash": "0cdf4a07e944bf8e",
       "lastmod": "2026-12-19"
     },
     "/june-16-giving-up-self-will/": {
-      "hash": "e0c6714e1135ff53",
+      "hash": "6857828faf4dfd92",
       "lastmod": "2026-12-19"
     },
     "/june-17-too-tired-to-hold-on/": {
-      "hash": "7b4bdff08fc5e3bc",
+      "hash": "e24df5bc00a9a10e",
       "lastmod": "2026-12-19"
     },
     "/june-18-the-stranger-in-the-mirror/": {
-      "hash": "4776932f5df32182",
+      "hash": "920b2db1ae52a2e7",
       "lastmod": "2026-12-19"
     },
     "/june-19-pray-for-openness/": {
-      "hash": "59b9149df3d955ce",
+      "hash": "f661cc2ab75ccc3c",
       "lastmod": "2026-12-19"
     },
     "/june-20-gods-timing/": {
-      "hash": "27f352c5a463679b",
+      "hash": "4fbc8d7024e1f3e1",
       "lastmod": "2026-12-19"
     },
     "/june-21-a-grief-process/": {
-      "hash": "b5d4e605ba9023ca",
+      "hash": "8e7c15278171ac31",
       "lastmod": "2026-12-19"
     },
     "/june-22-always-filled-with-something/": {
-      "hash": "8d3b64db47719cac",
+      "hash": "37a3c8c7bff945d7",
       "lastmod": "2026-12-19"
     },
     "/june-23-i-am-not-god/": {
-      "hash": "694f4dcd7d03b393",
+      "hash": "a7b00797c00687e7",
       "lastmod": "2026-12-19"
     },
     "/june-24-when-pain-exceeds-fear/": {
-      "hash": "fb9445bdb6036343",
+      "hash": "d4cb13e6e89a5ba2",
       "lastmod": "2026-12-19"
     },
     "/june-25-already-turned-over/": {
-      "hash": "89d31eb3aadba524",
+      "hash": "7327be643eff362d",
       "lastmod": "2026-12-19"
     },
     "/june-26-my-name-is-not-their-reputation/": {
-      "hash": "6d7c647505272763",
+      "hash": "35cd874e7d161d65",
       "lastmod": "2026-12-19"
     },
     "/june-27-preserve-integrity-and-identity/": {
-      "hash": "af87bb01943c3460",
+      "hash": "28f3e92e59276cfa",
       "lastmod": "2026-12-19"
     },
     "/june-28-no-longer-overly-supportive/": {
-      "hash": "ef242e3a7142b563",
+      "hash": "5dcc27f26d9b8d2e",
       "lastmod": "2026-12-19"
     },
     "/june-29-responsibility-needs-power/": {
-      "hash": "88002af7f6d8eea7",
+      "hash": "9472fb3aa69dd859",
       "lastmod": "2026-12-19"
     },
     "/june-30-power-needs-accountability/": {
-      "hash": "e8fa33ff3a733ae7",
+      "hash": "11121a499e1307a8",
       "lastmod": "2026-12-19"
     },
     "/july-1-the-gap-between-ready-and-asking/": {
-      "hash": "8d826b79c447df90",
+      "hash": "ff72997879351bba",
       "lastmod": "2026-12-19"
     },
     "/july-2-the-strength-i-misunderstood/": {
-      "hash": "3b82dbd3dd60d7f3",
+      "hash": "736f99b89498b7c7",
       "lastmod": "2026-12-19"
     },
     "/july-3-totally-willing/": {
-      "hash": "e9031da334634f6f",
+      "hash": "5e398141f7d7794c",
       "lastmod": "2026-12-19"
     },
     "/july-4-the-self-esteem-that-survives-defects/": {
-      "hash": "c6dfd761be430d16",
+      "hash": "a995af9dbe956a70",
       "lastmod": "2026-12-19"
     },
     "/july-5-learning-from-the-humble/": {
-      "hash": "fd4a71070ef75aec",
+      "hash": "1e99fc49aad6dc00",
       "lastmod": "2026-12-19"
     },
     "/july-6-the-passenger-seat/": {
-      "hash": "65a4ac336846a041",
+      "hash": "03b7f8de922164d4",
       "lastmod": "2026-12-19"
     },
     "/july-7-gods-way-and-pace/": {
-      "hash": "fcc7d0b2e02a6139",
+      "hash": "86494213d24b9560",
       "lastmod": "2026-12-19"
     },
     "/july-8-however-i-choose-to-ask/": {
-      "hash": "059a902ca0c8eed1",
+      "hash": "f3e1dc8f463f421c",
       "lastmod": "2026-12-19"
     },
     "/july-9-the-release-of-turning-over/": {
-      "hash": "55b27a3d81d70d35",
+      "hash": "e1c13490edc27d81",
       "lastmod": "2026-12-19"
     },
     "/july-10-probably-not-immediately/": {
-      "hash": "32fb3ff0e560304a",
+      "hash": "08d77efcb3851957",
       "lastmod": "2026-12-19"
     },
     "/july-11-old-behaviors-stay/": {
-      "hash": "0917f17afcd26f78",
+      "hash": "e4dbcb67a1d0ccf4",
       "lastmod": "2026-12-19"
     },
     "/july-12-again-and-again/": {
-      "hash": "2d56a33fa385d5dc",
+      "hash": "4d158ff1a08d20d6",
       "lastmod": "2026-12-19"
     },
     "/july-13-stubborn-shortcomings/": {
-      "hash": "90f66fb9968631ed",
+      "hash": "75001db9150025ca",
       "lastmod": "2026-12-19"
     },
     "/july-14-not-sitting-back/": {
-      "hash": "9a25fab699a64f97",
+      "hash": "355d9fa58f1cd8f6",
       "lastmod": "2026-12-19"
     },
     "/july-15-the-holy-pause/": {
-      "hash": "ce57b7141644f03c",
+      "hash": "13cd05ec164b32f2",
       "lastmod": "2026-12-19"
     },
     "/july-16-alternative-ways-to-act/": {
-      "hash": "a6b0ce1752f6d1dd",
+      "hash": "82066c4a5c42a4d9",
       "lastmod": "2026-12-19"
     },
     "/july-17-detoxing-from-urgency/": {
-      "hash": "231839ef1fc5789b",
+      "hash": "557ad97b791b495d",
       "lastmod": "2026-12-19"
     },
     "/july-18-catching-myself/": {
-      "hash": "84641bf8cef9be7c",
+      "hash": "cc3b43dad8cfb8d0",
       "lastmod": "2026-12-19"
     },
     "/july-19-peeling-layers/": {
-      "hash": "c5eaa9865aad0ecf",
+      "hash": "a7ed599d5cc4df90",
       "lastmod": "2026-12-19"
     },
     "/july-20-assets-hidden-in-faults/": {
-      "hash": "f8d04c27feb028cd",
+      "hash": "24b04697c185b1e3",
       "lastmod": "2026-12-19"
     },
     "/july-21-judgments-two-faces/": {
-      "hash": "356dfe7a56524079",
+      "hash": "2b53be0c0dbf5928",
       "lastmod": "2026-12-19"
     },
     "/july-22-fear-as-stumbling-block/": {
-      "hash": "b1d78ec7e1ddfebb",
+      "hash": "90ab01135ee4e319",
       "lastmod": "2026-12-19"
     },
     "/july-23-trust-that-grows/": {
-      "hash": "1d38c46cc8cdabd6",
+      "hash": "b93c56c579bb6828",
       "lastmod": "2026-12-19"
     },
     "/july-24-cooperate-then-move-on/": {
-      "hash": "fd8f9759391d2e49",
+      "hash": "504efe3551eabb04",
       "lastmod": "2026-12-19"
     },
     "/july-25-spiritual-muscles/": {
-      "hash": "be3e483dc747fd32",
+      "hash": "7e16806a36ddaef4",
       "lastmod": "2026-12-19"
     },
     "/july-26-courage-to-change/": {
-      "hash": "5190914ae6f8b934",
+      "hash": "6f5164985d710f5d",
       "lastmod": "2026-12-19"
     },
     "/july-27-paying-my-own-emotional-rent/": {
-      "hash": "5296c3c118926b9b",
+      "hash": "f127944430181cda",
       "lastmod": "2026-12-19"
     },
     "/july-28-when-others-support-us/": {
-      "hash": "e0648f3bbb199ba6",
+      "hash": "2dd5e8606cc2db49",
       "lastmod": "2026-12-19"
     },
     "/july-29-not-adopting-others-moods/": {
-      "hash": "f24014257bfb6d30",
+      "hash": "ca56ed9595a3473d",
       "lastmod": "2026-12-19"
     },
     "/july-30-the-first-word/": {
-      "hash": "cc1a057dddcb555a",
+      "hash": "82ac8a0ab6871031",
       "lastmod": "2026-12-19"
     },
     "/july-31-cross-checks-and-balance/": {
-      "hash": "f7a6eff8d572df3d",
+      "hash": "3016c630664ff4e8",
       "lastmod": "2026-12-19"
     },
     "/august-1-from-indictment-to-invitation/": {
-      "hash": "29fd4d2603251afc",
+      "hash": "69672d428d40d148",
       "lastmod": "2026-12-19"
     },
     "/august-2-the-fresh-starting-point/": {
-      "hash": "cd46d4cfae8fd61c",
+      "hash": "81a5ac0fbcbe40ef",
       "lastmod": "2026-12-19"
     },
     "/august-3-already-have-a-list/": {
-      "hash": "bf1efcafbd2afc5a",
+      "hash": "3560cd87b5143910",
       "lastmod": "2026-12-19"
     },
     "/august-4-best-served-by-forgiving/": {
-      "hash": "aa236e38f6eba8db",
+      "hash": "fe3b85cecbb23f90",
       "lastmod": "2026-12-19"
     },
     "/august-5-the-endless-list/": {
-      "hash": "bc213726848a3e91",
+      "hash": "724dec82f45389a0",
       "lastmod": "2026-12-19"
     },
     "/august-6-the-second-part/": {
-      "hash": "bd9bccb7f65106aa",
+      "hash": "61b1facbd56286d7",
       "lastmod": "2026-12-19"
     },
     "/august-7-take-action-and-try/": {
-      "hash": "e225492e499785c3",
+      "hash": "3cb7a65e3bea71aa",
       "lastmod": "2026-12-19"
     },
     "/august-8-how-do-we-acquire-willingness/": {
-      "hash": "5a9a5320e33d6468",
+      "hash": "7274361d51a0d768",
       "lastmod": "2026-12-19"
     },
     "/august-9-let-go-and-let-god/": {
-      "hash": "1a3522a82a149cc5",
+      "hash": "303a803b6b8f455b",
       "lastmod": "2026-12-19"
     },
     "/august-10-without-dumping-the-garbage/": {
-      "hash": "b96df8560aeb82bd",
+      "hash": "d814242d8e2954e5",
       "lastmod": "2026-12-19"
     },
     "/august-11-dumping-the-garbage/": {
-      "hash": "40a100875d02153b",
+      "hash": "7b6de2f56d817fd1",
       "lastmod": "2026-12-19"
     },
     "/august-12-building-belief/": {
-      "hash": "ab60653a7f2b6500",
+      "hash": "9b68afb35bb220f3",
       "lastmod": "2026-12-19"
     },
     "/august-13-the-yes-category/": {
-      "hash": "789b8d32ca7bf3e9",
+      "hash": "154ec263769129be",
       "lastmod": "2026-12-19"
     },
     "/august-14-only-i-can-unlock/": {
-      "hash": "53ace6c003283143",
+      "hash": "8a1f3d8b0ed27d43",
       "lastmod": "2026-12-19"
     },
     "/august-15-help-to-move-on/": {
-      "hash": "a82aad0b99e68c77",
+      "hash": "ad9a638b99f67efc",
       "lastmod": "2026-12-19"
     },
     "/august-16-justified-but-harmful/": {
-      "hash": "8674baf2cb0f425a",
+      "hash": "d732c43ba1721012",
       "lastmod": "2026-12-19"
     },
     "/august-17-expecting-too-much/": {
-      "hash": "d6b068bc7afffba9",
+      "hash": "807e5a57875b8826",
       "lastmod": "2026-12-19"
     },
     "/august-18-not-their-inventory/": {
-      "hash": "004e07978cc305f1",
+      "hash": "ccb1d108b3abc026",
       "lastmod": "2026-12-19"
     },
     "/august-19-taking-responsibility-gradually/": {
-      "hash": "772a53f1c4ee0825",
+      "hash": "df8a483a8ec9927b",
       "lastmod": "2026-12-19"
     },
     "/august-20-equal-height-steps/": {
-      "hash": "e8797ecb4e424e71",
+      "hash": "d99cc0b72c7b0dc7",
       "lastmod": "2026-12-19"
     },
     "/august-21-look-before-you-leap/": {
-      "hash": "dc5d0135f9ab92a6",
+      "hash": "fa1610bfab899c95",
       "lastmod": "2026-12-19"
     },
     "/august-22-think-instead-of-leap/": {
-      "hash": "467e923216204811",
+      "hash": "d3a8cfc4cf0f5a67",
       "lastmod": "2026-12-19"
     },
     "/august-23-freedom-to-acknowledge/": {
-      "hash": "669ef9e1401852a8",
+      "hash": "e0b018ec475b8635",
       "lastmod": "2026-12-19"
     },
     "/august-24-i-had-harmed-myself/": {
-      "hash": "fd0cbc39c9749668",
+      "hash": "71faa55fcf5f4f89",
       "lastmod": "2026-12-19"
     },
     "/august-25-god-on-the-list/": {
-      "hash": "92511df06b5ae599",
+      "hash": "9a78bbb92b423973",
       "lastmod": "2026-12-19"
     },
     "/august-26-i-will-reap-benefits/": {
-      "hash": "dcb16202cb8296f5",
+      "hash": "57e37b7ebfedbd73",
       "lastmod": "2026-12-19"
     },
     "/august-27-the-intimacy-of-being-peers/": {
-      "hash": "1a855cfcb9916768",
+      "hash": "035315ca8bf9d869",
       "lastmod": "2026-12-19"
     },
     "/august-28-many-forms/": {
-      "hash": "2d6917154387308f",
+      "hash": "93c646a36bbd079f",
       "lastmod": "2026-12-19"
     },
     "/august-29-nonprofessional-strength/": {
-      "hash": "78dea3cecb6bfdc7",
+      "hash": "638b4e2a60270519",
       "lastmod": "2026-12-19"
     },
     "/august-30-growth-requires-delegation/": {
-      "hash": "5bf2bd59ce2ee506",
+      "hash": "f4d000ff0c6a5d2a",
       "lastmod": "2026-12-19"
     },
     "/august-31-choose-and-allow/": {
-      "hash": "247d784027f73c62",
+      "hash": "48abc734af0b2d2e",
       "lastmod": "2026-12-19"
     },
     "/september-1-the-terror-of-action/": {
-      "hash": "5e6a8a6d8429ce44",
+      "hash": "164b7f1ae01da23b",
       "lastmod": "2026-12-19"
     },
     "/september-2-character-through-thoroughness/": {
-      "hash": "7ac3dd874ffbda81",
+      "hash": "9f981e5ed69939f3",
       "lastmod": "2026-12-19"
     },
     "/september-3-mitigating-not-undoing/": {
-      "hash": "ff01680bb20b105e",
+      "hash": "86474704a601c63d",
       "lastmod": "2026-12-19"
     },
     "/september-4-one-at-a-time/": {
-      "hash": "0986c57340c422e0",
+      "hash": "77a07a95d233049e",
       "lastmod": "2026-12-19"
     },
     "/september-5-simple-plans/": {
-      "hash": "b056a7bdc4aeb77b",
+      "hash": "295dfe08b1cab0b2",
       "lastmod": "2026-12-19"
     },
     "/september-6-more-than-sorry/": {
-      "hash": "368ea6c7dc97a4b1",
+      "hash": "bd786d36b1ec0a0b",
       "lastmod": "2026-12-19"
     },
     "/september-7-the-sound-of-changed-behavior/": {
-      "hash": "70a478897e5e2211",
+      "hash": "5a9116668fa12f16",
       "lastmod": "2026-12-19"
     },
     "/september-8-letting-go-of-the-result/": {
-      "hash": "806b064b9a03e860",
+      "hash": "2dada258c3bf40f9",
       "lastmod": "2026-12-19"
     },
     "/september-9-immediate-attention/": {
-      "hash": "422c70196de01044",
+      "hash": "5f1327d99ba933fd",
       "lastmod": "2026-12-19"
     },
     "/september-10-the-lie-of-habitual-apologies/": {
-      "hash": "f06305c322990e21",
+      "hash": "94f44fee8578aa13",
       "lastmod": "2026-12-19"
     },
     "/september-11-the-trap-of-self-spared-discomfort/": {
-      "hash": "796654ac565f5b3b",
+      "hash": "08a1048eacf3cfe2",
       "lastmod": "2026-12-19"
     },
     "/september-12-praying-for-guidance-not-a-script/": {
-      "hash": "fbd94f60eb8b8aac",
+      "hash": "8a1ca7a0cabbf5b0",
       "lastmod": "2026-12-19"
     },
     "/september-13-courteous-accepting-respectful/": {
-      "hash": "85626608625e28ed",
+      "hash": "f671eb13d8d20342",
       "lastmod": "2026-12-19"
     },
     "/september-14-the-softening-of-resentment/": {
-      "hash": "8d06eb996c770075",
+      "hash": "a2d95577e4d608e2",
       "lastmod": "2026-12-19"
     },
     "/september-15-amends-to-those-closest/": {
-      "hash": "eca14160cdfe8f7a",
+      "hash": "13fdc72a25d96d7c",
       "lastmod": "2026-12-19"
     },
     "/september-16-loving-in-the-present/": {
-      "hash": "c75b6df9673a28ba",
+      "hash": "02614d5810e0ff1c",
       "lastmod": "2026-12-19"
     },
     "/september-17-fitting-the-amends/": {
-      "hash": "e57286e34cf01f07",
+      "hash": "ffd34ddf565a77e8",
       "lastmod": "2026-12-19"
     },
     "/september-18-courtesy-as-amends/": {
-      "hash": "953397315ce7079d",
+      "hash": "f669dac062af302d",
       "lastmod": "2026-12-19"
     },
     "/september-19-free-to-continue-the-journey/": {
-      "hash": "2c7e73b343ba1df3",
+      "hash": "a39bab94e5a7f650",
       "lastmod": "2026-12-19"
     },
     "/september-20-kindness-as-amends/": {
-      "hash": "3775f1c4b9b3443f",
+      "hash": "d5bcf88bca50f52c",
       "lastmod": "2026-12-19"
     },
     "/september-21-the-illusion-of-control-in-service/": {
-      "hash": "7d1863f6b582d840",
+      "hash": "43b5231b72abb506",
       "lastmod": "2026-12-19"
     },
     "/september-22-control-disguised-as-love/": {
-      "hash": "27028d0915b471cd",
+      "hash": "9fd0862309b82d77",
       "lastmod": "2026-12-19"
     },
     "/september-23-balancing-responsibility/": {
-      "hash": "fda259a97fe96d67",
+      "hash": "73bca86c6bbddb07",
       "lastmod": "2026-12-19"
     },
     "/september-24-the-necessity-of-good-leadership/": {
-      "hash": "3b1e6d8fbd7913d5",
+      "hash": "6643c2758ff1aeca",
       "lastmod": "2026-12-19"
     },
     "/september-25-improving-the-fellowship/": {
-      "hash": "6bd89ee7a37ac2c6",
+      "hash": "d41a2822be42816e",
       "lastmod": "2026-12-19"
     },
     "/september-26-amends-for-damage-to-self/": {
-      "hash": "1267224e4dec81bd",
+      "hash": "586070880248ac9a",
       "lastmod": "2026-12-19"
     },
     "/september-27-the-many-forms-of-amends/": {
-      "hash": "5dc6270f091f1849",
+      "hash": "651d0c155225555f",
       "lastmod": "2026-12-19"
     },
     "/september-28-acceptance-in-gods-time/": {
-      "hash": "a771b5170cd7707e",
+      "hash": "53dc983c01603e5d",
       "lastmod": "2026-12-19"
     },
     "/september-29-the-purpose-of-cleansing/": {
-      "hash": "f4f0e360ea09aca1",
+      "hash": "ce3b8d5369379da9",
       "lastmod": "2026-12-19"
     },
     "/september-30-the-hardest-amends/": {
-      "hash": "103013c658de4d7d",
+      "hash": "7df5391e313d03f2",
       "lastmod": "2026-12-19"
     },
     "/october-1-the-maintenance-phase/": {
-      "hash": "9f8a0a10e146969b",
+      "hash": "9e8b43a9fb001dfb",
       "lastmod": "2026-12-19"
     },
     "/october-2-daily-serenity-continued-growth/": {
-      "hash": "3f4dbbb1279e7991",
+      "hash": "f1e01b329b6d215e",
       "lastmod": "2026-12-19"
     },
     "/october-3-effort-vs-perfection/": {
-      "hash": "34e9572fbf8cd37b",
+      "hash": "126c900d077c0cf9",
       "lastmod": "2026-12-19"
     },
     "/october-4-keeping-the-slate-clean/": {
-      "hash": "1a4d8ce64b4ba6c8",
+      "hash": "28d50304de2ed8ea",
       "lastmod": "2026-12-19"
     },
     "/october-5-imperfection-and-recovery/": {
-      "hash": "5c41f9449ce2398d",
+      "hash": "b5ba15a51215df14",
       "lastmod": "2026-12-19"
     },
     "/october-6-the-tool-box-of-growth/": {
-      "hash": "d06c3c895af95d38",
+      "hash": "c7c4a04eaf872793",
       "lastmod": "2026-12-19"
     },
     "/october-7-the-emergency-brake/": {
-      "hash": "ca9fe00f0934ab36",
+      "hash": "2aed7066f4594efd",
       "lastmod": "2026-12-19"
     },
     "/october-8-the-immediate-stop/": {
-      "hash": "0496a895d31058d3",
+      "hash": "2ea5cc1c3372392f",
       "lastmod": "2026-12-19"
     },
     "/october-9-adept-at-correction/": {
-      "hash": "fe35b75dc41d461f",
+      "hash": "e49874dc2d09c79b",
       "lastmod": "2026-12-19"
     },
     "/october-10-a-clear-conscience/": {
-      "hash": "c247cf35ca27bb97",
+      "hash": "4c5abe97f53d9370",
       "lastmod": "2026-12-19"
     },
     "/october-11-the-balance-of-the-positive/": {
-      "hash": "25be2e0b89476ac2",
+      "hash": "9b953fe28805db75",
       "lastmod": "2026-12-19"
     },
     "/october-12-humble-and-accepting/": {
-      "hash": "1d9b1e7fb8e3a0d6",
+      "hash": "ae28a8ff31cbb285",
       "lastmod": "2026-12-19"
     },
     "/october-13-the-spiritual-expansion-of-forgiveness/": {
-      "hash": "ae8afe43022ad0f3",
+      "hash": "42661ebc6f18dbcc",
       "lastmod": "2026-12-19"
     },
     "/october-14-the-relief-of-not-being-right/": {
-      "hash": "81a0e7e53d387326",
+      "hash": "30b769827dd071aa",
       "lastmod": "2026-12-19"
     },
     "/october-15-allowing-consequences/": {
-      "hash": "a6106712db376789",
+      "hash": "bde9a4a15bb8b39c",
       "lastmod": "2026-12-19"
     },
     "/october-16-comfort-in-self/": {
-      "hash": "e7a63bdf187ef2db",
+      "hash": "c5c662ed8b17319a",
       "lastmod": "2026-12-19"
     },
     "/october-17-avoiding-the-pain-of-shortcomings/": {
-      "hash": "04884c56f8a529d9",
+      "hash": "54407e8c971c7823",
       "lastmod": "2026-12-19"
     },
     "/october-18-serenity-is-not-the-end-goal/": {
-      "hash": "a2be81e2ab83607f",
+      "hash": "37ce55b2eb307968",
       "lastmod": "2026-12-19"
     },
     "/october-19-fewer-and-farther-between/": {
-      "hash": "530fb19be2cc6723",
+      "hash": "0db8e180699e1411",
       "lastmod": "2026-12-19"
     },
     "/october-20-daily-health-maintenance/": {
-      "hash": "2be7726a6ab55ba4",
+      "hash": "b0e40a4acedae9c1",
       "lastmod": "2026-12-19"
     },
     "/october-21-the-end-of-justification/": {
-      "hash": "ce00baf848be91dc",
+      "hash": "f24e5522337d57f6",
       "lastmod": "2026-12-19"
     },
     "/october-22-saved-from-resentment/": {
-      "hash": "4b3b7fbdf4003398",
+      "hash": "324015d686bb5617",
       "lastmod": "2026-12-19"
     },
     "/october-23-the-foundation-of-experience/": {
-      "hash": "56989a884d68532a",
+      "hash": "d1c30bbe5cd1bee0",
       "lastmod": "2026-12-19"
     },
     "/october-24-powerlessness-over-others/": {
-      "hash": "c1988ce6beabca25",
+      "hash": "4090044617370425",
       "lastmod": "2026-12-19"
     },
     "/october-25-higher-powers-care/": {
-      "hash": "e5c509024a24af9e",
+      "hash": "f608ee348df40430",
       "lastmod": "2026-12-19"
     },
     "/october-26-the-growth-cycle/": {
-      "hash": "4c69cd442bc58efb",
+      "hash": "1e3fe43d9e243e34",
       "lastmod": "2026-12-19"
     },
     "/october-27-declining-every-invitation-to-argue/": {
-      "hash": "618a16e389967b55",
+      "hash": "347841b206a64f38",
       "lastmod": "2026-12-19"
     },
     "/october-28-unity-through-focus/": {
-      "hash": "bb341c08adbbbdb1",
+      "hash": "da502e9bec3443a3",
       "lastmod": "2026-12-19"
     },
     "/october-29-maintaining-group-focus/": {
-      "hash": "79934386156d9596",
+      "hash": "a61dda3627257774",
       "lastmod": "2026-12-19"
     },
     "/october-30-the-authority-to-crash/": {
-      "hash": "8830e78ccdfa20db",
+      "hash": "0a369359e755fa19",
       "lastmod": "2026-12-19"
     },
     "/october-31-afraid-i-did-it-wrong/": {
-      "hash": "395c25618434f787",
+      "hash": "87d1cc9248c2e62b",
       "lastmod": "2026-12-19"
     },
     "/november-1-the-evolution-of-trust/": {
-      "hash": "3e081a1a17c01e2e",
+      "hash": "ffa98144ef471de8",
       "lastmod": "2026-12-19"
     },
     "/november-2-two-way-communication/": {
-      "hash": "d8d11f1305c8deaa",
+      "hash": "05a3190110d44fd6",
       "lastmod": "2026-12-19"
     },
     "/november-3-keeping-it-simple/": {
-      "hash": "d0bcad4583a7515d",
+      "hash": "367ebc6f44035583",
       "lastmod": "2026-12-19"
     },
     "/november-4-active-waiting/": {
-      "hash": "5742168a6ba141cf",
+      "hash": "50c785a944217cff",
       "lastmod": "2026-12-19"
     },
     "/november-5-the-busyness-defense/": {
-      "hash": "06435517132e6134",
+      "hash": "c62638ae3cd29530",
       "lastmod": "2026-12-19"
     },
     "/november-6-redefining-meditation/": {
-      "hash": "d6d43b50bd596eb8",
+      "hash": "083668b3362840a8",
       "lastmod": "2026-12-19"
     },
     "/november-7-detaching-from-thoughts/": {
-      "hash": "d778a012c3cfa5ab",
+      "hash": "f3d6d9a21c53f6e3",
       "lastmod": "2026-12-19"
     },
     "/november-8-listening-is-action/": {
-      "hash": "397eab51befa2631",
+      "hash": "9319e583aa0090c8",
       "lastmod": "2026-12-19"
     },
     "/november-9-spiritual-dry-spells/": {
-      "hash": "509ea26725f8451c",
+      "hash": "71e4f5adc1c4f370",
       "lastmod": "2026-12-19"
     },
     "/november-10-the-terror-of-surrender/": {
-      "hash": "8e068ed8eee92f65",
+      "hash": "396e80cf24e7349f",
       "lastmod": "2026-12-19"
     },
     "/november-11-doormat-or-disciple/": {
-      "hash": "cfd3346ee432f4ce",
+      "hash": "d7dc5ba2db02788e",
       "lastmod": "2026-12-19"
     },
     "/november-12-the-mask-of-ego/": {
-      "hash": "046ffd807980a551",
+      "hash": "4165b6e9dd072a57",
       "lastmod": "2026-12-19"
     },
     "/november-13-paralysis-by-analysis/": {
-      "hash": "4ac778c601cdd498",
+      "hash": "7e81b0d73b4c1a74",
       "lastmod": "2026-12-19"
     },
     "/november-14-the-power-inside/": {
-      "hash": "cf7af35e21524ca3",
+      "hash": "5688a316f495864c",
       "lastmod": "2026-12-19"
     },
     "/november-15-backseat-driving/": {
-      "hash": "23627adbb070e719",
+      "hash": "68259bb307ec5aa8",
       "lastmod": "2026-12-19"
     },
     "/november-16-attraction-not-promotion/": {
-      "hash": "b4703c0da7976eb9",
+      "hash": "e845bcad1d78b3dd",
       "lastmod": "2026-12-19"
     },
     "/november-17-the-safety-of-anonymity/": {
-      "hash": "de9b79c26566344b",
+      "hash": "f2740c2643606c75",
       "lastmod": "2026-12-19"
     },
     "/november-18-reluctant-leadership/": {
-      "hash": "5f66d248aba8f635",
+      "hash": "3e82a6e8806335b6",
       "lastmod": "2026-12-19"
     },
     "/november-19-reclaiming-prayer/": {
-      "hash": "4def9442156d3cfb",
+      "hash": "247651931e41633b",
       "lastmod": "2026-12-19"
     },
     "/november-20-learning-by-osmosis/": {
-      "hash": "7a8d96857efff92a",
+      "hash": "b8728bf73d4183aa",
       "lastmod": "2026-12-19"
     },
     "/november-21-the-all-or-nothing-trap/": {
-      "hash": "053c11a93571af62",
+      "hash": "45968f01a1cc13a9",
       "lastmod": "2026-12-19"
     },
     "/november-22-spiritualizing-the-mundane/": {
-      "hash": "fc98c1eda82743bc",
+      "hash": "fce5c4b9207a43c2",
       "lastmod": "2026-12-19"
     },
     "/november-23-gentle-returns/": {
-      "hash": "b9893e55b64124cc",
+      "hash": "1aa9664eb677435d",
       "lastmod": "2026-12-19"
     },
     "/november-24-opening-the-heart/": {
-      "hash": "079223e226bb3b41",
+      "hash": "70c9edbada8b23de",
       "lastmod": "2026-12-19"
     },
     "/november-25-the-spiritual-yo-yo/": {
-      "hash": "b187e400c07a74e3",
+      "hash": "f4b8dc9f8fc8acf3",
       "lastmod": "2026-12-19"
     },
     "/november-26-god-is-patient/": {
-      "hash": "0faa299c6262c756",
+      "hash": "f8b19f10fc18ac54",
       "lastmod": "2026-12-19"
     },
     "/november-27-praying-for-desire/": {
-      "hash": "4b81f9d7e592613a",
+      "hash": "6a38a50807b8fe70",
       "lastmod": "2026-12-19"
     },
     "/november-28-measuring-success/": {
-      "hash": "e11e6ead89cb7820",
+      "hash": "5640bee6f006cbfd",
       "lastmod": "2026-12-19"
     },
     "/november-29-the-gifts-of-step-eleven/": {
-      "hash": "e7f262f1de1ba6b9",
+      "hash": "9e12f64103cc81b1",
       "lastmod": "2026-12-19"
     },
     "/november-30-equality-in-need/": {
-      "hash": "f8f96565638d4f42",
+      "hash": "a7aef588ba928fd6",
       "lastmod": "2026-12-19"
     },
     "/december-1-the-program-summed-up/": {
-      "hash": "68543548cf9a4faf",
+      "hash": "f37551470a730916",
       "lastmod": "2026-12-19"
     },
     "/december-2-the-crash-that-woke-me/": {
-      "hash": "fc8e271bc4c4144d",
+      "hash": "0cefeeff25673b6a",
       "lastmod": "2026-12-19"
     },
     "/december-3-keeping-by-giving/": {
-      "hash": "c4c5a1cca87ca970",
+      "hash": "32e1a3d080bd6e1b",
       "lastmod": "2026-12-19"
     },
     "/december-4-the-flower-opening/": {
-      "hash": "c50a3089ec995381",
+      "hash": "4848c4574dd42407",
       "lastmod": "2026-12-19"
     },
     "/december-5-what-i-almost-missed/": {
-      "hash": "d4cfba56afff93fb",
+      "hash": "31d53a8ecea333af",
       "lastmod": "2026-12-19"
     },
     "/december-6-from-obsession-to-peace/": {
-      "hash": "36513a8afc4796c5",
+      "hash": "94c802350df49c20",
       "lastmod": "2026-12-19"
     },
     "/december-7-the-satisfaction-of-sharing/": {
-      "hash": "ae17df16a56b00c8",
+      "hash": "1047411465d2d3a9",
       "lastmod": "2026-12-19"
     },
     "/december-8-supporting-my-own-recovery/": {
-      "hash": "805a21253cbd9f6c",
+      "hash": "a19f6b85e0637fa9",
       "lastmod": "2026-12-19"
     },
     "/december-9-challenged-to-continue/": {
-      "hash": "1bd5c456ba7acebc",
+      "hash": "9874b07f08588e17",
       "lastmod": "2026-12-19"
     },
     "/december-10-the-balance-of-service/": {
-      "hash": "cf86aef292002a9f",
+      "hash": "d7e3a52ef435af88",
       "lastmod": "2026-12-19"
     },
     "/december-11-share-and-let-go/": {
-      "hash": "1e01e65fd2e2f4fb",
+      "hash": "1b36d5d4900ff41c",
       "lastmod": "2026-12-19"
     },
     "/december-12-being-the-message/": {
-      "hash": "e00742f62a6e7931",
+      "hash": "2b2b4e6a4b937325",
       "lastmod": "2026-12-19"
     },
     "/december-13-beyond-the-meetings/": {
-      "hash": "1c673dbed70bb220",
+      "hash": "c40bb8d9998856cc",
       "lastmod": "2026-12-19"
     },
     "/december-14-life-still-happens/": {
-      "hash": "2ac15081ef1ede77",
+      "hash": "f614dc97509b9f0b",
       "lastmod": "2026-12-19"
     },
     "/december-15-a-way-of-life-like-no-other/": {
-      "hash": "7480e0dac21f96d5",
+      "hash": "9be90d2cf21beb3f",
       "lastmod": "2026-12-19"
     },
     "/december-16-becoming-aware/": {
-      "hash": "2f628ae854ea3142",
+      "hash": "7d310684d9c23513",
       "lastmod": "2026-12-19"
     },
     "/december-17-learning-to-trust/": {
-      "hash": "70565e7fd0d793cf",
+      "hash": "4aba75b42991875c",
       "lastmod": "2026-12-19"
     },
     "/december-18-the-order-of-love/": {
-      "hash": "7f2f88a6e94cddb2",
+      "hash": "53deb0157ae7f9a2",
       "lastmod": "2026-12-19"
     },
     "/december-19-the-question-that-changed-everything/": {
-      "hash": "5017fa21ac4a6ff9",
+      "hash": "b4691a34c67fe8e9",
       "lastmod": "2026-12-19"
     },
     "/december-20-the-miracle-of-letting-go/": {
-      "hash": "1cb304f53aeaab88",
+      "hash": "cb139fca60bbdef8",
       "lastmod": "2026-12-19"
     },
     "/december-21-the-trap-of-hyped-up/": {
-      "hash": "9425319061d75818",
+      "hash": "738d559c51c7929b",
       "lastmod": "2026-12-19"
     },
     "/december-22-the-door-to-miracles/": {
-      "hash": "c932cc6271c74462",
+      "hash": "94177166816fcdad",
       "lastmod": "2026-12-19"
     },
     "/december-23-studying-my-reactions/": {
-      "hash": "22a622f5882eac65",
+      "hash": "b72e2cca191b3baf",
       "lastmod": "2026-12-19"
     },
     "/december-24-their-truth-my-truth/": {
-      "hash": "53d64aec6d22df41",
+      "hash": "1a5d8459e79d4b64",
       "lastmod": "2026-12-19"
     },
     "/december-25-the-joy-of-giving/": {
-      "hash": "cc8d15a0ff663e5c",
+      "hash": "bfe5973504436890",
       "lastmod": "2026-12-19"
     },
     "/december-26-the-spiritual-foundation/": {
-      "hash": "37e85f6601092637",
+      "hash": "1927b28d4b3c165f",
       "lastmod": "2026-12-19"
     },
     "/december-27-a-thousand-small-fears/": {
-      "hash": "057674df8ed5360a",
+      "hash": "23d550686edea234",
       "lastmod": "2026-12-19"
     },
     "/december-28-principles-above-personalities/": {
-      "hash": "833bb2eae17e062e",
+      "hash": "cf611c9d76b08a7f",
       "lastmod": "2026-12-19"
     },
     "/december-29-the-spirit-of-the-traditions/": {
-      "hash": "2f5804abc070561f",
+      "hash": "1f84d47eb64e82db",
       "lastmod": "2026-12-19"
     },
     "/december-30-the-rush-to-certainty/": {
-      "hash": "2fb4b1b7f1144ab9",
+      "hash": "33e8382b4c668acf",
       "lastmod": "2026-12-19"
     },
     "/december-31-the-weight-of-yes/": {
-      "hash": "218d2f173ebc0a45",
+      "hash": "e4db5f03f2159501",
       "lastmod": "2026-12-19"
     },
     "/essentials/": {
-      "hash": "f343f985a822ac74",
+      "hash": "a239e140c1f2c0dd",
       "lastmod": "2026-12-19"
     },
     "/topics/focus-on-yourself/": {
-      "hash": "4a9c89cddcf8b92c",
+      "hash": "156116a7bbb82c9d",
       "lastmod": "2026-12-19"
     },
     "/topics/one-day-at-a-time/": {
-      "hash": "fae490cb688dfa70",
+      "hash": "eb311c9f0b16a02f",
       "lastmod": "2026-12-19"
     },
     "/topics/higher-power/": {
-      "hash": "642793ebe3cd5016",
+      "hash": "1f0f1151f0d05793",
       "lastmod": "2026-12-19"
     },
     "/topics/the-disease/": {
-      "hash": "4269a75b68bf7d18",
+      "hash": "aeb01922dddf0104",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-1-honesty/": {
-      "hash": "6db97b0f519fadcc",
+      "hash": "a6f21c5f8bdbe9c9",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-2-hope/": {
-      "hash": "e0b6f66675c1cb2b",
+      "hash": "3bf973e97bed06e7",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-3-faith/": {
-      "hash": "93668a5f6541aa94",
+      "hash": "e106f2267f0a13aa",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-4-courage/": {
-      "hash": "47515a044c4dcc5f",
+      "hash": "2822c9fb945f115c",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-5-integrity/": {
-      "hash": "9fc992a2f4a7dc6a",
+      "hash": "a432ea0706bd9d50",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-6-willingness/": {
-      "hash": "ae9c609ff99207f9",
+      "hash": "cd2907d05b330f2a",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-7-humility/": {
-      "hash": "b6f0681d41419d5d",
+      "hash": "06cf5c426d3d4c88",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-8-responsibility/": {
-      "hash": "41992f938eb248bb",
+      "hash": "7c1d256188535398",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-9-repair/": {
-      "hash": "2654b5568f47931c",
+      "hash": "3df5b4e384b998f8",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-10-growth/": {
-      "hash": "b8d5ce584075f40f",
+      "hash": "8f12a99a0efcdc33",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-11-connection/": {
-      "hash": "fc47c52e882e1204",
+      "hash": "e21395e9c7776f5a",
       "lastmod": "2026-12-19"
     },
     "/steps/al-anon-step-12-service/": {
-      "hash": "13da6a542d72814a",
+      "hash": "15a79dc95505c262",
       "lastmod": "2026-12-19"
     },
     "/traditions/": {
-      "hash": "270d58e4a47ebbad",
+      "hash": "541be4bfdb2a7a64",
       "lastmod": "2026-12-19"
     },
     "/concepts/": {
-      "hash": "838bcb4f45b5dec8",
+      "hash": "06164cec031873bb",
       "lastmod": "2026-12-19"
     },
     "/months/january/": {
-      "hash": "e975ef24079cd495",
+      "hash": "5629cb3d52b0dc9a",
       "lastmod": "2026-12-19"
     },
     "/months/february/": {
-      "hash": "24abe7f24dcc2835",
+      "hash": "59a1dd3ccc5cce31",
       "lastmod": "2026-12-19"
     },
     "/months/march/": {
-      "hash": "4915edf3e1f15be3",
+      "hash": "74c223bd5e45098b",
       "lastmod": "2026-12-19"
     },
     "/months/april/": {
-      "hash": "2de697ef3425fabf",
+      "hash": "6a250d64d195f7a0",
       "lastmod": "2026-12-19"
     },
     "/months/may/": {
-      "hash": "737d9e54d16a97a7",
+      "hash": "a0a44bffd96c4f8c",
       "lastmod": "2026-12-19"
     },
     "/months/june/": {
-      "hash": "ad3f3cb01ab10969",
+      "hash": "10d6fe7ae68edd88",
       "lastmod": "2026-12-19"
     },
     "/months/july/": {
-      "hash": "b48c32760c3a6e73",
+      "hash": "70ee8071dc59be8c",
       "lastmod": "2026-12-19"
     },
     "/months/august/": {
-      "hash": "48d003a88fcfb4b7",
+      "hash": "4ed013c393a6bbf4",
       "lastmod": "2026-12-19"
     },
     "/months/september/": {
-      "hash": "26e85da4fa6e4160",
+      "hash": "260749907582bb2a",
       "lastmod": "2026-12-19"
     },
     "/months/october/": {
-      "hash": "d734c352b3aef23c",
+      "hash": "4c31fe7e018ef237",
       "lastmod": "2026-12-19"
     },
     "/months/november/": {
-      "hash": "3a093e63db685b43",
+      "hash": "515b5e555e9d7bd9",
       "lastmod": "2026-12-19"
     },
     "/months/december/": {
-      "hash": "8831aa04a0ee6a20",
+      "hash": "7ee35870043d059d",
       "lastmod": "2026-12-19"
     },
     "/about-project/": {
-      "hash": "babe0608dff54d57",
+      "hash": "e404dfc7635b95bc",
       "lastmod": "2026-12-19"
     },
     "/privacy/": {
-      "hash": "b2c422daa4f2857f",
+      "hash": "8e2f50d80f627fc8",
       "lastmod": "2026-12-19"
     },
     "/support/": {
-      "hash": "84703d676731d5dc",
+      "hash": "d786f53d3bb97f74",
       "lastmod": "2026-12-19"
     },
     "/terms/": {
-      "hash": "6e5555ee105aa8f9",
+      "hash": "70e0890fca9264b6",
       "lastmod": "2026-12-19"
     }
   }
