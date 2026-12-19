@@ -23,5 +23,3 @@ This also takes apart some painful fantasies: “If I were thinner, nicer, stric
 Calling alcoholism a disease doesn’t excuse abuse, neglect, or harm. It helps us respond more clearly. Instead of asking, “Why are they doing this to me?” we can ask, “Given that this disease is active, what do I need to do to keep myself and others as safe as possible?” That might mean setting firmer boundaries, seeking outside help, or admitting that love alone isn’t enough.
 
 Over time, this view can ease some of the useless blame, toward the alcoholic and toward ourselves. We can still feel angry and sad; those feelings make sense. But we’re less likely to take every relapse as a direct rejection or every broken promise as proof that we don’t matter. We start to see the illness for what it is, and to see ourselves as people who deserve sanity and support, whether or not the drinker is in recovery.
-
-How did learning about alcoholism as a family disease change the way you see the drinker—and the way you see yourself?
