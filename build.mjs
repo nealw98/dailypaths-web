@@ -37,12 +37,9 @@ import { renderReadingPage } from './templates/reading.mjs';
 import { renderTopicsIndexPage, renderTopicPage, TOPICS } from './templates/topics.mjs';
 import { TOPIC_PULL_QUOTES, TOPIC_TOOLS, TOPIC_THEME_TAGS, THEME_TO_TOPIC } from './helpers/theme-data.mjs';
 import { reflectionHeroImage } from './helpers/reflection-images.mjs';
-import { renderPrivacyPage } from './templates/privacy.mjs';
-import { renderSupportPage } from './templates/support.mjs';
 import { renderSubmitPage } from './templates/submit.mjs';
-import { renderTermsPage } from './templates/terms.mjs';
 import { renderEmailManagePage } from './templates/email-manage.mjs';
-import { renderAboutProjectPage } from './templates/about-project.mjs';
+import { renderPage } from './helpers/page-files.mjs';
 import { renderStepPage, STEPS, STEP_TOOLS, STEP_HOOKS, STEP_TAGLINES, PULL_QUOTES } from './templates/steps.mjs';
 import { renderMonthArchivePage } from './templates/month-archive.mjs';
 import { renderCollectionPage } from './templates/collections.mjs';
@@ -359,16 +356,16 @@ for (const topic of TOPICS) {
 
 // Static content pages
 console.log('Generating static pages...');
-writePage(join(outDir, 'privacy', 'index.html'), renderPrivacyPage());
-writePage(join(outDir, 'support', 'index.html'), renderSupportPage());
+writePage(join(outDir, 'privacy', 'index.html'), renderPage('privacy'));
+writePage(join(outDir, 'support', 'index.html'), renderPage('support'));
 mkdirSync(join(outDir, 'submit'), { recursive: true });
 writePage(join(outDir, 'submit', 'index.html'), renderSubmitPage());
-writePage(join(outDir, 'terms', 'index.html'), renderTermsPage());
+writePage(join(outDir, 'terms', 'index.html'), renderPage('terms'));
 writePage(join(outDir, 'email', 'confirm', 'index.html'), renderEmailManagePage('confirm'));
 writePage(join(outDir, 'email', 'unsubscribe', 'index.html'), renderEmailManagePage('unsubscribe'));
 // /start/ is retired into Finding Help; the button on the homepage already points there.
 writePage(join(outDir, 'start', 'index.html'), redirectHtml('/guides/finding-help/'));
-writePage(join(outDir, 'about-project', 'index.html'), renderAboutProjectPage());
+writePage(join(outDir, 'about-project', 'index.html'), renderPage('about-project'));
 // Admin page
 console.log('Generating admin page...');
 if (!IS_PREVIEW) writePage(join(outDir, 'admin', 'index.html'), renderAdminPage());

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 /**
  * Where each theme's page lives.
  *
@@ -19,6 +20,12 @@ export const MOVED_THEME_PAGES = {
   'letting-go': '/articles/letting-go/',
   honesty: '/articles/the-stories-we-tell-ourselves/',
   'self-worth': '/articles/who-am-i-behind-the-mask/',
+  // December 19, 2026: Neal retired the last topic pages; topics are guides now.
+  'higher-power': '/guides/trusting-a-higher-power/',
+  'one-day-at-a-time': '/articles/one-day-at-a-time/',
+  'the-disease': '/articles/understanding-the-disease/',
+  // Becoming an article (a draft in the editor). Until it is published, Detachment with Love.
+  'focus-on-yourself': existsSync(new URL('../content/articles/focus-on-yourself.md', import.meta.url)) ? '/articles/focus-on-yourself/' : '/guides/detachment-with-love/',
 };
 
 // Consolidated topics keep their links but no longer own a page or index card.

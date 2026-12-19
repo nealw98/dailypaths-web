@@ -306,3 +306,442 @@ collections:
     editor_components:
     - story
     - safety
+- name: pages
+  label: Site pages
+  label_singular: Page
+  files:
+  - name: about-project
+    label: About Daily Paths
+    file: content/pages/about-project.md
+    preview_path: about-project/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Line under the title (optional)
+      name: subtitle
+      widget: text
+      required: false
+    - label: Last updated (optional, for example October 2, 2026)
+      name: updated
+      widget: string
+      required: false
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: '" | Al-Anon Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Aim for 70 to 160 characters.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Text
+      name: body
+      widget: markdown
+      modes:
+      - rich_text
+      - raw
+      buttons:
+      - bold
+      - italic
+      - link
+      - heading-one
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      editor_components:
+      - faq
+      - app-buttons
+      hint: Each heading starts a new section. On the Privacy page, a big heading (Heading 1) is a part divider.
+  - name: support
+    label: Support
+    file: content/pages/support.md
+    preview_path: support/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Line under the title (optional)
+      name: subtitle
+      widget: text
+      required: false
+    - label: Last updated (optional, for example October 2, 2026)
+      name: updated
+      widget: string
+      required: false
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: '" | Al-Anon Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Aim for 70 to 160 characters.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Text
+      name: body
+      widget: markdown
+      modes:
+      - rich_text
+      - raw
+      buttons:
+      - bold
+      - italic
+      - link
+      - heading-one
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      editor_components:
+      - faq
+      - app-buttons
+      hint: Each heading starts a new section. On the Privacy page, a big heading (Heading 1) is a part divider.
+  - name: privacy
+    label: Privacy Policy
+    file: content/pages/privacy.md
+    preview_path: privacy/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Line under the title (optional)
+      name: subtitle
+      widget: text
+      required: false
+    - label: Last updated (optional, for example October 2, 2026)
+      name: updated
+      widget: string
+      required: false
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: '" | Al-Anon Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Aim for 70 to 160 characters.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Text
+      name: body
+      widget: markdown
+      modes:
+      - rich_text
+      - raw
+      buttons:
+      - bold
+      - italic
+      - link
+      - heading-one
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      editor_components:
+      - faq
+      - app-buttons
+      hint: Each heading starts a new section. On the Privacy page, a big heading (Heading 1) is a part divider.
+  - name: terms
+    label: Terms of Service
+    file: content/pages/terms.md
+    preview_path: terms/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Line under the title (optional)
+      name: subtitle
+      widget: text
+      required: false
+    - label: Last updated (optional, for example October 2, 2026)
+      name: updated
+      widget: string
+      required: false
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: '" | Al-Anon Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Aim for 70 to 160 characters.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Text
+      name: body
+      widget: markdown
+      modes:
+      - rich_text
+      - raw
+      buttons:
+      - bold
+      - italic
+      - link
+      - heading-one
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      editor_components:
+      - faq
+      - app-buttons
+      hint: Each heading starts a new section. On the Privacy page, a big heading (Heading 1) is a part divider.
+  - name: twelve-steps
+    label: The Twelve Steps guide
+    file: content/pages/twelve-steps.md
+    preview_path: guides/twelve-steps/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Line under the title
+      name: subtitle
+      widget: text
+      required: false
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: '" | Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Aim for 70 to 160 characters.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Introduction
+      name: body
+      widget: markdown
+      buttons: [bold, italic, link]
+    - label: The Steps, in order (the Step's own words and links are added automatically)
+      name: steps
+      widget: list
+      allow_add: false
+      allow_remove: false
+      allow_reorder: false
+      summary: '{{fields.title}}'
+      fields:
+      - label: 'Heading after "Step One:" and so on'
+        name: title
+        widget: string
+      - label: Core principle
+        name: principle
+        widget: string
+      - label: 'Key takeaways (each one written as "Short name: explanation")'
+        name: points
+        widget: list
+        field: {label: Takeaway, name: point, widget: text}
+  - name: essentials
+    label: Essentials (readings and prayers)
+    file: content/pages/essentials.md
+    preview_path: essentials/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Line under the title
+      name: subtitle
+      widget: text
+      required: false
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: '" | Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Aim for 70 to 160 characters.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Readings
+      name: readings
+      widget: list
+      summary: '{{fields.title}}'
+      fields: &ess
+      - label: Title
+        name: title
+        widget: string
+      - label: Link name (the part of the address after #, for example just-for-today; keep it once set)
+        name: id
+        widget: string
+        pattern: ['^[a-z0-9-]+$', 'Lower-case letters, numbers and dashes']
+      - label: Set as
+        name: layout
+        widget: select
+        options:
+        - {label: 'Paragraphs', value: paragraphs}
+        - {label: 'Verse (each line kept on its own line)', value: lines}
+        default: paragraphs
+      - label: Text (a blank line starts a new paragraph or stanza)
+        name: text
+        widget: text
+      - label: Source shown under it (optional, for example St. Francis of Assisi)
+        name: source
+        widget: string
+        required: false
+    - label: Prayers
+      name: prayers
+      widget: list
+      summary: '{{fields.title}}'
+      fields: *ess
+  - name: traditions
+    label: The Twelve Traditions page
+    file: content/pages/traditions.md
+    preview_path: traditions/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: 'Leave empty to use the title followed by Daily Reflections. " | Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Leave empty to say how many reflections there are.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Introduction
+      name: body
+      widget: markdown
+      buttons: [bold, italic, link]
+    - label: Wording of each one, in order (optional; leave a line empty to show only its reflections)
+      name: wording
+      widget: list
+      required: false
+      field: {label: Wording, name: text, widget: text, required: false}
+  - name: concepts
+    label: The Twelve Concepts page
+    file: content/pages/concepts.md
+    preview_path: concepts/
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+    - label: Google title (optional; if different from the page title)
+      name: seo_title
+      widget: string
+      required: false
+      hint: 'Leave empty to use the title followed by Daily Reflections. " | Daily Paths" is added after it.'
+    - label: Google description
+      name: description
+      widget: text
+      required: false
+      hint: Leave empty to say how many reflections there are.
+    - label: Main search phrase (optional; used only by the SEO check)
+      name: focus_keyphrase
+      widget: string
+      required: false
+    - label: Sharing picture (optional)
+      name: share_image
+      widget: image
+      required: false
+      choose_url: false
+    - label: SEO check
+      name: seo_check
+      widget: seo
+      required: false
+    - label: Introduction
+      name: body
+      widget: markdown
+      buttons: [bold, italic, link]
+    - label: Wording of each one, in order (optional; leave a line empty to show only its reflections)
+      name: wording
+      widget: list
+      required: false
+      field: {label: Wording, name: text, widget: text, required: false}
