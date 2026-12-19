@@ -53,6 +53,7 @@ import { renderAdminPage } from './templates/admin.mjs';
 import { wrapInLayout } from './templates/base.mjs';
 import { designPlainPage } from './templates/ui.mjs';
 import { renderEssentialsPage } from './templates/essentials.mjs';
+import { renderSearchPage } from './templates/search.mjs';
 import {loadContent,syncCatalog,applyContent} from './helpers/content-files.mjs';
 import {ARTICLES,GUIDES} from './helpers/content-catalog.mjs';
 import {ARTICLE_PLACEHOLDERS,renderArticlePlaceholder} from './templates/article-placeholders.mjs';
@@ -306,6 +307,10 @@ if (IS_PREVIEW) {
 console.log(`Generating principle pages (${TOPICS.length} principles)...`);
 mkdirSync(join(outDir, 'essentials'), { recursive: true });
 writePage(join(outDir, 'essentials', 'index.html'), renderEssentialsPage());
+
+// One search for the whole site (its index is built at the end, from the finished pages)
+mkdirSync(join(outDir, 'search'), { recursive: true });
+writePage(join(outDir, 'search', 'index.html'), renderSearchPage());
 
 // /topics/ was an old index over the guides and articles; it forwards to Guides.
 writePage(join(outDir, 'topics', 'index.html'), redirectHtml('/guides/'));
@@ -658,6 +663,7 @@ cpSync(join(__dirname, 'js', 'email-manage.js'), join(outDir, 'js', 'email-manag
 cpSync(join(__dirname, 'js', 'story-insert-view.js'), join(outDir, 'js', 'story-insert-view.js'));
 cpSync(join(__dirname, 'js', 'main.js'), join(outDir, 'js', 'main.js'));
 cpSync(join(__dirname, 'js', 'reflection-search.js'), join(outDir, 'js', 'reflection-search.js'));
+cpSync(join(__dirname, 'js', 'site-search.js'), join(outDir, 'js', 'site-search.js'));
 cpSync(join(__dirname, 'js', 'steps-glance.js'), join(outDir, 'js', 'steps-glance.js'));
 if (!IS_PREVIEW) cpSync(join(__dirname, 'js', 'admin.js'), join(outDir, 'js', 'admin.js'));
 cpSync(join(__dirname, 'js', 'analytics.js'), join(outDir, 'js', 'analytics.js'));
@@ -765,6 +771,10 @@ console.log(`Images: ${opt.converted} converted to WebP, ${opt.savedKB} KB saved
 // Breadcrumb trail for pages that don't build their own
 import { addBreadcrumbs } from './helpers/breadcrumbs.mjs';
 console.log(`Breadcrumbs added to ${addBreadcrumbs({ outDir, origin: BASE_URL })} pages`);
+
+// Index of articles, guides and Step pages for the site-wide search page
+import { buildSiteSearchIndex } from './helpers/site-search.mjs';
+console.log(`Site search: ${buildSiteSearchIndex(outDir)} pages indexed`);
 
 // CNAME for GitHub Pages custom domain
 if (!IS_PREVIEW) writeFileSync(join(outDir, 'CNAME'), 'dailypaths.org', 'utf-8');

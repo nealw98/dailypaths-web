@@ -113,10 +113,17 @@
     });
   }
 
-  form.addEventListener('submit', function (event) { event.preventDefault(); clearTimeout(timer); search(); });
-  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 180); });
+  // Typed searches now go to the site-wide search page (/search/), which shows
+  // readings first when it is opened from here. This page still handles the
+  // theme links (/reflections/?theme=...), and sends old ?q= links on.
   var initialUrl = new URL(location.href);
   var initial = initialUrl.searchParams.get('q');
-  if (initial) input.value = initial;
-  if (initial || initialUrl.searchParams.get('theme')) search();
+  if (initial) {
+    location.replace(form.getAttribute('action') + '?q=' + encodeURIComponent(initial) + '&from=reflections');
+    return;
+  }
+  form.addEventListener('submit', function (event) {
+    if (!input.value.trim()) { event.preventDefault(); input.focus(); }
+  });
+  if (initialUrl.searchParams.get('theme')) search();
 }());
