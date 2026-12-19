@@ -75,6 +75,43 @@
       toPreview: function (d) { return '<details class="surrender-more" open><summary>' + esc(d.title) + '</summary>' + para(d.body) + '</details>'; },
     });
 
+    // Site pages: a question that opens to show its answer, and the app buttons.
+    CMS.registerEditorComponent({
+      id: 'faq',
+      label: 'Question and answer',
+      fields: [
+        { name: 'question', label: 'Question', widget: 'string' },
+        { name: 'answer', label: 'Answer', widget: 'markdown', buttons: ['bold', 'italic', 'link', 'bulleted-list'] },
+      ],
+      pattern: /^::: faq (.*)\n([\s\S]*?)\n:::$/m,
+      fromBlock: function (m) { return { question: m[1], answer: m[2] }; },
+      toBlock: function (d) { return '::: faq ' + (d.question || '').replace(/\n/g, ' ') + '\n' + (d.answer || '').trim() + '\n:::'; },
+      toPreview: function (d) { return '<details class="faq-item" open><summary>' + esc(d.question) + '</summary>' + para(d.answer) + '</details>'; },
+    });
+    CMS.registerEditorComponent({
+      id: 'app-buttons',
+      label: 'App Store and Google Play buttons',
+      fields: [{ name: 'note', label: 'Nothing to fill in: the buttons appear here on the page.', widget: 'hidden', default: '' }],
+      pattern: /^::: app-buttons\n?:::$/m,
+      fromBlock: function () { return { note: '' }; },
+      toBlock: function () { return '::: app-buttons\n:::'; },
+      toPreview: function () { return '<p><strong>[App Store] [Google Play]</strong></p>'; },
+    });
+
+    var PagePreview = createClass({
+      render: function () {
+        var entry = this.props.entry, get = function (k) { return entry.getIn(['data', k]); };
+        return h('div', { className: 'dp' },
+          h('section', { className: 'dp-band' }, h('div', { className: 'dp-wrap' },
+            h('h1', {}, get('title')),
+            get('subtitle') ? h('p', { className: 'dp-sub' }, get('subtitle')) : null)),
+          h('section', { className: 'dp-page dp-plain' }, h('div', { className: 'dp-wrap' }, h('div', { className: 'dp-col dp-prose' },
+            get('updated') ? h('p', { className: 'page-meta' }, 'Last updated: ' + get('updated')) : null,
+            h('div', { className: 'content-section' }, this.props.widgetFor('body'))))));
+      },
+    });
+    ['pages', 'about-project', 'support', 'privacy', 'terms', 'twelve-steps', 'essentials', 'traditions', 'concepts'].forEach(function (name) { CMS.registerPreviewTemplate(name, PagePreview); });
+
     // The preview pane: the page's title band and reading column, as on the site.
     var Preview = createClass({
       render: function () {
