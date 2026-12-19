@@ -4,6 +4,7 @@
 // anywhere and nothing is saved by this box.
 (function () {
   var SUFFIX = ' | Daily Paths';
+  function suffix(collection) { return collection === 'pages' ? ' | Al-Anon Daily Paths' : SUFFIX; }
   var SITE = 'dailypaths.org';
 
   function plain(md) {
@@ -24,11 +25,14 @@
   function analyze(d, collection, slug) {
     var out = [];
     function add(level, text) { out.push({ level: level, text: text }); }
-    var kind = collection === 'guides' ? 'guides' : 'articles';
+    var kind = collection === 'guides' || collection === 'steps' ? collection : collection === 'pages' ? '' : 'articles';
     var title = String(d.title || '').trim();
-    var googleTitle = (String(d.seo_title || '').trim() || title) + SUFFIX;
+    var googleTitle = (String(d.seo_title || '').trim() || title) + suffix(collection);
     var desc = String(d.description || '').trim() || String(d.summary || '').trim();
-    var body = String(d.body || '');
+    // Pages built from lists (Essentials, the Twelve Steps guide) count the words in their lists too.
+    var listed = [];
+    (function walk(v) { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { if (k !== 'id' && k !== 'layout') walk(v[k]); }); else if (typeof v === 'string') listed.push(v); })(['readings', 'prayers', 'steps', 'wording'].map(function (k) { return d[k]; }));
+    var body = String(d.body || '') + (listed.length ? '\n\n' + listed.join('\n\n') : '');
     var text = plain(body);
     var count = words(text);
     var phrase = String(d.focus_keyphrase || '').trim();
@@ -36,7 +40,7 @@
 
     // Title
     if (!title) add('bad', 'The article has no title.');
-    else if (googleTitle.length > 65) add('warn', 'Google title is ' + googleTitle.length + ' characters with "' + SUFFIX.trim() + '". Google usually cuts off after about 60. Fill in a shorter Google title.');
+    else if (googleTitle.length > 65) add('warn', 'Google title is ' + googleTitle.length + ' characters with "' + suffix(collection).trim() + '". Google usually cuts off after about 60. Fill in a shorter Google title.');
     else if (googleTitle.length < 30) add('warn', 'Google title is only ' + googleTitle.length + ' characters. A few more words that say what the page is about will help.');
     else add('good', 'Google title length is good (' + googleTitle.length + ' characters).');
 
@@ -62,7 +66,7 @@
     }
 
     // Address
-    if (address.length > 60) add('warn', 'The page address (/' + kind + '/' + address + '/) is long. Shorter addresses are easier to share.');
+    if (address.length > 60) add('warn', 'The page address (/' + (kind ? kind + '/' : '') + address + '/) is long. Shorter addresses are easier to share.');
 
     // Length
     if (count < 300) add('bad', 'The text is ' + count + ' words. Pages under 300 words rarely do well in Google.');
@@ -109,12 +113,12 @@
   var COLOR = { good: '#2e7d32', warn: '#9a6700', bad: '#c62828' };
 
   function snippet(d, collection, slug) {
-    var title = (String(d.seo_title || '').trim() || String(d.title || '').trim() || 'Your title') + SUFFIX;
+    var title = (String(d.seo_title || '').trim() || String(d.title || '').trim() || 'Your title') + suffix(collection);
     var desc = String(d.description || '').trim() || String(d.summary || '').trim() || 'Add a summary so Google has something to show here.';
     var cut = function (s, n) { return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + ' …' : s; };
-    var kind = collection === 'guides' ? 'guides' : 'articles';
+    var kind = collection === 'guides' || collection === 'steps' ? collection : collection === 'pages' ? '' : 'articles';
     return h('div', { style: { border: '1px solid #dfe1e5', borderRadius: '8px', padding: '12px 14px', background: '#fff', fontFamily: 'Arial, sans-serif', maxWidth: '600px' } },
-      h('div', { style: { fontSize: '12px', color: '#4d5156' } }, SITE + ' › ' + kind + ' › ' + (slug || slugify(d.title || '') || '…')),
+      h('div', { style: { fontSize: '12px', color: '#4d5156' } }, [SITE, kind, slug || slugify(d.title || '') || '…'].filter(Boolean).join(' › ')),
       h('div', { style: { fontSize: '19px', color: '#1a0dab', lineHeight: '1.3', margin: '4px 0' } }, cut(title, 62)),
       h('div', { style: { fontSize: '14px', color: '#4d5156', lineHeight: '1.5' } }, cut(desc, 158)));
   }

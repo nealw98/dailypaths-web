@@ -7,21 +7,11 @@ import {
   quoteBlock, detailRail, terminalBand,
 } from './ui.mjs';
 import { COLLECTION_PAGES } from '../helpers/collection-pages.mjs';
-import { STEP_ONE_ESSAY, STEP_ONE_ESSAY_TITLE } from './step-one-essay.mjs';
-import { STEP_TWO_ESSAY, STEP_TWO_ESSAY_TITLE } from './step-two-essay.mjs';
-import { STEP_THREE_ESSAY, STEP_THREE_ESSAY_TITLE } from './step-three-essay.mjs';
-import { STEP_FOUR_ESSAY, STEP_FOUR_ESSAY_TITLE } from './step-four-essay.mjs';
-import { STEP_FIVE_ESSAY, STEP_FIVE_ESSAY_TITLE } from './step-five-essay.mjs';
-import { STEP_SIX_ESSAY, STEP_SIX_ESSAY_TITLE } from './step-six-essay.mjs';
-import { STEP_SEVEN_ESSAY, STEP_SEVEN_ESSAY_TITLE } from './step-seven-essay.mjs';
-import { STEP_EIGHT_ESSAY, STEP_EIGHT_ESSAY_TITLE } from './step-eight-essay.mjs';
-import { STEP_NINE_ESSAY, STEP_NINE_ESSAY_TITLE } from './step-nine-essay.mjs';
-import { STEP_TEN_ESSAY, STEP_TEN_ESSAY_TITLE } from './step-ten-essay.mjs';
-import { STEP_ELEVEN_ESSAY, STEP_ELEVEN_ESSAY_TITLE } from './step-eleven-essay.mjs';
-import { STEP_TWELVE_ESSAY, STEP_TWELVE_ESSAY_TITLE } from './step-twelve-essay.mjs';
+import { loadContent, renderBody, editLink } from '../helpers/content-files.mjs';
+import { keepAlAnonTogether } from '../helpers/editorial-policy.mjs';
 
-const STEP_ESSAYS = { 1: STEP_ONE_ESSAY, 2: STEP_TWO_ESSAY, 3: STEP_THREE_ESSAY, 4: STEP_FOUR_ESSAY, 5: STEP_FIVE_ESSAY, 6: STEP_SIX_ESSAY, 7: STEP_SEVEN_ESSAY, 8: STEP_EIGHT_ESSAY, 9: STEP_NINE_ESSAY, 10: STEP_TEN_ESSAY, 11: STEP_ELEVEN_ESSAY, 12: STEP_TWELVE_ESSAY };
-const STEP_ESSAY_TITLES = { 1: STEP_ONE_ESSAY_TITLE, 2: STEP_TWO_ESSAY_TITLE, 3: STEP_THREE_ESSAY_TITLE, 4: STEP_FOUR_ESSAY_TITLE, 5: STEP_FIVE_ESSAY_TITLE, 6: STEP_SIX_ESSAY_TITLE, 7: STEP_SEVEN_ESSAY_TITLE, 8: STEP_EIGHT_ESSAY_TITLE, 9: STEP_NINE_ESSAY_TITLE, 10: STEP_TEN_ESSAY_TITLE, 11: STEP_ELEVEN_ESSAY_TITLE, 12: STEP_TWELVE_ESSAY_TITLE };
+// Each Step's essay is written in content/steps/ (editable in the article editor).
+const STEP_CONTENT = Object.fromEntries(loadContent().filter(item => item.content_type === 'step').map(item => [item.path, item]));
 
 function essayHtml(text) {
   return markdownToHtml(text).replace(/\[([^\]]+)\]\((\/[^)]+)\)/g, (_match, label, path) => `<a href="${bp(path)}">${label}</a>`);
@@ -437,7 +427,8 @@ export function renderStepPage(step) {
   const nextStep = STEPS[step.number % 12];
 
   const stepWord = wordNumber(step.number);
-  const essayTitle = STEP_ESSAY_TITLES[step.number]?.replace(/^Step [^:]+:\s*/, '');
+  const essay = STEP_CONTENT[`/steps/${stepRecordSlug(step)}/`];
+  const essayTitle = essay?.title?.replace(/^Step [^:]+:\s*/, '');
 
   // Body sections. A description paragraph that is entirely bold is a section
   // heading in the source data — the design sets those as Cormorant H2s over
@@ -460,8 +451,9 @@ export function renderStepPage(step) {
     }
   }
 
-  const renderedSections = STEP_ESSAYS[step.number] || sections;
-  const bodySections = renderedSections.map(section => {
+  const bodySections = essay
+    ? `<div>\n${renderBody(essay.body).replace(/<ul>/g, '<ul class="step-essay-list">')}\n</div>`
+    : sections.map(section => {
     const heading = section.heading
       ? `<h2 class="step-body-heading">${markdownToHtml(section.heading)}</h2>`
       : '';
@@ -471,7 +463,7 @@ export function renderStepPage(step) {
     return `          <div class="step-body-section">${heading}
             ${paras}${list}${after}
           </div>`;
-  }).join('\n');
+    }).join('\n');
 
   const monthLabel = step.month || '';
   const chapters = STEPS.map(st => {
@@ -505,14 +497,16 @@ ${bodySections.replace(/<div class="step-body-section">/g, '<div>').replace(/ cl
   </div></section>
 `;
 
-  return wrapInLayout({
-    title: STEP_ESSAY_TITLES[step.number] ? `${STEP_ESSAY_TITLES[step.number]} | Daily Paths` : `Step ${step.number}: ${step.principle} — Al-Anon 12 Steps | Al-Anon Daily Paths`,
-    description: step.number === 1 ? 'Step One explores the effort to control another person’s drinking, the unmanageability in our own lives, and the freedom of redirecting our attention.' : step.number === 2 ? 'Step Two explores the possibility of hope, a Higher Power, and the restoration of clear perspective and sound judgment.' : step.number === 3 ? 'Step Three explores the decision to turn our will and lives over to a Higher Power, one person and one problem at a time.' : step.number === 4 ? 'Step Four explores a searching and fearless moral inventory, with honesty, balance, and support from a sponsor.' : step.number === 5 ? 'Step Five explores honest admission, finding a trusted confidant, and breaking isolation through sharing our inventory.' : step.number === 6 ? 'Step Six explores willingness to let go of character defects, trust in a Higher Power, and patience with the process of change.' : step.number === 7 ? 'Step Seven explores humility, asking a Higher Power to remove shortcomings, and practicing positive alternatives in daily life.' : step.number === 8 ? 'Step Eight explores sorting out responsibility, making a list of those harmed, and becoming willing to make amends.' : step.number === 9 ? 'Step Nine explores direct amends, discretion to avoid further harm, and the relief of taking responsibility for our part.' : step.number === 10 ? 'Step Ten explores daily inventory, prompt admission of mistakes, and continued self-awareness in recovery.' : step.number === 11 ? 'Step Eleven explores prayer, meditation, conscious contact with a Higher Power, and seeking guidance for the next right step.' : step.number === 12 ? 'Step Twelve explores spiritual awakening, carrying the message through attraction, and practicing recovery principles in daily life.' : `Explore the text and explanation of Step ${step.number} of Al-Anon's Twelve Steps.`,
+  const html = wrapInLayout({
+    title: essay ? `${essay.seo_title || essay.title} | Daily Paths` : `Step ${step.number}: ${step.principle} — Al-Anon 12 Steps | Al-Anon Daily Paths`,
+    description: essay?.description || `Explore the text and explanation of Step ${step.number} of Al-Anon's Twelve Steps.`,
     canonicalPath: `/steps/${stepRecordSlug(step)}/`,
     bodyContent,
     bodyClass: 'page-step-detail dp-only',
     ogType: 'article',
     navSection: 'guides',
     hasAppPanel: true,
+    ...(essay?.share_image ? { ogImage: essay.share_image } : {}),
   });
+  return essay ? keepAlAnonTogether(html.replace('</body>', () => editLink(essay) + '\n</body>')) : html;
 }

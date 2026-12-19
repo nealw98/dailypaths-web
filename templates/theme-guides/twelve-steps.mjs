@@ -1,18 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { Marked } from 'marked';
 import { wrapInLayout } from '../base.mjs';
 import { STEPS } from '../steps.mjs';
 const WORDS = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
 import { bp } from '../../helpers/config.mjs';
 import { stepRecordSlug } from '../../helpers/slug-utils.mjs';
+import { loadPage } from '../../helpers/page-files.mjs';
 
 export const TWELVE_STEPS_PATH = '/guides/twelve-steps/';
-const TITLE = 'The Twelve Steps of Al-Anon';
-// PLACEHOLDER intro — not approved launch copy. The Step cards below reuse the
-// existing "12 Steps at a glance" key takeaways (helpers/steps-glance.json).
-const SUBTITLE = 'Key takeaways and core principles for each Step, with links to explore each Step and its daily reflections.';
-const INTRO = 'The Twelve Steps are Al-Anon’s program of recovery. You do not have to take them in order, or all at once. Each section below summarizes one Step; follow its link to read more, or go straight to the reflections gathered under it.';
-
-const glance = JSON.parse(readFileSync(new URL('../../helpers/steps-glance.json', import.meta.url), 'utf8'));
+// The words (title, introduction, and each Step's takeaways) are in
+// content/pages/twelve-steps.md, edited in the article editor under Site pages.
+const page = loadPage('twelve-steps');
+const glance = page.steps.map((step, n) => ({ number: n + 1, ...step }));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function section(item) {
@@ -35,21 +33,22 @@ export function renderTwelveStepsGuide() {
   const bodyContent = `
   <section class="dp-band dp-band--light" aria-labelledby="twelve-steps-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a></p>
-    <h1 id="twelve-steps-title">${TITLE}</h1>
-    <p class="dp-sub">${SUBTITLE}</p>
+    <h1 id="twelve-steps-title">${esc(page.title)}</h1>
+    <p class="dp-sub">${esc(page.subtitle)}</p>
   </div></section>
   <section class="dp-page dp-ts-page"><div class="dp-wrap">
     <div class="dp-col dp-prose">
-      <p>${INTRO}</p>
+      ${new Marked({ gfm: true }).parse(page.body.trim()).trim()}
       ${glance.map(section).join('\n      ')}
     </div>
     <aside class="dp-side" aria-label="In this guide">
       <div class="dp-box dp-contents dp-ts-contents"><h2>The Steps</h2><ul>${contents}</ul></div>
     </aside>
   </div></section>`;
-  return wrapInLayout({
-    title: 'The 12 Steps of Al-Anon: Key Takeaways for Each Step | Daily Paths',
-    description: 'The 12 Steps of Al-Anon at a glance: the key takeaways and core principle of each Step, with links to the full Step and its daily reflections.',
+  const html = wrapInLayout({
+    title: `${page.seo_title || page.title} | Daily Paths`,
+    description: page.description,
+    ...(page.share_image ? { ogImage: page.share_image } : {}),
     canonicalPath: TWELVE_STEPS_PATH,
     bodyContent,
     bodyClass: 'page-editorial page-twelve-steps dp-only',
@@ -57,4 +56,5 @@ export function renderTwelveStepsGuide() {
     navSection: 'guides',
     hasAppPanel: true,
   });
+  return html.replace('</body>', () => '<script defer src="/js/edit-link.js" data-entry="pages/twelve-steps"></script>\n</body>');
 }

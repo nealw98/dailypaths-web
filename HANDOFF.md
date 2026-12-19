@@ -1,5 +1,10 @@
 ## December 19 — Story Room retired; articles live in `content/`
 
+**Later on December 19:** everything written for the site, except the 366 daily reflections (which stay in Supabase, shared with the app), is now edited in /editor/:
+- All twelve Step essays: `content/steps/` (templates/steps.mjs builds each Step page from them).
+- Site pages: `content/pages/` — about-project, support, privacy, terms (rendered by `helpers/page-files.mjs`), plus essentials, twelve-steps, traditions and concepts (their templates read these files).
+- The last four topic pages now redirect (helpers/theme-pages.mjs): Higher Power, One Day at a Time, The Disease, and Focus on Yourself (to Detachment with Love until the Focus on Yourself article, a draft in the editor, is published).
+
 Articles, guides and the two Step essays the Story Room published are now text files in
 `content/articles/`, `content/guides/` and `content/steps/` (Markdown with labelled fields
 at the top). `helpers/content-files.mjs` turns them into pages in the current design; the

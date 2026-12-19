@@ -3,18 +3,6 @@ import { bp } from '../helpers/config.mjs';
 import { readingSlug, stepRecordSlug, MONTHS, DAYS_IN_MONTH } from '../helpers/slug-utils.mjs';
 import { STEPS, STEP_HOOKS } from './steps.mjs';
 import { markdownToHtml } from '../helpers/markdown.mjs';
-import { STEP_ONE_OPENING } from './step-one-essay.mjs';
-import { STEP_TWO_OPENING } from './step-two-essay.mjs';
-import { STEP_THREE_OPENING } from './step-three-essay.mjs';
-import { STEP_FOUR_OPENING } from './step-four-essay.mjs';
-import { STEP_FIVE_OPENING } from './step-five-essay.mjs';
-import { STEP_SIX_OPENING } from './step-six-essay.mjs';
-import { STEP_SEVEN_OPENING } from './step-seven-essay.mjs';
-import { STEP_EIGHT_OPENING } from './step-eight-essay.mjs';
-import { STEP_NINE_OPENING } from './step-nine-essay.mjs';
-import { STEP_TEN_OPENING } from './step-ten-essay.mjs';
-import { STEP_ELEVEN_OPENING } from './step-eleven-essay.mjs';
-import { STEP_TWELVE_OPENING } from './step-twelve-essay.mjs';
 
 // Stable collection URLs are retained; membership is determined by primary theme.
 const STEP_WORDS = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];

@@ -1,5 +1,6 @@
 ---
-title: "Step Ten: Integrity"
+title: "Step Ten: Keeping an Honest Inventory"
+description: "Step Ten explores daily inventory, prompt admission of mistakes, and continued self-awareness in recovery."
 step_page: "/steps/al-anon-step-10-growth/"
 published: "2026-10-05"
 ---

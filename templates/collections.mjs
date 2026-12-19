@@ -11,10 +11,10 @@
  * Each entry is an anchor (#tradition-3), so a pill lands on the right section
  * without 24 thin pages — the smallest Concept carries a single reflection.
  *
- * The wording of the Traditions and Concepts themselves is not here. Supply it in
- * TRADITION_ENTRIES/CONCEPT_ENTRIES as `text` when it has been written and
- * checked, and each section will render it; until then the sections carry their
- * reflections alone rather than invented copy.
+ * The page title, introduction and the wording of each Tradition or Concept are
+ * in content/pages/traditions.md and concepts.md (a `wording` list of twelve,
+ * edited in the article editor). Until the wording is written and checked, the
+ * sections carry their reflections alone rather than invented copy.
  */
 
 import { wrapInLayout } from './base.mjs';
@@ -22,6 +22,8 @@ import { dpBand } from './ui.mjs';
 import { bp } from '../helpers/config.mjs';
 import { readingSlug } from '../helpers/slug-utils.mjs';
 import { COLLECTION_PAGES } from '../helpers/collection-pages.mjs';
+import { loadPage } from '../helpers/page-files.mjs';
+import { Marked } from 'marked';
 
 const ORDINALS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
@@ -35,7 +37,6 @@ const COLLECTIONS = {
     entries: TRADITION_ENTRIES,
     label: 'Tradition',
     slugPrefix: 'tradition',
-    lede: 'The Traditions help Al-Anon groups stay united and focused on helping families and friends affected by alcoholism. They address how groups make decisions, welcome members, support themselves, and protect anonymity. Written for groups, they also offer principles we can apply in our own recovery: listening to others, keeping our focus, and placing principles above personalities.',
     metaSubject: 'the Twelve Traditions of Al-Anon',
   },
   '/concepts/': {
@@ -43,7 +44,6 @@ const COLLECTIONS = {
     entries: CONCEPT_ENTRIES,
     label: 'Concept',
     slugPrefix: 'concept',
-    lede: 'The Concepts of Service describe how responsibility and authority are shared throughout Al-Anon’s service structure. They address participation, delegation, clear roles, and the importance of hearing minority voices. We can apply these principles in our own recovery by sharing responsibility without taking over, trusting others to do their part, and listening when someone sees things differently.',
     metaSubject: 'the Twelve Concepts of Service in Al-Anon',
   },
 };
@@ -70,8 +70,15 @@ export function collectionReadings(readings, label) {
  * @param {Array} readings - all 366 readings
  */
 export function renderCollectionPage(path, readings) {
-  const collection = COLLECTIONS[path];
-  if (!collection) throw new Error(`Unknown collection page: ${path}`);
+  const base = COLLECTIONS[path];
+  if (!base) throw new Error(`Unknown collection page: ${path}`);
+  // The title, introduction and (optionally) the wording of each Tradition or
+  // Concept are in content/pages/traditions.md and concepts.md, edited in the
+  // article editor under Site pages.
+  const slug = path.replace(/\//g, '');
+  const page = loadPage(slug);
+  const collection = { ...base, title: page.title || base.title, entries: base.entries.map((entry, i) => ({ ...entry, text: (page.wording || [])[i] || entry.text })) };
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   const byNumber = collectionReadings(readings, collection.label);
   const total = [...byNumber.values()].reduce((sum, list) => sum + list.length, 0);
@@ -85,7 +92,7 @@ export function renderCollectionPage(path, readings) {
     return `
       <section class="dp-ts" id="${anchor}">
         <h2>${collection.label} ${entry.word}</h2>
-        ${entry.text ? `<p class="dp-ts-text">${entry.text}</p>` : ''}
+        ${entry.text ? `<p class="dp-ts-text">${esc(entry.text)}</p>` : ''}
         <p class="dp-ts-principle">${count}</p>
         ${items ? `<ul class="dp-list">${items}\n        </ul>` : ''}
       </section>`;
@@ -97,7 +104,7 @@ export function renderCollectionPage(path, readings) {
   ${dpBand({ title: collection.title, crumbs: [['Reflections', bp('/reflections/')]] })}
   <section class="dp-page"><div class="dp-wrap">
     <div class="dp-col dp-prose">
-      <p>${collection.lede}</p>
+      ${new Marked({ gfm: true }).parse(page.body.trim()).trim()}
 ${sections}
     </div>
     <aside class="dp-side" aria-label="On this page">
@@ -107,12 +114,14 @@ ${sections}
     </aside>
   </div></section>`;
 
-  return wrapInLayout({
-    title: `${collection.title} — Daily Reflections | Daily Paths`,
-    description: `${total} daily reflections written alongside ${collection.metaSubject}.`,
+  const html = wrapInLayout({
+    title: `${page.seo_title || `${collection.title} — Daily Reflections`} | Daily Paths`,
+    description: page.description || `${total} daily reflections written alongside ${collection.metaSubject}.`,
+    ...(page.share_image ? { ogImage: page.share_image } : {}),
     canonicalPath: path,
     bodyContent,
     bodyClass: 'page-month-archive dp-only',
     navSection: 'reflection',
   });
+  return html.replace('</body>', () => `<script defer src="/js/edit-link.js" data-entry="pages/${slug}"></script>\n</body>`);
 }
