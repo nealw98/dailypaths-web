@@ -3,7 +3,7 @@
 //
 // Settings (Supabase > Edge Functions > Secrets):
 //   RESEND_API_KEY, NEWSLETTER_FROM   already set for the newsletter
-//   ARTICLE_SUBMISSIONS_TO            the address that receives submissions
+//   ARTICLE_SUBMISSIONS_TO            optional; who receives submissions (default admin@dailypaths.org)
 const origins = new Set(['https://dailypaths.org', 'https://www.dailypaths.org']);
 const MAX_BYTES = 60000;
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -59,7 +59,7 @@ Deno.serve(async (req: Request) => {
   if (!saved.ok) return reply(503, { error: 'We could not save your article. Please try again later or email support@dailypaths.org.' });
 
   // Email the editor the whole piece, so it can be read and pasted into the editor.
-  const resendKey = Deno.env.get('RESEND_API_KEY'), from = Deno.env.get('NEWSLETTER_FROM'), to = Deno.env.get('ARTICLE_SUBMISSIONS_TO');
+  const resendKey = Deno.env.get('RESEND_API_KEY'), from = Deno.env.get('NEWSLETTER_FROM'), to = Deno.env.get('ARTICLE_SUBMISSIONS_TO') || 'admin@dailypaths.org';
   if (resendKey && from && to) {
     const words = text.split(/\s+/).filter(Boolean).length;
     const plainText = `New article submitted on dailypaths.org\n\nTitle: ${title}\nName to show: ${name}\nEmail (private): ${email}\nLength: ${words} words\n\n----\n\n${text}\n\n----\nTo publish it, open https://dailypaths.org/editor/, choose Articles > New Article, and paste the text.\nReply to this email to write to the author.`;
