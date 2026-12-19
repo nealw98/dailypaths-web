@@ -1,0 +1,245 @@
+# Settings for the article editor at dailypaths.org/editor/ (Decap CMS).
+# Words live in content/; how pages look is set by the site's code and style sheets.
+backend:
+  name: github
+  repo: nealw98/dailypaths-web
+  branch: '2.0'
+  # The sign-in service in editor-login/ (see editor-login/README.md). Put its address here once it is set up.
+  base_url: https://dailypaths-editor-login.YOUR-ACCOUNT.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: Add {{collection}} “{{slug}}”
+    update: Edit {{collection}} “{{slug}}”
+    delete: Remove {{collection}} “{{slug}}”
+    uploadMedia: Add picture {{path}}
+    deleteMedia: Remove picture {{path}}
+# Drafts stay drafts until you press Publish.
+publish_mode: editorial_workflow
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: https://dailypaths.org
+display_url: https://dailypaths.org
+logo_url: https://dailypaths.org/assets/app-icon.png
+collections:
+- name: articles
+  label: Articles
+  label_singular: Article
+  folder: content/articles
+  create: true
+  slug: '{{slug}}'
+  preview_path: articles/{{slug}}/
+  sortable_fields:
+  - title
+  - published
+  summary: '{{title}} — {{author}}'
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Subtitle (shown under the title)
+    name: subtitle
+    widget: string
+    required: false
+  - label: Summary (shown on cards and in search results)
+    name: summary
+    widget: text
+  - label: Search description, if different from the summary
+    name: description
+    widget: text
+    required: false
+  - label: Author (leave empty for no byline)
+    name: author
+    widget: string
+    required: false
+    default: Daily Paths
+  - label: Picture
+    name: hero_image
+    widget: image
+    required: false
+    choose_url: false
+  - label: Picture description (for people who can't see it)
+    name: hero_alt
+    widget: string
+    required: false
+  - label: Published
+    name: published
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: MMMM D, YYYY
+    time_format: false
+    picker_utc: true
+    required: false
+  - label: Related daily readings
+    name: readings
+    widget: list
+    required: false
+    summary: '{{fields.date}} · {{fields.title}}'
+    hint: The first five appear beside the article; the next six below it.
+    fields:
+    - label: Reading title
+      name: title
+      widget: string
+    - label: Address (for example /march-10-the-practice-of-release/)
+      name: path
+      widget: string
+      pattern:
+      - ^/[a-z0-9-]+/$
+      - Starts and ends with /, lower-case letters, numbers and dashes
+    - label: Date (for example March 10)
+      name: date
+      widget: string
+  - label: Readings heading topic (optional, e.g. one day at a time)
+    name: readings_topic
+    widget: string
+    required: false
+  - label: Text
+    name: body
+    widget: markdown
+    modes:
+    - rich_text
+    - raw
+    buttons:
+    - bold
+    - italic
+    - link
+    - heading-two
+    - heading-three
+    - quote
+    - bulleted-list
+    - numbered-list
+    editor_components:
+    - image
+    - story
+    - safety
+    - checklist
+    - illustration
+    - more
+- name: guides
+  label: Guides
+  label_singular: Guide
+  folder: content/guides
+  create: true
+  slug: '{{slug}}'
+  preview_path: guides/{{slug}}/
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Subtitle (shown under the title)
+    name: subtitle
+    widget: string
+    required: false
+  - label: Summary (shown on cards and in search results)
+    name: summary
+    widget: text
+  - label: Search description, if different from the summary
+    name: description
+    widget: text
+    required: false
+  - label: Author (leave empty for no byline)
+    name: author
+    widget: string
+    required: false
+    default: Daily Paths
+  - label: Picture
+    name: hero_image
+    widget: image
+    required: false
+    choose_url: false
+  - label: Picture description (for people who can't see it)
+    name: hero_alt
+    widget: string
+    required: false
+  - label: Published
+    name: published
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: MMMM D, YYYY
+    time_format: false
+    picker_utc: true
+    required: false
+  - label: Related daily readings
+    name: readings
+    widget: list
+    required: false
+    summary: '{{fields.date}} · {{fields.title}}'
+    hint: The first five appear beside the article; the next six below it.
+    fields:
+    - label: Reading title
+      name: title
+      widget: string
+    - label: Address (for example /march-10-the-practice-of-release/)
+      name: path
+      widget: string
+      pattern:
+      - ^/[a-z0-9-]+/$
+      - Starts and ends with /, lower-case letters, numbers and dashes
+    - label: Date (for example March 10)
+      name: date
+      widget: string
+  - label: Readings heading topic (optional, e.g. one day at a time)
+    name: readings_topic
+    widget: string
+    required: false
+  - label: Text
+    name: body
+    widget: markdown
+    modes:
+    - rich_text
+    - raw
+    buttons:
+    - bold
+    - italic
+    - link
+    - heading-two
+    - heading-three
+    - quote
+    - bulleted-list
+    - numbered-list
+    editor_components:
+    - image
+    - story
+    - safety
+    - checklist
+    - illustration
+    - more
+- name: steps
+  label: Step essays
+  label_singular: Step essay
+  folder: content/steps
+  create: false
+  delete: false
+  preview_path: steps/{{slug}}/
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Step page address
+    name: step_page
+    widget: hidden
+  - label: Published
+    name: published
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: MMMM D, YYYY
+    time_format: false
+    picker_utc: true
+    required: false
+  - label: Text
+    name: body
+    widget: markdown
+    modes:
+    - rich_text
+    - raw
+    buttons:
+    - bold
+    - italic
+    - link
+    - heading-two
+    - heading-three
+    - quote
+    - bulleted-list
+    - numbered-list
+    editor_components:
+    - story
+    - safety

@@ -493,3 +493,15 @@ body.dp .dp-cms .boundary-insert--preparation li p{margin:0}
 .dp-toc li.dp-has-thumb .dp-meta{grid-column:2;margin-top:8px;padding-top:0}
 @media (max-width:860px){.dp-toc li.dp-has-thumb{grid-template-columns:200px minmax(0,1fr);gap:0 20px}.dp-toc .dp-thumb{width:200px}}
 @media (max-width:600px){.dp-toc li.dp-has-thumb{grid-template-columns:minmax(0,1fr);padding:20px 0 24px}.dp-toc .dp-thumb{width:100%;aspect-ratio:16/9;grid-row:auto;margin-bottom:14px}.dp-toc li.dp-has-thumb .dp-meta{grid-column:1}}
+
+/* "Share your experience" form (templates/submit.mjs) */
+.dp-submit-form input[type="text"], .dp-submit-form input[type="email"], .dp-submit-form textarea {
+  width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px;
+  font: inherit; font-size: 17px; border: 1px solid #c9cbbf; border-radius: 4px; background: #fff;
+}
+.dp-submit-form textarea { min-height: 22em; line-height: 1.6; }
+.dp-submit-form label { font-weight: 600; }
+.dp-submit-form .dp-submit-consent { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; }
+.dp-submit-hint { font-size: 15px; color: #66685d; }
+.dp-submit-status { font-weight: 600; }
+.dp-submit-form .newsletter-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

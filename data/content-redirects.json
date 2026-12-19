@@ -1,0 +1,157 @@
+{
+ "note": "Old addresses of pieces that moved, as recorded by the Story Room on December 19, 2026. Hubs leave these out; the preview build writes redirect pages for them.",
+ "redirects": [
+  {
+   "path": "/topics/powerlessness/",
+   "target": "/guides/surrender/"
+  },
+  {
+   "path": "/themes/powerlessness/",
+   "target": "/guides/surrender/"
+  },
+  {
+   "path": "/topics/boundaries/",
+   "target": "/guides/boundaries/"
+  },
+  {
+   "path": "/themes/boundaries/",
+   "target": "/guides/boundaries/"
+  },
+  {
+   "path": "/topics/letting-go/",
+   "target": "/articles/letting-go/"
+  },
+  {
+   "path": "/themes/letting-go/",
+   "target": "/articles/letting-go/"
+  },
+  {
+   "path": "/themes/letting-go-of-control/",
+   "target": "/articles/letting-go/"
+  },
+  {
+   "path": "/topics/honesty/",
+   "target": "/articles/the-stories-we-tell-ourselves/"
+  },
+  {
+   "path": "/themes/honesty/",
+   "target": "/articles/the-stories-we-tell-ourselves/"
+  },
+  {
+   "path": "/topics/self-worth/",
+   "target": "/articles/who-am-i-behind-the-mask/"
+  },
+  {
+   "path": "/themes/self-worth/",
+   "target": "/articles/who-am-i-behind-the-mask/"
+  },
+  {
+   "path": "/topics/detachment/",
+   "target": "/guides/detachment-with-love/"
+  },
+  {
+   "path": "/themes/detachment/",
+   "target": "/guides/detachment-with-love/"
+  },
+  {
+   "path": "/about-alanon/",
+   "target": "/guides/finding-help/"
+  },
+  {
+   "path": "/topics/one-day-at-a-time/",
+   "target": "/articles/one-day-at-a-time/"
+  },
+  {
+   "path": "/themes/one-day-at-a-time/",
+   "target": "/articles/one-day-at-a-time/"
+  },
+  {
+   "path": "/topics/higher-power/",
+   "target": "/guides/trusting-a-higher-power/"
+  },
+  {
+   "path": "/themes/higher-power/",
+   "target": "/guides/trusting-a-higher-power/"
+  },
+  {
+   "path": "/topics/focus-on-yourself/",
+   "target": "/articles/the-line-i-kept-moving/"
+  },
+  {
+   "path": "/themes/focus-on-yourself/",
+   "target": "/articles/the-line-i-kept-moving/"
+  },
+  {
+   "path": "/topics/the-disease/",
+   "target": "/articles/understanding-the-disease/"
+  },
+  {
+   "path": "/themes/the-disease/",
+   "target": "/articles/understanding-the-disease/"
+  },
+  {
+   "path": "/topics/gratitude-and-hope/",
+   "target": "/articles/"
+  },
+  {
+   "path": "/themes/gratitude-and-hope/",
+   "target": "/articles/"
+  },
+  {
+   "path": "/topics/fellowship/",
+   "target": "/guides/finding-help/"
+  },
+  {
+   "path": "/themes/fellowship/",
+   "target": "/guides/finding-help/"
+  },
+  {
+   "path": "/steps/step-1/",
+   "target": "/steps/al-anon-step-1-honesty/"
+  },
+  {
+   "path": "/steps/step-2/",
+   "target": "/steps/al-anon-step-2-hope/"
+  },
+  {
+   "path": "/steps/step-3/",
+   "target": "/steps/al-anon-step-3-faith/"
+  },
+  {
+   "path": "/steps/step-4/",
+   "target": "/steps/al-anon-step-4-courage/"
+  },
+  {
+   "path": "/steps/step-5/",
+   "target": "/steps/al-anon-step-5-integrity/"
+  },
+  {
+   "path": "/steps/step-6/",
+   "target": "/steps/al-anon-step-6-willingness/"
+  },
+  {
+   "path": "/steps/step-7/",
+   "target": "/steps/al-anon-step-7-humility/"
+  },
+  {
+   "path": "/steps/step-8/",
+   "target": "/steps/al-anon-step-8-responsibility/"
+  },
+  {
+   "path": "/steps/step-9/",
+   "target": "/steps/al-anon-step-9-repair/"
+  },
+  {
+   "path": "/steps/step-10/",
+   "target": "/steps/al-anon-step-10-growth/"
+  },
+  {
+   "path": "/steps/step-11/",
+   "target": "/steps/al-anon-step-11-connection/"
+  },
+  {
+   "path": "/steps/step-12/",
+   "target": "/steps/al-anon-step-12-service/"
+  }
+ ]
+}
