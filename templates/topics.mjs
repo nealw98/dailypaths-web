@@ -5,7 +5,6 @@ import { markdownToHtml } from '../helpers/markdown.mjs';
 import { topicStructuredData, topicBreadcrumbStructuredData } from '../helpers/seo.mjs';
 import {
   TOPICS, TOPIC_THEME_TAGS, TOPIC_PULL_QUOTES,
-  TOPIC_INSIGHT_PROMPTS,
 } from '../helpers/theme-data.mjs';
 import { photoHero, readingCard, terminalBand, dpBand } from './ui.mjs';
 import { LETTING_GO_ARTICLE } from './theme-guides/letting-go.mjs';
@@ -225,13 +224,12 @@ ${flow}
  * Render an individual theme page.
  *
  * Theme rail → photo hero → centered pull-quote → the essay in Lora →
- * Share Your Experience → Featured Reflections → grouped daily reflections →
+ * Featured Reflections → grouped daily reflections →
  * app panel.
  *
  * @param {Object} topic - Topic object from TOPICS
  * @param {Array} featuredReadings - Top-rated readings for this theme
  * @param {Array} [allReadings] - All 366 readings (for theme-tag matching)
- * @param {Array} [topicShares] - Approved member shares
  */
 function addArticlePullQuotes(html, slug) {
   if (slug !== 'honesty') return html;
@@ -249,7 +247,7 @@ function addArticlePullQuotes(html, slug) {
   });
 }
 
-export function renderTopicPage(topic, featuredReadings, allReadings = [], topicShares = []) {
+export function renderTopicPage(topic, featuredReadings, allReadings = []) {
   if (topic.slug === 'powerlessness') return renderSurrenderGuide(topic, featuredReadings, allReadings);
   if (topic.slug === 'boundaries') return renderBoundariesGuide(topic, allReadings);
   if (topic.slug === 'letting-go') {
@@ -258,7 +256,6 @@ export function renderTopicPage(topic, featuredReadings, allReadings = [], topic
 
   const pullQuote = topic.suppressIntroPullQuote ? '' : (TOPIC_PULL_QUOTES[topic.slug] || '');
   const themeTags = TOPIC_THEME_TAGS[topic.slug] || [];
-  const insightPrompt = TOPIC_INSIGHT_PROMPTS[topic.slug] || `What is your experience with ${topic.name}?`;
 
   // Theme-matched readings, excluding anything already featured
   const featuredDaySet = new Set(topic.featuredDays || []);
@@ -306,26 +303,6 @@ ${cards}
         </div>`;
     }).join('\n');
 
-  function buildInsightCard(share, extraClass = '') {
-    const name = (share.guest_author === true || !share.display_name) ? 'Anonymous' : share.display_name;
-    const words = share.content.split(/\s+/);
-    const needsTruncation = words.length > 45;
-    const paragraphs = share.content
-      .split('\n\n')
-      .map(p => `<p>${markdownToHtml(p.trim())}</p>`)
-      .join('');
-    return `
-            <div class="insight-card${extraClass}">
-              <div class="insight-card-text" data-insight-card-text>${paragraphs}</div>
-              ${needsTruncation ? '<button type="button" class="insight-card-read-more" data-insight-read-more aria-expanded="false">Read the full reflection</button>' : ''}
-              <p class="insight-card-attribution">&mdash; ${name}</p>
-            </div>`;
-  }
-
-  const firstThreeCards = topicShares.slice(0, 3).map(s => buildInsightCard(s)).join('\n');
-  const extraCards = topicShares.slice(3).map(s => buildInsightCard(s, ' insight-card--hidden')).join('\n');
-  const hasMore = topicShares.length > 3;
-
   const featuredCards = featuredReadings.map(r => `
           <a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}" class="reading-card reading-card--outlined">
             <span class="featured-card-meta">Top rated &middot; ${r.display_date}</span>
@@ -359,16 +336,6 @@ ${photoHero({
       </div>
 
       ${topic.logic ? `<div class="prose-lora">${markdownToHtml(topic.logic)}</div>` : ''}
-
-      ${topicShares.length > 0 ? `<section class="section--md" aria-label="Member insights on ${topic.name}">
-        <p class="eyebrow">Voices of the fellowship</p>
-        <h2 class="share-heading">${insightPrompt}</h2>
-        <div class="insight-grid" data-insight-grid>
-${firstThreeCards}
-${extraCards}
-        </div>
-        ${hasMore ? '<button type="button" class="insight-show-more" data-insight-show-more>Show more community insights</button>' : ''}
-      </section>` : ''}
 
     </article>
 

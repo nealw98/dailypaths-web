@@ -69,22 +69,6 @@ So you hand it over again. **Easy Does It.** Each time, a little more stays hand
 
 For many of us, the picture of a Higher Power slowly changes from a rule-keeper in the sky to something more like steady, patient care. It might be the sense of safety in a meeting, feeling understood by a daily reading, or a quiet moment on a walk when your chest feels less tight. You will still dislike some of what happens, and you will still make mistakes. But you don’t have to run the whole universe with your worried mind.
 
-## Voices of the fellowship
-
-::: story
-### What does it look like for me to trust a Higher Power today?
-
-I was at my first meeting when the person leading the group mentioned God. I leaned back and thought to myself, “here we go.” Out comes the religion. I knew I needed help and the people in the room understood how I felt, but when I heard the word “God,” I cringed. They said I could take the parts of the program that seemed like useful advice and ignore the rest. I wasn’t looking for a spiritual awakening. I was there because my life was a mess and I thought these people had a secret to making someone else stop drinking.
-
-I spent most of my time trying to think three steps ahead of everyone else in my house. I felt like if I stopped thinking for even a second, everything would collapse. For years, I believed that if I just thought hard enough, I could figure out a logical way out of any problem. I relied entirely on myself. Then one day, my phone wouldn’t stop ringing with problems. The school called, the landlord called, and my bank called. Usually, I had a lie or a fix or just something to smooth things over. My boss had recently talked to me and wanted to know why I looked so tired. But that day, I just stood in my kitchen and cried. I was out of energy and out of ideas. I had hit a wall. I felt empty and defeated.
-
-I decided to try a small experiment to see if the world would actually end if I stopped managing it. The people in Al-Anon told me to surrender and turn it over. I wasn’t sure what that meant, but I was willing to try anything. This one time, I was in a conflict with a relative. I don’t even remember what the fight was about, but I was sure I was right. I think it was my mom’s birthday. Usually, I would send constant texts explaining my side until they gave in. I would spend hours rehearsing what to say to convince them without making them angry. This time, however, I decided to do nothing for forty-eight hours. I told myself I wouldn’t touch the situation or even think about a response.The first night was hard. I kept getting texts from them trying to keep the argument going. I simply texted that I’d talk about it tomorrow and to have a good night. I was anxious because of the silence. What were they thinking? I kept wanting to pick up the phone just to feel like I was doing something. But the next day, that relative called me. They didn’t yell. They apologized for their part in the fight. I hadn’t done anything to make that happen. It happened because I stayed out of the way. It was a strange feeling to see a problem resolve itself when I left it alone.
-
-That was the first time I considered a higher power might be at work when I got out of the way. I could resign from the fight and let God take care of what happens. I started to think that I could let go of things and trust the results without needing to manage everything. I realized I didn’t have to resolve everything or figure everything out. When I looked back, the best things that had happened lately were the ones I hadn’t forced.
-
-— Carol M.
-:::
-
 ## Readings to go further
 
 - [February 8: Acting As If](/february-8-acting-as-if/)

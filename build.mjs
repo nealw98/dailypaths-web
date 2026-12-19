@@ -25,7 +25,6 @@ import { fetchAllSteps } from './helpers/fetch-steps.mjs';
 import { fetchAllThemes } from './helpers/fetch-themes.mjs';
 import { fetchReadingRatings } from './helpers/fetch-ratings.mjs';
 import { fetchAdjustedFavoriteScores } from './helpers/monthly-favorites.mjs';
-import { fetchApprovedShares } from './helpers/fetch-shares.mjs';
 import { dayToSlug, readingSlug, stepRecordSlug, useFrozenReadingSlugs } from './helpers/slug-utils.mjs';
 import { loadReadingSlugs, createSlugResolver } from './helpers/reading-slugs.mjs';
 import { generateSitemap, generateRobotsTxt } from './helpers/seo.mjs';
@@ -167,13 +166,6 @@ if (favorites) {
   saveFavoritesSnapshot(favoritesPath, ratingsMap, new Date().toISOString().split('T')[0]);
   console.log(`  Captured ${ratingsMap.size} days`);
 }
-
-// Fetch approved member shares for principle pages
-console.log('Fetching member shares from Supabase...');
-const sharesMap = await fetchApprovedShares().catch(err => {
-  console.warn('  Shares fetch failed, using hardcoded defaults:', err.message);
-  return new Map();
-});
 
 // --- Step 2: Clean and create output directory ---
 console.log('Preparing output directory...');
@@ -348,12 +340,9 @@ for (const topic of TOPICS) {
       .filter(Boolean);
   }
 
-  // Get approved shares for this theme (most recent first)
-  const topicShares = sharesMap.get(topic.slug) || [];
-
   writePage(
     join(outDir, themePath(topic.slug).replace(/^\/+|\/+$/g, ''), 'index.html'),
-    renderTopicPage(topic, featuredReadings, readings, topicShares)
+    renderTopicPage(topic, featuredReadings, readings)
   );
 }
 
