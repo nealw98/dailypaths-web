@@ -2,6 +2,7 @@
 title: "Step Eleven: Seeking Guidance Through Prayer and Meditation"
 description: "Step Eleven explores prayer, meditation, conscious contact with a Higher Power, and seeking guidance for the next right step."
 step_page: "/steps/al-anon-step-11-connection/"
+share_image: "/assets/articles/step-11-hero.jpg"
 ---
 
 Having established a foundation of self-honesty, willingness, amends, and daily self-awareness through the first ten Steps, we arrive at Step Eleven.
