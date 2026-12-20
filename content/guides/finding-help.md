@@ -2,7 +2,8 @@
 title: "Finding Help: Could Al-Anon Be for You?"
 subtitle: "Finding help when someone else’s drinking is affecting your life."
 summary: "A guide to recognizing the effects of someone else’s drinking, finding an Al-Anon meeting, and using the Steps, sponsorship, fellowship, and daily practice."
-description: "Finding help when someone else’s drinking is affecting your life."
+seo_title: "Is Al-Anon for Me? Help When Someone Drinks"
+description: "Is someone else’s drinking affecting your life? How to tell if Al-Anon could help, find a meeting, and what the Steps, sponsors and fellowship offer."
 author: ""
 hero_image: "/assets/story-room/1a3ed39e-9822-4e34-9175-f8e3899cd306.webp"
 hero_alt: "A man helps a woman find her way by pointing to a listing on an office building directory. The candid moment illustrates accepting guidance when you’re unsure where to begin."
@@ -40,7 +41,7 @@ Perhaps you’ve spent enormous effort trying to help the person you love. Askin
 
 But you’re living with the worry, anger, and uncertainty now. You need somewhere to tell the truth about how you’re doing. Hearing how others have handled similar situations may help you stop taking responsibility for things you can’t manage and see a choice that is yours to make.
 
-> You don’t have to wait for someone else to change before you begin your own recovery.
+> “You don’t have to wait for someone else to change before you begin your own recovery.”
 
 Seeking help doesn’t mean you caused the drinking or failed the person. It doesn’t decide the future of your relationship for you.
 
@@ -107,7 +108,7 @@ Reading about a principle can help you understand it. At a meeting, you hear wha
 
 Members share what they have learned, including the times an old habit returned. No single person has the answer to your life. Over time, familiar faces and honest conversations give you people to turn to when a difficult moment comes between meetings.
 
-> The fellowship passes along what its members have learned by living it.
+> “The fellowship passes along what its members have learned by living it.”
 
 ### The Twelve Steps: turning toward your own life
 
