@@ -11,6 +11,9 @@
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   <!-- The SEO check box (runs in the browser only). -->
   <script src="seo-check.js"></script>
+  <!-- The article and guide preview: the real site page, drawn as the build draws it. -->
+  <script src="vendor/marked.umd.js"></script>
+  <script src="live-preview.js"></script>
   <script>
   (function () {
     // The preview uses the website's own style sheets, so it looks like the live page.
@@ -142,7 +145,10 @@
               h('p', { className: 'dp-preview-note' }, 'Links to guides and related readings appear here on the live page.'))) : null)));
       },
     });
-    ['articles', 'guides', 'steps'].forEach(function (name) { CMS.registerPreviewTemplate(name, Preview); });
+    CMS.registerPreviewTemplate('steps', Preview);
+    // Articles and guides: the published page itself, with the editor's words in it.
+    var LivePreview = window.DPLivePreview(h, createClass);
+    ['articles', 'guides'].forEach(function (name) { CMS.registerPreviewTemplate(name, LivePreview); });
   })();
   </script>
 </body>
