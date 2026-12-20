@@ -214,7 +214,7 @@ export function renderGuidesPage() {
     bodyContent:`${hubBand('Guides', 'Practical help with boundaries, detachment, surrender, and finding support.')}
 <section class="dp-hub"><div class="dp-wrap">
   ${hubPart('guides-help', 'Finding help', 'Whether Al-Anon might be for you, and how to find a meeting.', findingHelp)}
-  ${hubPart('guides-skills', 'Working the program', 'Three skills most of us come back to again and again.', skills, true)}
+  ${hubPart('guides-skills', 'Working the program', 'Three skills most of us come back to again and again.', skills)}
   ${hubPart('guides-steps', 'The Twelve Steps', 'A short guide to every Step.', steps)}
   ${hubPart('guides-related', 'Related reading', 'Articles that pair well with these guides.', related)}
 </div></section>`});
