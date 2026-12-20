@@ -63,7 +63,7 @@ My Step Four inventory was the first time I took an honest look at myself. I saw
 
 Then I told my sponsor what I had written. I didn't have to leave out the parts I disliked or make them sound better. I could say what was true and have someone hear it.
 
-> I wasn't the worst person I feared I might be. I wasn't the best person I had tried to appear to be. I was real.
+> “I wasn't the worst person I feared I might be. I wasn't the best person I had tried to appear to be. I was real.”
 
 ## Making room for my own life
 
