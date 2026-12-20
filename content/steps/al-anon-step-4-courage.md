@@ -2,6 +2,7 @@
 title: "Step Four: Taking an Honest Look at Ourselves"
 description: "Step Four explores a searching and fearless moral inventory, with honesty, balance, and support from a sponsor."
 step_page: "/steps/al-anon-step-4-courage/"
+share_image: "/assets/themes/steps_hero.jpg"
 ---
 
 Having established a solid spiritual foundation in the first three acceptance Steps—admitting our powerlessness, opening our minds to hope, and deciding to trust a Power greater than ourselves—we arrive at Step Four.

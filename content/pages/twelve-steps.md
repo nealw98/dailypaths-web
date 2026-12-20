@@ -76,6 +76,7 @@ steps:
       - "Spiritual Awakening: A gradual change in how we see things, which restores our self-worth and lets us look at life with more clarity and compassion."
       - "Attraction Rather Than Promotion: We carry the message by example, through emotional stability, detachment with love, and serenity in our own lives."
       - "Principles in All Our Affairs: The program becomes a way of life, and we bring honesty, humility, and faith into every part of the day."
+share_image: "/assets/guides/twelve-steps/stone-steps-hero.webp"
 ---
 
 The Twelve Steps are Al-Anon’s program of recovery. You do not have to take them in order, or all at once. Each section below summarizes one Step; follow its link to read more, or go straight to the reflections gathered under it.

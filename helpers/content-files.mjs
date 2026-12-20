@@ -18,19 +18,17 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Marked } from 'marked';
 import yaml from 'js-yaml';
 import { wrapInLayout } from '../templates/base.mjs';
 import { LAUNCH_REVIEW } from './launch-review.mjs';
 import { keepAlAnonTogether } from './editorial-policy.mjs';
+import { esc, headingId, renderBody, contentMain, GUIDE_STYLE } from './render-markdown.mjs';
+
+export { headingId, renderBody };
 
 export const CONTENT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
 const SECTIONS = { articles: 'article', guides: 'guide', steps: 'step' };
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
-export const headingId = text => plain(text).toLowerCase()
-  .replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-');
 
 /** Every published file in content/, as the build's list of pieces. */
 export function loadContent(dir = CONTENT_DIR) {
@@ -65,102 +63,11 @@ export function loadContent(dir = CONTENT_DIR) {
   return items;
 }
 
-/** Markdown to the page's article HTML. (editor/live-preview.js repeats this and renderContentPage for the editor preview: change both.) */
-export function renderBody(markdown) {
-  const md = new Marked({ gfm: true });
-  const used = new Map();
-  const uniqueId = text => {
-    const base = headingId(text) || 'section';
-    const n = used.get(base) || 0;
-    used.set(base, n + 1);
-    return n ? `${base}-${n}` : base;
-  };
-  let figures = 0;
-  md.use({
-    renderer: {
-      heading({ tokens, depth }) {
-        const inner = this.parser.parseInline(tokens);
-        return `<h${depth} id="${uniqueId(inner)}">${inner}</h${depth}>\n`;
-      },
-      blockquote({ tokens }) {
-        return `<blockquote class="tg-thesis">${this.parser.parse(tokens)}</blockquote>\n`;
-      },
-    },
-  });
-  const blocks = [];
-  const keep = html => `\n\n<!--block:${blocks.push(html) - 1}-->\n\n`;
-  const text = String(markdown).replace(/\r\n/g, '\n').replace(/^:::[ \t]*([a-z-]+)[ \t]*(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (_, kind, arg, inner) => {
-    if (kind === 'illustration') {
-      const fields = {};
-      const lines = inner.split('\n');
-      while (lines.length && /^[a-z]+:\s/.test(lines[0])) {
-        const [, key, value] = lines.shift().match(/^([a-z]+):\s*(.*)$/);
-        fields[key] = value.trim();
-      }
-      const description = lines.join('\n').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).join('\n');
-      const n = ++figures;
-      return keep(`<figure class="story-insert"><button type="button" data-story-insert="" aria-label="Enlarge ${esc(fields.name || fields.alt)}"><img src="${esc(fields.image)}" alt="${esc(fields.alt)}" loading="lazy"${description ? ` aria-describedby="story-insert-transcript-${n}"` : ''}></button>${description ? `<div class="story-insert-transcript" id="story-insert-transcript-${n}">\n${esc(description)}</div>` : ''}</figure>`);
-    }
-    const html = md.parse(inner);
-    if (kind === 'more') return keep(`<details class="surrender-more"><summary>${esc(arg || 'More')}</summary>${html}</details>`);
-    if (kind === 'safety') return keep(`<aside class="dp-text-panel dp-text-panel--safety" aria-label="Safety information">${html}</aside>`);
-    if (kind === 'checklist') {
-      const label = html.match(/<h[2-4] id="([^"]+)"/)?.[1];
-      return keep(`<aside class="boundary-insert boundary-insert--preparation"${label ? ` aria-labelledby="${label}"` : ''}>${html}</aside>`);
-    }
-    return keep(`<aside class="dp-text-panel dp-text-panel--story" aria-label="Story insert">${html}</aside>`);
-  });
-  return md.parse(text).replace(/<!--block:(\d+)-->/g, (_, n) => blocks[n]).trim();
-}
-
-// Page design for a piece. Two guides keep the extra styling they were written with.
-const GUIDE_STYLE = {
-  boundaries: { article: 'boundaries-guide', css: ['/css/boundaries.css'] },
-  surrender: { article: 'boundaries-guide surrender-guide', body: 'prose-reading boundary-body surrender-body', css: ['/css/boundaries.css', '/css/surrender.css'] },
-};
-const OTHER_GUIDES = [
-  ['/guides/finding-help/', 'Finding Help', 'Could Al-Anon be for you?'],
-  ['/guides/surrender/', 'Surrender', 'Letting go of control over someone else’s drinking'],
-  ['/guides/detachment-with-love/', 'Detachment with Love', 'Caring without taking over'],
-  ['/guides/boundaries/', 'Setting Boundaries', 'Decide, explain, follow through'],
-];
-
 export function renderContentPage(item, { origin = '' } = {}) {
   const isGuide = item.content_type === 'guide';
   const style = (isGuide && GUIDE_STYLE[item.slug]) || {};
   const body = renderBody(item.body);
-  const article = `<article class="rd-article tg-article${style.article ? ' ' + style.article : ''}">${item.author ? `<p class="story-byline">By ${esc(item.author)}</p>` : ''}<div class="${style.body || 'tg-section prose-reading'}">\n${body}\n</div></article>`;
-
-  const sections = [...body.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => [m[1], m[2]]).filter(([, t]) => plain(t).trim());
-  const contents = isGuide && sections.length >= 4
-    ? `<div class="dp-box dp-contents"><nav class="boundary-contents" aria-label="In this guide"><h2>In this guide</h2><ul>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav></div>` : '';
-  const guides = OTHER_GUIDES.filter(g => g[0] !== item.path).slice(isGuide ? 0 : 1, 3);
-  const box = (heading, rows) => `<div class="dp-box"><h2>${heading}</h2><ul>${rows.map(r => `<li><a href="${esc(r[0])}">${esc(r[1])}</a><span>${esc(r[2])}</span></li>`).join('')}</ul></div>`;
-  const topic = item.readings_topic ? String(item.readings_topic).toLowerCase() : '';
-  const side = item.readings.slice(0, 5), more = item.readings.slice(5, 11);
-  const sidebar = [
-    contents,
-    box(isGuide ? 'Other guides' : 'Guides for this', guides),
-    side.length ? box(topic ? `Readings on ${esc(topic)}` : 'Related readings', side.map(r => [r.path, r.title, r.date])) : '',
-  ].filter(Boolean).join('\n        ');
-  const crumb = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];
-  const main = `
-  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">
-    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="${crumb[1]}">${crumb[0]}</a></p>
-    <h1 id="page-title">${esc(item.title)}</h1>
-    ${item.subtitle ? `<p class="dp-sub">${esc(item.subtitle)}</p>` : ''}
-  </div></section>
-  <section class="dp-page dp-cms"><div class="dp-wrap">
-    <div class="dp-col">
-      ${item.hero_url && !isGuide ? `<figure class="dp-hero-img"><img data-cms-hero="" src="${esc(item.hero_url)}" alt="${esc(item.hero_alt)}"></figure>` : ''}
-      ${article}
-    </div>
-    <aside class="dp-side" aria-label="Go deeper">
-        ${sidebar}
-    </aside>
-  </div></section>
-  ${more.length ? `<section class="dp-related" aria-labelledby="more-readings"><div class="dp-wrap"><h2 id="more-readings">${topic ? `More daily reflections on ${esc(topic)}` : 'More daily reflections'}</h2><div class="dp-cards">${more.map(r => `<a href="${esc(r.path)}"><span class="dp-d">${esc(r.date)}</span><span class="dp-t">${esc(r.title)}</span></a>`).join('')}</div></div></section>` : ''}
-`;
+  const main = contentMain(item);
   const description = item.description || item.summary;
   const structured = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article',

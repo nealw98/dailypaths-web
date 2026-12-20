@@ -749,6 +749,10 @@ for (const folder of ['story-room', 'uploads']) {
 
 // The article editor (Decap CMS) at /editor/. It saves into content/ in GitHub.
 cpSync(join(__dirname, 'editor'), join(outDir, 'editor'), { recursive: true });
+// Its preview pane renders text with the same code as this build.
+mkdirSync(join(outDir, 'editor', 'lib'), { recursive: true });
+cpSync(join(__dirname, 'helpers', 'render-markdown.mjs'), join(outDir, 'editor', 'lib', 'render-markdown.js'));
+cpSync(join(__dirname, 'node_modules', 'marked', 'lib', 'marked.esm.js'), join(outDir, 'editor', 'lib', 'marked.esm.js'));
 
 // Serve remaining JPG/PNG photos and diagrams as WebP
 import { optimizeImages } from './helpers/optimize-images.mjs';

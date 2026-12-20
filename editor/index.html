@@ -16,17 +16,6 @@
   <script src="live-preview.js"></script>
   <script>
   (function () {
-    // The preview uses the website's own style sheets, so it looks like the live page.
-    ['/css/style.css', '/css/soft-daylight.css', '/css/tokens/fonts.css', '/css/site-system.css', '/css/paths.css', '/css/article-content.css', '/css/inserts.css']
-      .forEach(function (href) { CMS.registerPreviewStyle(href); });
-    CMS.registerPreviewStyle('body.dp{background:#fff}.dp-preview-note{font:400 14px/1.5 var(--dp-sans);color:var(--dp-ink-2)}');
-
-    // The new design's styles only switch on when the page's <body> carries the
-    // class "dp" (the live pages all have it). The preview pane is a separate
-    // little page, so give its <body> that class too, or it falls back to the
-    // old look.
-    var siteBody = function (el) { if (el && el.ownerDocument && el.ownerDocument.body) el.ownerDocument.body.classList.add('dp'); };
-
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var para = function (s) { return String(s || '').split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()) + '</p>'; }).join(''); };
 
@@ -107,49 +96,13 @@
       toPreview: function () { return '<p><strong>[App Store] [Google Play]</strong></p>'; },
     });
 
-    var PagePreview = createClass({
-      render: function () {
-        var entry = this.props.entry, get = function (k) { return entry.getIn(['data', k]); };
-        return h('div', { className: 'dp', ref: siteBody },
-          h('section', { className: 'dp-band' }, h('div', { className: 'dp-wrap' },
-            h('h1', {}, get('title')),
-            get('subtitle') ? h('p', { className: 'dp-sub' }, get('subtitle')) : null)),
-          h('section', { className: 'dp-page dp-plain' }, h('div', { className: 'dp-wrap' }, h('div', { className: 'dp-col dp-prose' },
-            get('updated') ? h('p', { className: 'page-meta' }, 'Last updated: ' + get('updated')) : null,
-            h('div', { className: 'content-section' }, this.props.widgetFor('body'))))));
-      },
-    });
-    ['pages', 'about-project', 'support', 'privacy', 'terms', 'twelve-steps', 'essentials', 'traditions', 'concepts'].forEach(function (name) { CMS.registerPreviewTemplate(name, PagePreview); });
-
-    // The preview pane: the page's title band and reading column, as on the site.
-    var Preview = createClass({
-      render: function () {
-        var entry = this.props.entry, get = function (k) { return entry.getIn(['data', k]); };
-        var picture = get('hero_image') ? this.props.getAsset(get('hero_image')) : null;
-        var kind = this.props.collection.get('name');
-        var section = kind === 'guides' ? 'Guides' : kind === 'articles' ? 'Articles' : null;
-        return h('div', { className: 'dp', ref: siteBody },
-          h('section', { className: 'dp-band dp-band--light' }, h('div', { className: 'dp-wrap' },
-            section ? h('p', { className: 'dp-crumbs' }, h('a', {}, 'Daily Paths'), '\u00a0/\u00a0', h('a', {}, section)) : null,
-            h('h1', {}, get('title')),
-            get('subtitle') ? h('p', { className: 'dp-sub' }, get('subtitle')) : null)),
-          h('section', { className: 'dp-page dp-cms' }, h('div', { className: 'dp-wrap' }, h('div', { className: 'dp-col' },
-            picture && this.props.collection.get('name') === 'articles' ? h('figure', { className: 'dp-hero-img' }, h('img', { src: picture.toString(), alt: get('hero_alt') || '' })) : null,
-            h('article', { className: 'rd-article tg-article' },
-              get('author') ? h('p', { className: 'story-byline' }, 'By ' + get('author')) : null,
-              h('div', { className: 'tg-section prose-reading' }, this.props.widgetFor('body')))),
-            // The live page has links to guides and readings here. They are added
-            // when the site is built, so the preview only keeps their space, which
-            // keeps the text column the same width as on the site.
-            section ? h('aside', { className: 'dp-side' }, h('div', { className: 'dp-box' },
-              h('p', { className: 'dp-preview-note' }, 'Links to guides and related readings appear here on the live page.'))) : null)));
-      },
-    });
-    CMS.registerPreviewTemplate('steps', Preview);
     // Articles and guides: the published page itself, with the editor's words in it.
     var LivePreview = window.DPLivePreview(h, createClass);
     ['articles', 'guides'].forEach(function (name) { CMS.registerPreviewTemplate(name, LivePreview); });
   })();
   </script>
+  <!-- Step essays and site pages: the real page too (editor/site-preview.js). -->
+  <script type="importmap">{ "imports": { "marked": "./lib/marked.esm.js" } }</script>
+  <script type="module" src="site-preview.js"></script>
 </body>
 </html>
