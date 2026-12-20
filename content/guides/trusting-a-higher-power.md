@@ -2,6 +2,8 @@
 title: "Trusting a Higher Power"
 subtitle: ""
 summary: ""
+seo_title: "Trusting a Higher Power When You Don’t Believe"
+description: "What a Power greater than ourselves can mean, how to start when you don’t believe in God, and what trust looks like on an ordinary day."
 author: ""
 hero_image: "/assets/reflections/soft-daylight-higher-power.jpg"
 hero_alt: "A woman sitting quietly by a sunlit window"
