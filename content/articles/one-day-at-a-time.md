@@ -2,6 +2,7 @@
 title: "One Day at a Time"
 subtitle: "Through separation and uncertainty, a father learns to live one day at a time—making choices he can live with today and letting go of tomorrow’s worries."
 summary: "Through separation and uncertainty, a father learns to live one day at a time—making choices he can live with today and letting go of tomorrow’s worries."
+seo_title: "One Day at a Time: A Father’s Story of Separation"
 author: "Lance T."
 hero_image: "/assets/story-room/5fd2ea5b-c130-4076-8d39-dd1427008bb6.webp"
 hero_alt: "White curtains billow through an open window as a father and his two young daughters jump on a trampoline in a sunny backyard living one day at a time."

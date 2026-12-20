@@ -2,6 +2,7 @@
 title: "Setting Boundaries"
 subtitle: "Decide what you’ll accept, explain your limit, and follow through."
 summary: "Decide what you’ll accept, explain your limit, and follow through."
+seo_title: "How to Set Boundaries with Someone Who Drinks"
 author: "Daily Paths"
 hero_image: "/assets/themes/detachment-with-love.jpg"
 hero_alt: "A woman holding a cup on a sunlit porch, with a book and plants beside her."

@@ -2,6 +2,7 @@
 title: "Who Am I Behind the Mask?"
 subtitle: "I knew how to be what other people wanted. I wasn’t sure who I was."
 summary: "I knew how to be what other people wanted. I wasn’t sure who I was."
+seo_title: "Who Am I Behind the Mask? On People-Pleasing"
 author: ""
 hero_image: "/assets/story-room/8be39967-ae6b-48a8-9ed1-b298d28bbc62.webp"
 hero_alt: "A weary woman holds a cheerful smiling mouth on a stick in front of her face; her eyes reveal how she feels behind the mask."

@@ -2,6 +2,7 @@
 title: "Voices from the Grave"
 subtitle: "Old family rules can follow you into adult relationships. Al-Anon can help you release their authority, find your own voice, and live in the present."
 summary: "Old family rules can follow you into adult relationships. Al-Anon can help you release their authority, find your own voice, and live in the present."
+seo_title: "Voices from the Grave: Old Family Rules That Linger"
 author: "Lance W"
 hero_image: "/assets/articles/voices-from-the-grave/voices-from-the-grave-hero.webp"
 hero_alt: "A vintage telephone with its receiver off the hook beside old family photographs and letters."

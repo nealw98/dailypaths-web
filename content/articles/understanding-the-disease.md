@@ -2,6 +2,7 @@
 title: Understanding the Disease
 subtitle: Seeing alcoholism as an illness, not a moral failing.
 summary: Seeing alcoholism as an illness, not a moral failing.
+seo_title: "Is Alcoholism a Disease? What Families Should Know"
 author: Daily Paths
 hero_image: /assets/story-room/61abc885-efa2-4c9e-8862-e75c8779dcc7.webp
 hero_alt: A worried woman on the phone at her kitchen table in the evening, her

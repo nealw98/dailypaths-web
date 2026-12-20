@@ -1,7 +1,8 @@
 ---
-title: "Letting Go of The Night Shift"
+title: "Letting Go of the Night Shift"
 subtitle: "When worry keeps you rehearsing tomorrow and replaying yesterday."
 summary: "When worry keeps you rehearsing tomorrow and replaying yesterday."
+seo_title: "Can’t Sleep from Worry? Letting Go of the Night Shift"
 author: "Daily Paths"
 hero_image: "/assets/story-room/1ed912df-bc3e-46df-87dc-2ed8a2cf627b.webp"
 hero_alt: "A rested mother laughs while pouring orange juice in a busy family kitchen as her son eats breakfast at the counter and her daughter gets her backpack ready for school."

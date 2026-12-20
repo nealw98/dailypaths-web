@@ -2,6 +2,7 @@
 title: "Finding Help: Could Al-Anon Be for You?"
 subtitle: "Finding help when someone else’s drinking is affecting your life."
 summary: "A guide to recognizing the effects of someone else’s drinking, finding an Al-Anon meeting, and using the Steps, sponsorship, fellowship, and daily practice."
+seo_title: "Is Al-Anon for Me? Help When Someone Drinks"
 description: "Finding help when someone else’s drinking is affecting your life."
 author: ""
 hero_image: "/assets/story-room/1a3ed39e-9822-4e34-9175-f8e3899cd306.webp"

@@ -2,6 +2,7 @@
 title: "Trusting a Higher Power"
 subtitle: ""
 summary: ""
+seo_title: "Trusting a Higher Power When You Don’t Believe"
 author: ""
 hero_image: "/assets/reflections/soft-daylight-higher-power.jpg"
 hero_alt: "A woman sitting quietly by a sunlit window"
