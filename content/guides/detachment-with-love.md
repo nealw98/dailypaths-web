@@ -2,6 +2,8 @@
 title: "Detachment with Love"
 subtitle: "Caring about someone whose drinking affects you without making their life your responsibility."
 summary: "Caring about someone whose drinking affects you without making their life your responsibility."
+seo_title: "What Is Detachment with Love? How to Practice It"
+description: "Detachment with love means caring about someone who drinks without making their life your job. What it is, what it isn’t, and how to practice it."
 author: ""
 hero_image: "/assets/story-room/5f549fd2-9f0d-4281-950e-d803840642c4.webp"
 hero_alt: "A hot-air balloon lifts off above a meadow, its untied rope dangling beneath the basket as other balloons drift into the distance."
