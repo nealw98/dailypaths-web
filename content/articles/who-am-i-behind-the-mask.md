@@ -2,6 +2,8 @@
 title: "Who Am I Behind the Mask?"
 subtitle: "I knew how to be what other people wanted. I wasn’t sure who I was."
 summary: "I knew how to be what other people wanted. I wasn’t sure who I was."
+seo_title: "Who Am I Behind the Mask? On People-Pleasing"
+description: "I knew how to be what other people wanted, but not who I was. A personal story about people-pleasing, the fear of being found out, and taking off the mask."
 author: ""
 hero_image: "/assets/story-room/8be39967-ae6b-48a8-9ed1-b298d28bbc62.webp"
 hero_alt: "A weary woman holds a cheerful smiling mouth on a stick in front of her face; her eyes reveal how she feels behind the mask."
@@ -61,7 +63,7 @@ My Step Four inventory was the first time I took an honest look at myself. I saw
 
 Then I told my sponsor what I had written. I didn't have to leave out the parts I disliked or make them sound better. I could say what was true and have someone hear it.
 
-> I wasn't the worst person I feared I might be. I wasn't the best person I had tried to appear to be. I was real.
+> “I wasn't the worst person I feared I might be. I wasn't the best person I had tried to appear to be. I was real.”
 
 ## Making room for my own life
 

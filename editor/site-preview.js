@@ -190,5 +190,6 @@ const SitePreview = createClass({
   },
 });
 
-['articles', 'guides', 'steps'].forEach(name => CMS.registerPreviewTemplate(name, SitePreview));
+// Articles and guides have their own preview (editor/live-preview.js).
+CMS.registerPreviewTemplate('steps', SitePreview);
 ['pages', ...Object.keys(PAGE_PATHS)].forEach(name => CMS.registerPreviewTemplate(name, SitePreview));

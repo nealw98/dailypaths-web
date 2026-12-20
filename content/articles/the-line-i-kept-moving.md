@@ -2,6 +2,8 @@
 title: "The Line I Kept Moving"
 subtitle: "I thought boundaries meant cutting my mother out of my life. In Al-Anon, I began learning where she stopped and I began."
 summary: "Learning to set boundaries with my mother—and to stop disappearing in the effort to earn her love."
+seo_title: "The Line I Kept Moving: Boundaries with My Mother"
+description: "I thought a boundary meant cutting my mother out of my life. A personal story of learning where she stopped and I began."
 author: "Lance W"
 hero_image: "/assets/story-room/0dd35a35-7fba-47bc-b9f2-2ae3571a01e8.webp"
 hero_alt: "A woman sits at the dinner table with a plate of food while her adult son, cooking another meal at the stove, looks back at her over his shoulder."

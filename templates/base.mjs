@@ -116,7 +116,7 @@ export function wrapInLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeAttr(description)}">
-  <link rel="canonical" href="${canonicalUrl}">${(noindex || IS_PREVIEW) ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
+  <link rel="canonical" href="${canonicalUrl}">${(noindex || IS_PREVIEW) ? '\n  <meta name="robots" content="noindex, nofollow">' : '\n  <meta name="robots" content="max-image-preview:large">'}
   <meta name="theme-color" content="#366662">
 
   <!-- Open Graph -->

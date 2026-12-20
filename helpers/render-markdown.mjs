@@ -1,6 +1,8 @@
 // How articles, guides, Step essays and site pages turn from Markdown into the
 // page's HTML. Shared by the site build (Node) and the editor's preview pane
-// (the browser), so the preview shows exactly what will be published. Keep this
+// (the browser, for Step essays and site pages), so the preview shows exactly
+// what will be published. editor/live-preview.js still repeats renderBody and
+// contentMain for articles and guides: change it too when these change. Keep this
 // file free of Node-only imports: it may import only "marked".
 import { Marked } from 'marked';
 

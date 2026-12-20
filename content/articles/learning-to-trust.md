@@ -2,6 +2,7 @@
 title: "Learning to Trust"
 subtitle: "My husband got sober, but I was still angry and afraid. In Al-Anon, I began learning to trust my sponsor, my Higher Power, and eventually my husband."
 summary: "My husband got sober, but I was still angry and afraid. In Al-Anon, I began learning to trust my sponsor, my Higher Power, and eventually my husband."
+seo_title: "Learning to Trust After My Husband Got Sober"
 author: "Celina R"
 hero_image: "/assets/story-room/0b56fffd-a21e-462c-801d-f76dee9671a5.webp"
 hero_alt: "Two women talk at a library table; a younger woman holding a coffee cup shares while an older woman listens closely."
@@ -47,7 +48,7 @@ His family loved getting together for Sunday dinners. My sweetheart would start 
 
 My response was always something like, “What are you talking about? My sweet husband worked all night. He had so much work, and he’s just so tired. We need to let him sleep.”
 
-> I always prided myself on honesty, but I became a pretty good liar, keeping up appearances.
+> “I always prided myself on honesty, but I became a pretty good liar, keeping up appearances.”
 
 My husband had an office that the kids and I weren’t allowed in. He had very important papers, and we might mess them up. One day he was out, and curiosity got the best of me. I was hoping there were just papers in that office.
 

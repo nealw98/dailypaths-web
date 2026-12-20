@@ -1,46 +1,52 @@
 ---
-title: "The Stories We Tell Ourselves"
-subtitle: "Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them."
-summary: "Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them."
-author: "Neal W"
-hero_image: "/assets/story-room/06236c0c-8ca8-4697-afee-c5d3c266c3a2.webp"
-hero_alt: "A woman sits alone at her kitchen table late at night under a single hanging lamp, staring at her phone as she waits for a reply."
-published: "2026-12-18"
-readings_topic: "honesty & self-awareness"
+title: The Stories We Tell Ourselves
+subtitle: Fear of rejection, uncertainty, and not being enough can shape the
+  stories we tell ourselves. How to see the facts and let others help us face
+  them.
+summary: Fear of rejection, uncertainty, and not being enough can shape the
+  stories we tell ourselves. How to see the facts and let others help us face
+  them.
+seo_title: The Stories We Tell Ourselves About Rejection
+author: Daily Paths
+hero_image: /assets/story-room/06236c0c-8ca8-4697-afee-c5d3c266c3a2.webp
+hero_alt: A woman sits alone at her kitchen table late at night under a single
+  hanging lamp, staring at her phone as she waits for a reply.
+published: 2026-12-18
 readings:
-  - title: "Best Friends and Worst Enemies"
-    path: "/april-13-best-friends-and-worst-enemies/"
-    date: "April 13"
-  - title: "Both Sides of Myself"
-    path: "/april-1-both-sides-of-myself/"
-    date: "April 1"
-  - title: "Stripping Away Excuses"
-    path: "/may-5-stripping-away-excuses/"
-    date: "May 5"
-  - title: "My Way"
-    path: "/march-13-my-way/"
-    date: "March 13"
-  - title: "Well-Meaning Efforts"
-    path: "/january-10-well-meaning-efforts/"
-    date: "January 10"
-  - title: "Catching Myself"
-    path: "/july-18-catching-myself/"
-    date: "July 18"
-  - title: "The Emergency Brake"
-    path: "/october-7-the-emergency-brake/"
-    date: "October 7"
-  - title: "What I Almost Missed"
-    path: "/december-5-what-i-almost-missed/"
-    date: "December 5"
-  - title: "Becoming Aware"
-    path: "/december-16-becoming-aware/"
-    date: "December 16"
-  - title: "Paths to Recovery"
-    path: "/january-12-paths-to-recovery/"
-    date: "January 12"
-  - title: "Examining My Beliefs"
-    path: "/march-14-examining-my-beliefs/"
-    date: "March 14"
+  - title: Best Friends and Worst Enemies
+    path: /april-13-best-friends-and-worst-enemies/
+    date: April 13
+  - title: Both Sides of Myself
+    path: /april-1-both-sides-of-myself/
+    date: April 1
+  - title: Stripping Away Excuses
+    path: /may-5-stripping-away-excuses/
+    date: May 5
+  - title: My Way
+    path: /march-13-my-way/
+    date: March 13
+  - title: Well-Meaning Efforts
+    path: /january-10-well-meaning-efforts/
+    date: January 10
+  - title: Catching Myself
+    path: /july-18-catching-myself/
+    date: July 18
+  - title: The Emergency Brake
+    path: /october-7-the-emergency-brake/
+    date: October 7
+  - title: What I Almost Missed
+    path: /december-5-what-i-almost-missed/
+    date: December 5
+  - title: Becoming Aware
+    path: /december-16-becoming-aware/
+    date: December 16
+  - title: Paths to Recovery
+    path: /january-12-paths-to-recovery/
+    date: January 12
+  - title: Examining My Beliefs
+    path: /march-14-examining-my-beliefs/
+    date: March 14
+readings_topic: honesty & self-awareness
 ---
 
 Someone cancels at the last minute, and we tell ourselves we didn’t want to go anyway. We cook a special dinner, and when they don’t show up, we excuse it by saying they’re busy at work. Someone’s drinking spoils another family gathering, and by morning we have an explanation for why this time was unusual.
@@ -77,7 +83,7 @@ Minimization, rationalization, and justification are the tools of denial. They h
 
 “I had no choice” can be particularly comforting. It spares us from making a choice we dislike: saying no, allowing someone to be disappointed, or admitting we couldn’t manage everything. We may have been afraid of their reaction. We may also have been afraid of who we would be if we were no longer the person who always understood, always helped, always made it work.
 
-> An explanation doesn’t erase the impact.
+> “An explanation doesn’t erase the impact.”
 
 ## When fear fills in the blanks
 
@@ -109,7 +115,7 @@ We often find help in that shared experience. The person who has been through so
 
 More information won’t always resolve the part that hurts. We may never know exactly why someone keeps breaking a promise. We may know quite clearly that we no longer trust it.
 
-> You don’t have to know what someone is thinking to acknowledge how their behavior affects you.
+> “You don’t have to know what someone is thinking to acknowledge how their behavior affects you.”
 
 That acknowledgment can expose another story: if we understand them well enough, choose the right words, or become patient enough, we can make the relationship turn out the way we need it to. As long as the answer lies in something we haven’t tried yet, we can keep believing we control the outcome.
 

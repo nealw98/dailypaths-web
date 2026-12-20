@@ -2,6 +2,7 @@
 title: "Voices from the Grave"
 subtitle: "Old family rules can follow you into adult relationships. Al-Anon can help you release their authority, find your own voice, and live in the present."
 summary: "Old family rules can follow you into adult relationships. Al-Anon can help you release their authority, find your own voice, and live in the present."
+seo_title: "Voices from the Grave: Old Family Rules That Linger"
 author: "Lance W"
 hero_image: "/assets/articles/voices-from-the-grave/voices-from-the-grave-hero.webp"
 hero_alt: "A vintage telephone with its receiver off the hook beside old family photographs and letters."
@@ -17,7 +18,7 @@ These hauntings can take different forms. You may still relive painful experienc
 
 A belief can become ingrained in you without your realizing you have learned it. Years later, it can still control your choices, making it difficult to hear your own voice or the guidance of your Higher Power.
 
-> A voice from the grave may be one you are still trying to please.
+> “A voice from the grave may be one you are still trying to please.”
 
 The rules you grew up with can shape how you try to earn love and approval in adult relationships. You may find yourself trying to rescue or save someone, or falling into the habit of mothering, managing and manipulating them. So much of your attention goes toward pleasing the other person that you lose sight of your own wants and needs. Over time, you can lose your sense of who you are apart from that relationship.
 
@@ -41,7 +42,7 @@ In Al-Anon, the Twelve Steps are key to letting go of a past that keeps you from
 
 The key to living a life of your own, free from the rule of old pain and anger, is in your relationship with your Higher Power and your willingness to maintain that relationship.
 
-> The voices from the past can make it difficult to hear your Higher Power’s voice in the present.
+> “The voices from the past can make it difficult to hear your Higher Power’s voice in the present.”
 
 It is a matter of willingness and turning your problems over to God. It is also a willingness to listen to and talk with God, seeking the direction and serenity that come from that relationship. Why keep giving those old experiences the power to rule your life today? The goal is to “Let go and let God.”
 
@@ -49,7 +50,7 @@ It is a matter of willingness and turning your problems over to God. It is also 
 
 Let the God of your understanding lift you up and sustain you every day. Your communication and relationship with God become the center of your program. Meetings help you find support as you listen to other members’ experiences and recognize something of your own life in what they share.
 
-> Your communication and relationship with God become the center of your program.
+> “Your communication and relationship with God become the center of your program.”
 
 You can ask someone with experience in the program to be your sponsor: someone you trust who can take you through the Twelve Steps and listen when you bring them a problem. A sponsor helps you learn the program’s tools and put them to use. The Steps give you a solid foundation for your life and your relationship with your Higher Power.
 

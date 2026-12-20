@@ -11,6 +11,9 @@
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   <!-- The SEO check box (runs in the browser only). -->
   <script src="seo-check.js"></script>
+  <!-- The article and guide preview: the real site page, drawn as the build draws it. -->
+  <script src="vendor/marked.umd.js"></script>
+  <script src="live-preview.js"></script>
   <script>
   (function () {
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -93,9 +96,12 @@
       toPreview: function () { return '<p><strong>[App Store] [Google Play]</strong></p>'; },
     });
 
+    // Articles and guides: the published page itself, with the editor's words in it.
+    var LivePreview = window.DPLivePreview(h, createClass);
+    ['articles', 'guides'].forEach(function (name) { CMS.registerPreviewTemplate(name, LivePreview); });
   })();
   </script>
-  <!-- The preview pane shows the real page: same layout, styles and text rendering as the website. -->
+  <!-- Step essays and site pages: the real page too (editor/site-preview.js). -->
   <script type="importmap">{ "imports": { "marked": "./lib/marked.esm.js" } }</script>
   <script type="module" src="site-preview.js"></script>
 </body>
