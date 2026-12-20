@@ -47,7 +47,13 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   const prevSlug = readingSlug(prevReading.day_of_year, prevReading.title);
   const nextSlug = readingSlug(nextReading.day_of_year, nextReading.title);
 
-  const metaDescription = `${reading.title}: ${stripForMeta(reading.opening || reading.body)}`;
+  // Google description: the Thought for the Day leads (it is the reading's hook),
+  // then the opening of the reading fills the rest of Google's ~155 characters.
+  const thought = stripForMeta(reading.thought_for_day || '', 155);
+  const thoughtLead = thought && !/[.!?…”"]$/.test(thought) ? `${thought}.` : thought;
+  const metaDescription = thoughtLead
+    ? (thoughtLead.length < 110 ? `${thoughtLead} ${stripForMeta(reading.opening || reading.body, 154 - thoughtLead.length)}` : thoughtLead)
+    : `${reading.title}: ${stripForMeta(reading.opening || reading.body)}`;
   const structuredData = [
     readingStructuredData(reading, slug),
     breadcrumbStructuredData(reading, slug),
