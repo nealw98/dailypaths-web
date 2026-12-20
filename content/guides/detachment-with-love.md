@@ -29,7 +29,7 @@ After a while, you make decisions around problems that haven't happened yet. You
 
 Detachment begins with recognizing how much of your life this has taken over. It means giving up the job of managing another person's drinking, moods, and choices so you can attend to your own. That applies whether the person is your partner, parent, adult child, sibling, or friend. They don't have to live with you to occupy most of your thoughts.
 
-> I don’t have to live on the edge of every decision you make.
+> “I don’t have to live on the edge of every decision you make.”
 
 ## What detachment with love means
 
@@ -57,7 +57,7 @@ You have explained your point several times. Now you are correcting each accusat
 
 “We are going in circles. I'm stopping this conversation for now.” End the call or step away when it is safe. An issue that needs resolving can be addressed later; you don't have to keep arguing until the other person agrees to stop.
 
-> You don’t have to convince someone you’re right before you walk away from an argument.
+> “You don’t have to convince someone you’re right before you walk away from an argument.”
 
 ### Leave consequences where they belong
 
@@ -95,7 +95,7 @@ The next time, she still didn't lift him back into bed. But before getting into 
 She had found a way to stop rescuing him while still showing care.
 :::
 
-> The blanket asked her to give neither her back nor her night's rest—just a little kindness.
+> “The blanket asked her to give neither her back nor her night's rest—just a little kindness.”
 
 You might decline another loan and still invite your sibling to lunch. You might sit beside your adult child while they make a difficult call, leaving them to speak. Help becomes taking over when you arrange the appointment, make the call, and check afterward to see whether they followed through.
 
