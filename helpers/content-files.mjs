@@ -65,7 +65,7 @@ export function loadContent(dir = CONTENT_DIR) {
   return items;
 }
 
-/** Markdown to the page's article HTML. */
+/** Markdown to the page's article HTML. (editor/live-preview.js repeats this and renderContentPage for the editor preview: change both.) */
 export function renderBody(markdown) {
   const md = new Marked({ gfm: true });
   const used = new Map();
