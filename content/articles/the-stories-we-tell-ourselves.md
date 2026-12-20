@@ -2,6 +2,7 @@
 title: "The Stories We Tell Ourselves"
 subtitle: "Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them."
 summary: "Fear of rejection, uncertainty, and not being enough can shape the stories we tell ourselves. How to see the facts and let others help us face them."
+seo_title: "The Stories We Tell Ourselves About Rejection"
 author: "Neal W"
 hero_image: "/assets/story-room/06236c0c-8ca8-4697-afee-c5d3c266c3a2.webp"
 hero_alt: "A woman sits alone at her kitchen table late at night under a single hanging lamp, staring at her phone as she waits for a reply."
