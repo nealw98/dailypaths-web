@@ -41,7 +41,7 @@ Perhaps you’ve spent enormous effort trying to help the person you love. Askin
 
 But you’re living with the worry, anger, and uncertainty now. You need somewhere to tell the truth about how you’re doing. Hearing how others have handled similar situations may help you stop taking responsibility for things you can’t manage and see a choice that is yours to make.
 
-> You don’t have to wait for someone else to change before you begin your own recovery.
+> “You don’t have to wait for someone else to change before you begin your own recovery.”
 
 Seeking help doesn’t mean you caused the drinking or failed the person. It doesn’t decide the future of your relationship for you.
 
@@ -108,7 +108,7 @@ Reading about a principle can help you understand it. At a meeting, you hear wha
 
 Members share what they have learned, including the times an old habit returned. No single person has the answer to your life. Over time, familiar faces and honest conversations give you people to turn to when a difficult moment comes between meetings.
 
-> The fellowship passes along what its members have learned by living it.
+> “The fellowship passes along what its members have learned by living it.”
 
 ### The Twelve Steps: turning toward your own life
 
