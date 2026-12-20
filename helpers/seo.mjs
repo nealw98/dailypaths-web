@@ -112,7 +112,7 @@ export function readingStructuredData(reading, slug) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     'headline': reading.title,
-    'description': reading.opening?.replace(/\\n\\n/g, ' ').replace(/\\n/g, ' ').replace(/\*+/g, '').slice(0, 155),
+    'description': (reading.opening || reading.body || '').replace(/\\n\\n/g, ' ').replace(/\\n/g, ' ').replace(/\*+/g, '').replace(/\s+/g, ' ').trim().slice(0, 155),
     'author': {
       '@type': 'Person',
       'name': 'Neal W.'
@@ -124,6 +124,12 @@ export function readingStructuredData(reading, slug) {
         '@type': 'ImageObject',
         'url': `${BASE_URL}/assets/favicon.png`
       }
+    },
+    'image': {
+      '@type': 'ImageObject',
+      'url': `${BASE_URL}/${slug}/og.jpg`,
+      'width': 1200,
+      'height': 630
     },
     'mainEntityOfPage': {
       '@type': 'WebPage',
