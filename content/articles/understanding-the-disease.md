@@ -2,6 +2,8 @@
 title: Understanding the Disease
 subtitle: Seeing alcoholism as an illness, not a moral failing.
 summary: Seeing alcoholism as an illness, not a moral failing.
+seo_title: "Is Alcoholism a Disease? What Families Should Know"
+description: "Why alcoholism is an illness, not a moral failing, and what that means for families: we didn’t cause it, we can’t control it, and we can’t cure it."
 author: Daily Paths
 hero_image: /assets/story-room/61abc885-efa2-4c9e-8862-e75c8779dcc7.webp
 hero_alt: A worried woman on the phone at her kitchen table in the evening, her
@@ -23,5 +25,3 @@ This also takes apart some painful fantasies: “If I were thinner, nicer, stric
 Calling alcoholism a disease doesn’t excuse abuse, neglect, or harm. It helps us respond more clearly. Instead of asking, “Why are they doing this to me?” we can ask, “Given that this disease is active, what do I need to do to keep myself and others as safe as possible?” That might mean setting firmer boundaries, seeking outside help, or admitting that love alone isn’t enough.
 
 Over time, this view can ease some of the useless blame, toward the alcoholic and toward ourselves. We can still feel angry and sad; those feelings make sense. But we’re less likely to take every relapse as a direct rejection or every broken promise as proof that we don’t matter. We start to see the illness for what it is, and to see ourselves as people who deserve sanity and support, whether or not the drinker is in recovery.
-
-How did learning about alcoholism as a family disease change the way you see the drinker—and the way you see yourself?
