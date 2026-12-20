@@ -2,6 +2,8 @@
 title: "Surrender"
 subtitle: "How to stop trying to control someone else’s drinking: what powerlessness and unmanageability mean, what dropping the rope looks like, and what remains yours to do."
 summary: "How to stop trying to control someone else’s drinking: what powerlessness and unmanageability mean, what dropping the rope looks like, and what remains yours to do."
+seo_title: "How to Stop Trying to Control Someone’s Drinking"
+description: "How to stop trying to control someone else’s drinking: what powerlessness means, what dropping the rope looks like, and what is still yours to do."
 author: "Daily Paths"
 hero_image: "/assets/articles/powerlessness-hero.jpg"
 hero_alt: "A lone figure on a wide shore as gulls take flight"
@@ -68,7 +70,7 @@ You come to recognize the Three Cs:
 - You can't control it.
 - You can't cure it.
 
-> Surrender means giving up the unwinnable fight—a battle that was never yours to begin with.
+> “Surrender means giving up the unwinnable fight—a battle that was never yours to begin with.”
 
 ## What changes when you let go
 
