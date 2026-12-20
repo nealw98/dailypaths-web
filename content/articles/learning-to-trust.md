@@ -2,6 +2,7 @@
 title: "Learning to Trust"
 subtitle: "My husband got sober, but I was still angry and afraid. In Al-Anon, I began learning to trust my sponsor, my Higher Power, and eventually my husband."
 summary: "My husband got sober, but I was still angry and afraid. In Al-Anon, I began learning to trust my sponsor, my Higher Power, and eventually my husband."
+seo_title: "Learning to Trust After My Husband Got Sober"
 author: "Celina R"
 hero_image: "/assets/story-room/0b56fffd-a21e-462c-801d-f76dee9671a5.webp"
 hero_alt: "Two women talk at a library table; a younger woman holding a coffee cup shares while an older woman listens closely."
