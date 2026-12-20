@@ -32,7 +32,7 @@ Meetings generally give people room to speak without interruption or advice. If 
 
 The practice is to listen and share experience, leaving each person to decide what applies to their own life. Someone's account of a difficult conversation may give you an idea to consider without telling you what to do. Al-Anon's [guidance for groups](https://al-anon.org/pdf/G8a.pdf) encourages careful listening and avoiding advice.
 
-> You do not need to turn your life into a clear story before you attend.
+> “You do not need to turn your life into a clear story before you attend.”
 
 ## Listening—and speaking if you choose
 
@@ -86,7 +86,7 @@ Members may stay to talk afterward, and Al-Anon encourages newcomers to ask ques
 
 You might leave relieved, or go home unsure what to make of it. Hearing people talk openly about things you rarely discuss can be tiring. Give yourself some time before deciding whether the meeting was useful.
 
-> The details do not have to match for something to be useful.
+> “The details do not have to match for something to be useful.”
 
 Groups differ in their format and atmosphere. Al-Anon [suggests trying at least six different meetings](https://al-anon.org/information-series/welcome-newcomers/) before deciding whether the program is for you. That gives you a chance to hear different people and become more familiar with the experience. You do not have to describe the first meeting as wonderful to consider going again.
 
