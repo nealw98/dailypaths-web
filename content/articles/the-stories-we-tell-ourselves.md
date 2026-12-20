@@ -78,7 +78,7 @@ Minimization, rationalization, and justification are the tools of denial. They h
 
 “I had no choice” can be particularly comforting. It spares us from making a choice we dislike: saying no, allowing someone to be disappointed, or admitting we couldn’t manage everything. We may have been afraid of their reaction. We may also have been afraid of who we would be if we were no longer the person who always understood, always helped, always made it work.
 
-> An explanation doesn’t erase the impact.
+> “An explanation doesn’t erase the impact.”
 
 ## When fear fills in the blanks
 
@@ -110,7 +110,7 @@ We often find help in that shared experience. The person who has been through so
 
 More information won’t always resolve the part that hurts. We may never know exactly why someone keeps breaking a promise. We may know quite clearly that we no longer trust it.
 
-> You don’t have to know what someone is thinking to acknowledge how their behavior affects you.
+> “You don’t have to know what someone is thinking to acknowledge how their behavior affects you.”
 
 That acknowledgment can expose another story: if we understand them well enough, choose the right words, or become patient enough, we can make the relationship turn out the way we need it to. As long as the answer lies in something we haven’t tried yet, we can keep believing we control the outcome.
 
