@@ -11,7 +11,7 @@ published: "2026-12-15"
 readings: []
 ---
 
-> What matters is the willingness to stop relying solely on ourselves.
+> “What matters is the willingness to stop relying solely on ourselves.”
 
 ## When “God” is the hard part
 
@@ -19,7 +19,7 @@ For a lot of us, trusting a Higher Power doesn’t start with trust. It starts w
 
 That reaction is common, and it doesn’t disqualify you. Most of the people in that room started with doubts of their own.
 
-> We don’t get talked into trust. We usually get worn into it.
+> “We don’t get talked into trust. We usually get worn into it.”
 
 ## What Al-Anon means by a Higher Power
 
@@ -59,7 +59,7 @@ Some days it looks like crying in the shower and going to a meeting anyway. Some
 
 Looking back on the worst seasons, many of us see that we were given what we needed to get through them **one day at a time**: people, meetings, the right words, a little strength we didn’t know we had.
 
-> Faith doesn’t promise it will work out the way I want. It promises I won’t be alone in whatever happens. *(March 21, The Principle of Faith)*
+> “Faith doesn’t promise it will work out the way I want. It promises I won’t be alone in whatever happens.” *(March 21, The Principle of Faith)*
 
 ## Taking it back, and trying again
 
