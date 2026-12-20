@@ -1,17 +1,15 @@
 ---
 title: "Trusting a Higher Power"
-subtitle: ""
-summary: ""
+subtitle: "What Al-Anon means by a Power greater than ourselves, how to start when you don’t believe, and what trust looks like on an ordinary day."
+summary: "What Al-Anon means by a Power greater than ourselves, how to start when you don’t believe, and what trust looks like on an ordinary day."
 seo_title: "Trusting a Higher Power When You Don’t Believe"
 description: "What a Power greater than ourselves can mean, how to start when you don’t believe in God, and what trust looks like on an ordinary day."
-author: ""
+author: "Daily Paths"
 hero_image: "/assets/reflections/soft-daylight-higher-power.jpg"
 hero_alt: "A woman sitting quietly by a sunlit window"
 published: "2026-12-15"
 readings: []
 ---
-
-What Al-Anon means by a Power greater than ourselves, how to start when you don’t believe, and what trust looks like on an ordinary day.
 
 > What matters is the willingness to stop relying solely on ourselves.
 
