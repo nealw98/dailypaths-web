@@ -70,7 +70,7 @@ You come to recognize the Three Cs:
 - You can't control it.
 - You can't cure it.
 
-> Surrender means giving up the unwinnable fight—a battle that was never yours to begin with.
+> “Surrender means giving up the unwinnable fight—a battle that was never yours to begin with.”
 
 ## What changes when you let go
 
