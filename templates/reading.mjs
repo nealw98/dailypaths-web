@@ -225,7 +225,7 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
 ${keepReadingHtml}`;
 
   return wrapInLayout({
-    title: `${reading.title} – Al-Anon Daily Reflection for ${reading.display_date} | Daily Paths`,
+    title: `${reading.display_date} Al-Anon Reading: ${reading.title}`,
     description: metaDescription,
     canonicalPath: typographyPreview ? TYPOGRAPHY_REVIEW_PATH : `/${slug}/`,
     bodyContent: typographyPreview ? bodyContent.replaceAll('prose-lora', 'prose-reading') : bodyContent,
