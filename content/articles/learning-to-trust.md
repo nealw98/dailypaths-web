@@ -48,7 +48,7 @@ His family loved getting together for Sunday dinners. My sweetheart would start 
 
 My response was always something like, “What are you talking about? My sweet husband worked all night. He had so much work, and he’s just so tired. We need to let him sleep.”
 
-> I always prided myself on honesty, but I became a pretty good liar, keeping up appearances.
+> “I always prided myself on honesty, but I became a pretty good liar, keeping up appearances.”
 
 My husband had an office that the kids and I weren’t allowed in. He had very important papers, and we might mess them up. One day he was out, and curiosity got the best of me. I was hoping there were just papers in that office.
 
