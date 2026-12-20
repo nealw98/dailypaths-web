@@ -26,7 +26,12 @@ jobs:
       contents: write
 
     steps:
+      # Build the branch as it is now, not the commit that started this run.
+      # When several edits are published in a row, the runs queue up; a run that
+      # built an older commit would clash with the newer build already pushed.
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v5
         with:
@@ -48,15 +53,32 @@ jobs:
         run: node scripts/check-sitemap.mjs docs
 
       - name: Commit and push if changed
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SITE_ENV: production
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/ seo-lastmod.json data/favorites-snapshot.json data/reading-slugs.json
-          if git diff --staged --quiet; then
-            echo "No changes to deploy"
-          else
+          # docs/ is generated, so if 2.0 moved on while this ran (an edit was
+          # published), don't try to merge two builds: start again from the
+          # newest 2.0 and build it once more. Up to 3 tries.
+          for attempt in 1 2 3; do
+            git add docs/ seo-lastmod.json data/favorites-snapshot.json data/reading-slugs.json
+            if git diff --staged --quiet; then
+              echo "No changes to deploy"
+              exit 0
+            fi
             git commit -m "Daily rebuild — $(date -u +'%Y-%m-%d %H:%M UTC')"
-            # An article may have been published while this ran; build on top of it.
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push
-          fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "2.0 changed while building (try $attempt); rebuilding from the newest 2.0"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard FETCH_HEAD
+            npm ci
+            node build.mjs
+            node scripts/check-sitemap.mjs docs
+          done
+          echo "Could not push after 3 tries"
+          exit 1
