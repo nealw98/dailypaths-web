@@ -17,7 +17,12 @@ export function renderMonthArchivePage(monthIndex, readings) {
   const next = MONTHS[(monthIndex + 1) % 12];
 
   const cap = m => m[0].toUpperCase() + m.slice(1);
-  const stepReadings = readings.filter(r => (r.step_theme || '').trim() === `Step ${step.number}`)
+  // Only this month's days. February 29 carries a Step One reading, but it belongs
+  // on the February page (listed under "Also in February"), not with January's.
+  const firstDay = DAYS_IN_MONTH.slice(0, monthIndex).reduce((a, b) => a + b, 0) + 1;
+  const lastDay = firstDay + DAYS_IN_MONTH[monthIndex] - 1;
+  const inMonth = r => r.day_of_year >= firstDay && r.day_of_year <= lastDay;
+  const stepReadings = readings.filter(r => inMonth(r) && (r.step_theme || '').trim() === `Step ${step.number}`)
     .sort((a, b) => a.day_of_year - b.day_of_year);
   const item = (r, theme = '') => {
     let day = r.day_of_year;
@@ -29,10 +34,8 @@ export function renderMonthArchivePage(monthIndex, readings) {
   const readingItems = stepReadings.map(r => item(r));
   // The last days of each month carry that month's Tradition and Concept readings.
   // They are listed here too, so every day in the month's 1-31 row can be found.
-  const firstDay = DAYS_IN_MONTH.slice(0, monthIndex).reduce((a, b) => a + b, 0) + 1;
-  const lastDay = firstDay + DAYS_IN_MONTH[monthIndex] - 1;
   const inStep = new Set(stepReadings.map(r => r.day_of_year));
-  const otherReadings = readings.filter(r => r.day_of_year >= firstDay && r.day_of_year <= lastDay && !inStep.has(r.day_of_year))
+  const otherReadings = readings.filter(r => inMonth(r) && !inStep.has(r.day_of_year))
     .sort((a, b) => a.day_of_year - b.day_of_year);
   const themeName = t => String(t || '').trim().replace(/\b(\d+)\b/, m => STEP_WORDS[Number(m) - 1] || m);
   const otherThemes = [...new Set(otherReadings.map(r => themeName(r.step_theme)).filter(Boolean))];
