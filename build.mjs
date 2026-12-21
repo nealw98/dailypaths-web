@@ -765,10 +765,13 @@ console.log(`Breadcrumbs added to ${addBreadcrumbs({ outDir, origin: BASE_URL })
 
 // Index of articles, guides and Step pages for the site-wide search page
 import { buildSiteSearchIndex } from './helpers/site-search.mjs';
+import { INDEXNOW_KEY } from './helpers/indexnow.mjs';
 console.log(`Site search: ${buildSiteSearchIndex(outDir)} pages indexed`);
 
 // CNAME for GitHub Pages custom domain
 if (!IS_PREVIEW) writeFileSync(join(outDir, 'CNAME'), 'dailypaths.org', 'utf-8');
+// IndexNow key file: proves to Bing that we own the site (see helpers/indexnow.mjs)
+if (!IS_PREVIEW) writeFileSync(join(outDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, 'utf-8');
 
 // --- Done ---
 const elapsed = ((Date.now() - start) / 1000).toFixed(2);
