@@ -28,6 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Remember which pages existed (and their fingerprints) before this build,
+      # so the IndexNow step at the end can tell Bing exactly what changed.
+      - name: Remember page fingerprints before the build
+        run: cp seo-lastmod.json "$RUNNER_TEMP/seo-lastmod-before.json"
+
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -60,3 +65,14 @@ jobs:
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
+
+      # Tell Bing (IndexNow) which pages changed, so it re-reads them within hours
+      # instead of weeks. Waits briefly for GitHub Pages to publish first.
+      # It never fails the build: if it can't reach Bing, the sitemap still works.
+      - name: Tell Bing which pages changed (IndexNow)
+        continue-on-error: true
+        env:
+          SITE_ENV: production
+        run: |
+          sleep 90
+          node scripts/indexnow-submit.mjs "$RUNNER_TEMP/seo-lastmod-before.json" seo-lastmod.json
