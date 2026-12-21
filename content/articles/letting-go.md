@@ -2,7 +2,7 @@
 title: "Letting Go of the Night Shift"
 subtitle: "When worry keeps you rehearsing tomorrow and replaying yesterday."
 summary: "When worry keeps you rehearsing tomorrow and replaying yesterday."
-seo_title: "Can’t Sleep from Worry? Letting Go of the Night Shift"
+seo_title: "Can’t Sleep from Worry? Let Go of the Night Shift"
 description: "Lying awake replaying yesterday and rehearsing tomorrow? How to let go of the worry that keeps you on the night shift for someone else’s life."
 author: "Daily Paths"
 hero_image: "/assets/story-room/1ed912df-bc3e-46df-87dc-2ed8a2cf627b.webp"
