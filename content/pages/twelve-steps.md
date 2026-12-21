@@ -1,7 +1,7 @@
 ---
 title: "The Twelve Steps of Al-Anon"
 subtitle: "Key takeaways and core principles for each Step, with links to explore each Step and its daily reflections."
-seo_title: "The 12 Steps of Al-Anon: Key Takeaways for Each Step"
+seo_title: "Al-Anon 12 Steps: Key Takeaways for Each Step"
 description: "The 12 Steps of Al-Anon at a glance: the key takeaways and core principle of each Step, with links to the full Step and its daily reflections."
 steps:
   - title: "Powerlessness & Unmanageability"
