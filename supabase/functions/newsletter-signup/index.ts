@@ -6,22 +6,22 @@ const messageText=()=>sendingConfigured()?"Almost done. Check your email and tap
 async function sendConfirmation(email:string,token:string,site:string){
  const link=site+'/email/confirm/?token='+token;
  const text='Thanks for signing up for Daily Paths.\n\nPlease confirm your email address by opening this link:\n'+link+'\n\nIf you did not sign up, you can ignore this message and nothing more will be sent.\n\nDaily Paths';
- // Matches the website: warm-white paper, olive accent, Newsreader / Cormorant / Manrope (web fonts load in Apple Mail; others use the fallbacks).
- const serif="Newsreader,Georgia,'Times New Roman',serif", wordmark="'Cormorant Garamond',Georgia,'Times New Roman',serif", sans="Manrope,'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif";
- const face=(family:string,style:string,weight:string,file:string)=>'@font-face{font-family:'+family+';font-style:'+style+';font-weight:'+weight+';src:url(https://dailypaths.org/assets/fonts/'+file+') format("woff2"),url(https://daily-paths-soft-daylight.nealw98.chatgpt.site/assets/fonts/'+file+') format("woff2");}';
- const css=face('Newsreader','normal','400 600','newsreader-normal-latin.woff2')+face('"Cormorant Garamond"','italic','500 600','cormorant-garamond-italic-latin.woff2')+face('"Daily Paths Wordmark"','italic','600','cormorant-garamond-italic-latin.woff2')+face('Manrope','normal','400 600','manrope-normal-latin.woff2');
+ // Matches the website (css/paths.css): white page, teal #366662, Source Serif 4 and Public Sans (web fonts load in Apple Mail; others use the fallbacks).
+ const serif="'Source Serif 4',Georgia,'Times New Roman',serif", sans="'Public Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+ const face=(family:string,weight:string,file:string)=>'@font-face{font-family:'+family+';font-style:normal;font-weight:'+weight+';src:url(https://dailypaths.org/assets/fonts/'+file+') format("woff2");}';
+ const css=face('"Source Serif 4"','200 900','source-serif-4-latin.woff2')+face('"Public Sans"','100 900','public-sans-latin.woff2');
  const html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Please confirm your Daily Paths email updates</title><style>'+css+'</style></head>'
-  +'<body style="margin:0;padding:0;background-color:#faf9f5;">'
-  +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#faf9f5"><tr><td align="center" style="padding:32px 20px 40px 20px;">'
-  +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:540px;">'
-  +'<tr><td style="padding:0 0 18px 0;border-bottom:1px solid #dfdfd3;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-  +'<td valign="middle" style="padding-right:12px;"><img src="https://dailypaths.org/assets/app-icon.png" width="42" height="42" alt="" border="0" style="display:block;border-radius:9px;"></td>'
-  +'<td valign="middle" style="font-family:\'Daily Paths Wordmark\','+wordmark+';font-style:italic;font-weight:600;font-size:28px;line-height:34px;letter-spacing:-0.35px;color:#444e34;">Daily Paths</td></tr></table></td></tr>'
-  +'<tr><td style="padding:32px 0 0 0;font-family:'+serif+';font-weight:500;font-size:30px;line-height:35px;letter-spacing:-0.3px;color:#34382e;">Please confirm your email.</td></tr>'
-  +'<tr><td style="padding:14px 0 0 0;font-family:'+serif+';font-size:19px;line-height:30px;color:#34382e;">Thanks for signing up. Confirm your address, and we&rsquo;ll send you a short note with each new daily reflection, with a link to read it on the site.</td></tr>'
-  +'<tr><td style="padding:26px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#444e34" style="background-color:#444e34;border-radius:2px;"><a href="'+link+'" style="display:inline-block;padding:14px 24px;font-family:'+sans+';font-size:15px;line-height:20px;font-weight:500;color:#ffffff;text-decoration:none;">Confirm my email address</a></td></tr></table></td></tr>'
-  +'<tr><td style="padding:26px 0 0 0;font-family:'+sans+';font-size:13px;line-height:21px;color:#66685d;">If the button doesn&rsquo;t work, copy this link into your browser:<br><a href="'+link+'" style="color:#444e34;text-decoration:underline;word-break:break-all;">'+link+'</a></td></tr>'
-  +'<tr><td style="padding:28px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dfdfd3;padding-top:16px;font-family:'+sans+';font-size:13px;line-height:21px;color:#66685d;">If you didn&rsquo;t sign up, you can ignore this message. Nothing more will be sent.</td></tr></table></td></tr>'
+  +'<body style="margin:0;padding:0;background-color:#ffffff;">'
+  +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff"><tr><td align="center" style="padding:24px 20px 40px 20px;">'
+  +'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">'
+  +'<tr><td style="padding:0 0 18px 0;border-bottom:1px solid #dde7e4;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+  +'<td valign="middle" style="padding-right:10px;"><img src="https://dailypaths.org/assets/app-icon.png" width="32" height="32" alt="" border="0" style="display:block;border-radius:7px;"></td>'
+  +'<td valign="middle" style="font-family:'+serif+';font-weight:700;font-size:21px;line-height:28px;letter-spacing:-0.2px;color:#1c2826;">Daily Paths</td></tr></table></td></tr>'
+  +'<tr><td style="padding:32px 0 0 0;font-family:'+serif+';font-weight:600;font-size:34px;line-height:39px;letter-spacing:-0.5px;color:#1c2826;">Please confirm your email.</td></tr>'
+  +'<tr><td style="padding:14px 0 0 0;font-family:'+serif+';font-size:19px;line-height:32px;color:#1c2826;">Thanks for signing up. Confirm your address, and we&rsquo;ll send you a short note with each new daily reflection, with a link to read it on the site.</td></tr>'
+  +'<tr><td style="padding:26px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#366662" style="background-color:#366662;border-radius:4px;"><a href="'+link+'" style="display:inline-block;padding:14px 22px;font-family:'+sans+';font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">Confirm my email address</a></td></tr></table></td></tr>'
+  +'<tr><td style="padding:26px 0 0 0;font-family:'+sans+';font-size:14px;line-height:22px;color:#4d5a58;">If the button doesn&rsquo;t work, copy this link into your browser:<br><a href="'+link+'" style="color:#114e52;text-decoration:underline;word-break:break-all;">'+link+'</a></td></tr>'
+  +'<tr><td style="padding:28px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:16px;font-family:'+sans+';font-size:14px;line-height:22px;color:#4d5a58;">If you didn&rsquo;t sign up, you can ignore this message. Nothing more will be sent.</td></tr></table></td></tr>'
   +'</table></td></tr></table></body></html>';
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+resendKey(),'Content-Type':'application/json'},body:JSON.stringify({from:fromAddress(),reply_to:[Deno.env.get('NEWSLETTER_REPLY_TO')||'support@dailypaths.org'],to:[email],subject:'Please confirm your Daily Paths email updates',text,html})});
  return r.ok;
