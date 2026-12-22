@@ -28,9 +28,18 @@ function makeExcerpt(raw: string): string {
   return out;
 }
 
+// Labels a website link so Mixpanel and Google Analytics can count visits from this email, and which link was clicked.
+function trackedLink(path: string, content: 'todays_reflection' | 'worth_reading'): string {
+  const u = new URL(path, SITE);
+  u.searchParams.set('utm_source', 'daily_email');
+  u.searchParams.set('utm_medium', 'email');
+  u.searchParams.set('utm_content', content);
+  return u.href;
+}
+
 function buildEmail(r: { title: string; date: string; thought: string; slug: string }, unsubscribeUrl: string, excerpt = '', featured: Featured | null = null) {
-  const link = `${SITE}/${r.slug}/`;
-  const featuredLink = featured ? `${SITE}${featured.path}` : '';
+  const link = trackedLink(`/${r.slug}/`, 'todays_reflection');
+  const featuredLink = featured ? trackedLink(featured.path, 'worth_reading') : '';
   const featuredCta = featured ? (featured.kind === 'guide' ? 'Read the guide' : 'Read the article') : '';
   // Same look as the website (css/paths.css): white page, teal #366662, Source Serif 4 for reading, Public Sans for labels.
   // Web fonts load in Apple Mail and a few others; everywhere else the fallbacks are used.
@@ -54,12 +63,12 @@ function buildEmail(r: { title: string; date: string; thought: string; slug: str
       + `<div style="${label}color:#1c2826;">Thought for the Day</div>`
       + `<div style="padding-top:8px;font-family:${serif};font-size:22px;line-height:32px;color:#1c2826;">${esc(r.thought)}</div></td></tr></table></td></tr>`
     + (excerpt ? `<tr><td style="padding:26px 0 0 0;font-family:${serif};font-size:19px;line-height:32px;color:#1c2826;">${esc(excerpt)}</td></tr>` : '')
-    + `<tr><td style="padding:26px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#366662" style="background-color:#366662;border-radius:4px;"><a href="${link}" style="display:inline-block;padding:14px 22px;font-family:${sans};font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">Read today&rsquo;s reflection</a></td></tr></table></td></tr>`
+    + `<tr><td style="padding:26px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#366662" style="background-color:#366662;border-radius:4px;"><a href="${esc(link)}" style="display:inline-block;padding:14px 22px;font-family:${sans};font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">Read today&rsquo;s reflection</a></td></tr></table></td></tr>`
     + (featured ? `<tr><td style="padding:40px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:24px;">`
       + `<div style="${label}color:#4d5a58;">Worth reading</div>`
       + `<div style="padding-top:8px;font-family:${serif};font-weight:600;font-size:24px;line-height:30px;letter-spacing:-0.2px;color:#1c2826;">${esc(featured.title)}</div>`
       + `<div style="padding-top:6px;font-family:${sans};font-size:16px;line-height:25px;color:#4d5a58;">${esc(featured.description)}</div>`
-      + `<div style="padding-top:12px;font-family:${sans};font-size:16px;line-height:22px;font-weight:600;"><a href="${featuredLink}" style="color:#114e52;text-decoration:underline;">${featuredCta}</a></div>`
+      + `<div style="padding-top:12px;font-family:${sans};font-size:16px;line-height:22px;font-weight:600;"><a href="${esc(featuredLink)}" style="color:#114e52;text-decoration:underline;">${featuredCta}</a></div>`
       + `</td></tr></table></td></tr>` : '')
     + `<tr><td style="padding:36px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:16px;font-family:${sans};font-size:14px;line-height:22px;color:#4d5a58;">`
     + `You&rsquo;re receiving this because you signed up for Daily Paths email updates.<br>`
