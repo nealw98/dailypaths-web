@@ -1,5 +1,6 @@
 ---
 title: "Step Three: Trusting Our Lives to a Higher Power"
+seo_title: "Al-Anon Step 3: Trusting a Higher Power"
 description: "Step Three explores the decision to turn our will and lives over to a Higher Power, one person and one problem at a time."
 step_page: "/steps/al-anon-step-3-faith/"
 ---
