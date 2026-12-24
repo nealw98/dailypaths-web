@@ -96,6 +96,15 @@
       toPreview: function () { return '<p><strong>[App Store] [Google Play]</strong></p>'; },
     });
 
+    // After something is published from the Workflow tab, Decap thinks it has
+    // already loaded that collection's list, and shows only what was just
+    // published. So load the editor afresh the next time a list is opened.
+    var published = false;
+    CMS.registerEventListener({ name: 'postPublish', handler: function () { published = true; } });
+    window.addEventListener('hashchange', function () {
+      if (published && /^#\/collections\/[^/]+\/?$/.test(location.hash)) location.reload();
+    });
+
     // Articles and guides: the published page itself, with the editor's words in it.
     var LivePreview = window.DPLivePreview(h, createClass);
     ['articles', 'guides'].forEach(function (name) { CMS.registerPreviewTemplate(name, LivePreview); });
