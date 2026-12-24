@@ -1,5 +1,6 @@
 ---
 title: "Step Eight: Becoming Willing to Make Amends"
+seo_title: "Al-Anon Step 8: Willing to Make Amends"
 description: "Step Eight explores sorting out responsibility, making a list of those harmed, and becoming willing to make amends."
 step_page: "/steps/al-anon-step-8-responsibility/"
 ---
