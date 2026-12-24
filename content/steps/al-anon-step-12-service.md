@@ -1,8 +1,9 @@
 ---
 title: "Step Twelve: Living the Steps and Sharing What Helps"
-seo_title: "Al-Anon Step Twelve: Carrying the Message"
-description: "Step Twelve explores spiritual awakening, carrying the message through attraction, and practicing recovery principles in daily life."
-step_page: "/steps/al-anon-step-12-service/"
+step_page: /steps/al-anon-step-12-service/
+seo_title: "Al-Anon Step 12: Carrying the Message"
+description: Step Twelve explores spiritual awakening, carrying the message
+  through attraction, and practicing recovery principles in daily life.
 ---
 
 Step Twelve is where we put the first eleven Steps into action, and we keep practicing it for the rest of our lives.
