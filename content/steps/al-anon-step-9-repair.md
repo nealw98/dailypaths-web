@@ -1,5 +1,6 @@
 ---
 title: "Step Nine: Making Amends Without Causing More Harm"
+seo_title: "Al-Anon Step 9: Making Amends Without Harm"
 description: "Step Nine explores direct amends, discretion to avoid further harm, and the relief of taking responsibility for our part."
 step_page: "/steps/al-anon-step-9-repair/"
 ---
