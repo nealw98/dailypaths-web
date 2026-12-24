@@ -1,5 +1,6 @@
 ---
 title: "Step Seven: Asking for Help with Our Shortcomings"
+seo_title: "Al-Anon Step 7: Asking to Remove Shortcomings"
 description: "Step Seven explores humility, asking a Higher Power to remove shortcomings, and practicing positive alternatives in daily life."
 step_page: "/steps/al-anon-step-7-humility/"
 share_image: "/assets/themes/prayers.jpg"
