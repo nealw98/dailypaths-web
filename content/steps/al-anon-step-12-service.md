@@ -1,6 +1,6 @@
 ---
 title: "Step Twelve: Living the Steps and Sharing What Helps"
-seo_title: "Al-Anon Step Twelve: Carrying the Message"
+seo_title: "Al-Anon Step 12: Carrying the Message"
 description: "Step Twelve explores spiritual awakening, carrying the message through attraction, and practicing recovery principles in daily life."
 step_page: "/steps/al-anon-step-12-service/"
 ---
