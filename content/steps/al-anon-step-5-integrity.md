@@ -1,5 +1,5 @@
 ---
-title: "Step Five: Being Honest About Our Wrongs"
+title: "Step Five: Trusting Another Person"
 seo_title: "Al-Anon Step 5: Trusting Another Person"
 description: "Step Five explores honest admission, finding a trusted confidant, and breaking isolation through sharing our inventory."
 step_page: "/steps/al-anon-step-5-integrity/"
