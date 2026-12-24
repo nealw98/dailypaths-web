@@ -1,9 +1,11 @@
 ---
 title: "Step Ten: Keeping an Honest Inventory"
-description: "Step Ten explores daily inventory, prompt admission of mistakes, and continued self-awareness in recovery."
-step_page: "/steps/al-anon-step-10-growth/"
-published: "2026-10-05"
-share_image: "/assets/articles/step-10-hero.jpg"
+step_page: /steps/al-anon-step-10-growth/
+seo_title: "Al-Anon Step 10: Keeping an Honest Inventory"
+description: Step Ten explores daily inventory, prompt admission of mistakes,
+  and continued self-awareness in recovery.
+share_image: /assets/articles/step-10-hero.jpg
+published: 2026-10-05
 ---
 
 Having completed the deep, transformative work of taking an inventory, sharing it, and making amends in Steps Four through Nine, we arrive at Step Ten.
