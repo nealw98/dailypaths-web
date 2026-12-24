@@ -1,5 +1,6 @@
 ---
 title: "Step Six: Becoming Willing to Change"
+seo_title: "Al-Anon Step 6: Becoming Willing to Change"
 description: "Step Six explores willingness to let go of character defects, trust in a Higher Power, and patience with the process of change."
 step_page: "/steps/al-anon-step-6-willingness/"
 ---
