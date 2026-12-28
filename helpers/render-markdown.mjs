@@ -71,12 +71,21 @@ const OTHER_GUIDES = [
   ['/guides/boundaries/', 'Setting Boundaries', 'Decide, explain, follow through'],
 ];
 
-/** Everything inside <main> for an article or guide. */
+const longDate = value => {
+  const d = value instanceof Date ? value : new Date(`${String(value).slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+};
+
+/** Everything inside <main> for an article or guide.
+ *  A guide with "takeaways" gets the newer guide layout: takeaways first, a
+ *  contents list that follows the reader, and the other guides at the end. */
 export function contentMain(item) {
   const isGuide = item.content_type === 'guide';
   const style = (isGuide && GUIDE_STYLE[item.slug]) || {};
   const body = renderBody(item.body);
-  const article = `<article class="rd-article tg-article${style.article ? ' ' + style.article : ''}">${item.author ? `<p class="story-byline">By ${esc(item.author)}</p>` : ''}<div class="${style.body || 'tg-section prose-reading'}">\n${body}\n</div></article>`;
+  const takeaways = isGuide && Array.isArray(item.takeaways) ? item.takeaways.filter(Boolean) : [];
+  const newLayout = takeaways.length > 0;
+  const article = `<article class="rd-article tg-article${style.article ? ' ' + style.article : ''}">${item.author && !newLayout ? `<p class="story-byline">By ${esc(item.author)}</p>` : ''}<div class="${style.body || 'tg-section prose-reading'}">\n${body}\n</div></article>`;
 
   const sections = [...body.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => [m[1], m[2]]).filter(([, t]) => plain(t).trim());
   const contents = isGuide && sections.length >= 4
@@ -90,21 +99,33 @@ export function contentMain(item) {
     box(isGuide ? 'Other guides' : 'Guides for this', guides),
     side.length ? box(topic ? `Readings on ${esc(topic)}` : 'Related readings', side.map(r => [r.path, r.title, r.date])) : '',
   ].filter(Boolean).join('\n        ');
+  const byline = newLayout ? [item.author && `By ${esc(item.author)}`, item.updated && longDate(item.updated) && `Updated ${longDate(item.updated)}`].filter(Boolean).join(' &nbsp;·&nbsp; ') : '';
+  const columns = newLayout ? `
+    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">Main takeaways</h2><ul>${takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+    <aside class="dp-side" aria-label="Contents">
+        ${contents}
+    </aside>
+    <div class="dp-col">
+      ${article}
+      <p class="dp-guide-about">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery.</p>
+      <div class="dp-guide-next">${box('Other guides', guides)}${side.length ? box(topic ? `Readings on ${esc(topic)}` : 'Related readings', side.map(r => [r.path, r.title, r.date])) : ''}</div>
+    </div>` : '';
   const crumb = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];
   const main = `
   <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="${crumb[1]}">${crumb[0]}</a></p>
     <h1 id="page-title">${esc(item.title)}</h1>
-    ${item.subtitle ? `<p class="dp-sub">${esc(item.subtitle)}</p>` : ''}
+    ${item.subtitle ? `<p class="dp-sub">${esc(item.subtitle)}</p>` : ''}${byline ? `
+    <p class="dp-by">${byline}</p>` : ''}
   </div></section>
-  <section class="dp-page dp-cms"><div class="dp-wrap">
+  <section class="dp-page dp-cms${newLayout ? ' dp-guide' : ''}"><div class="dp-wrap">${newLayout ? columns : `
     <div class="dp-col">
       ${item.hero_url && !isGuide ? `<figure class="dp-hero-img"><img data-cms-hero="" src="${esc(item.hero_url)}" alt="${esc(item.hero_alt)}"></figure>` : ''}
       ${article}
     </div>
     <aside class="dp-side" aria-label="Go deeper">
         ${sidebar}
-    </aside>
+    </aside>`}
   </div></section>
   ${more.length ? `<section class="dp-related" aria-labelledby="more-readings"><div class="dp-wrap"><h2 id="more-readings">${topic ? `More daily reflections on ${esc(topic)}` : 'More daily reflections'}</h2><div class="dp-cards">${more.map(r => `<a href="${esc(r.path)}"><span class="dp-d">${esc(r.date)}</span><span class="dp-t">${esc(r.title)}</span></a>`).join('')}</div></div></section>` : ''}
 `;

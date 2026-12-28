@@ -76,6 +76,7 @@ export function renderContentPage(item, { origin = '' } = {}) {
     author: item.author && item.author !== 'Daily Paths' ? { '@type': 'Person', name: item.author } : { '@type': 'Organization', name: 'Daily Paths' },
     publisher: { '@type': 'Organization', name: 'Daily Paths' },
     ...(item.published ? { datePublished: String(item.published instanceof Date ? item.published.toISOString().slice(0, 10) : item.published) } : {}),
+    ...(item.updated ? { dateModified: String(item.updated instanceof Date ? item.updated.toISOString().slice(0, 10) : item.updated) } : {}),
     mainEntityOfPage: (origin || 'https://dailypaths.org') + item.path,
   }, null, 2);
   let html = wrapInLayout({
@@ -91,7 +92,7 @@ export function renderContentPage(item, { origin = '' } = {}) {
   });
   const css = ['/css/article-content.css', ...(style.css || []), '/css/inserts.css?v=20260924'];
   html = html.replace('</head>', () => css.map(href => `<link rel="stylesheet" href="${href}">`).join('\n') + '\n</head>');
-  const scripts = [body.includes('data-story-insert') ? '<script defer src="/js/story-insert-view.js"></script>' : '', '<script src="/js/inserts.js?v=20260924" defer></script>', editLink(item)].filter(Boolean);
+  const scripts = [body.includes('data-story-insert') ? '<script defer src="/js/story-insert-view.js"></script>' : '', '<script src="/js/inserts.js?v=20260924" defer></script>', main.includes('dp-guide') ? '<script src="/js/guide-contents.js" defer></script>' : '', editLink(item)].filter(Boolean);
   html = html.replace('</body>', () => scripts.join('\n') + '\n</body>');
   return keepAlAnonTogether(html);
 }

@@ -1,3 +1,13 @@
+## December 28 — New guide layout, first used on Detachment with Love
+
+A guide whose file has `takeaways` (two or three short sentences) gets the newer layout:
+byline and `updated` date under the title, takeaways in a box at the top, one contents list
+that marks the section being read (`js/guide-contents.js`), plain tinted boxes, and the
+other guides at the end. Guides without `takeaways` are unchanged. The rules are in
+`contentMain()` (`helpers/render-markdown.mjs`), repeated in `editor/live-preview.js`, and
+styled under `.dp-guide` in `css/paths.css`. Neal chooses the takeaway wording. The other
+guides move over only when Neal says so.
+
 ## December 19 — Story Room retired; articles live in `content/`
 
 **Later on December 19:** everything written for the site, except the 366 daily reflections (which stay in Supabase, shared with the app), is now edited in /editor/:

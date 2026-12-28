@@ -4,22 +4,17 @@ subtitle: "Caring about someone whose drinking affects you without making their 
 summary: "Caring about someone whose drinking affects you without making their life your responsibility."
 seo_title: "What Is Detachment with Love? How to Practice It"
 description: "Detachment with love means caring about someone who drinks without making their life your job. What it is, what it isn’t, and how to practice it."
-author: ""
+author: "Daily Paths"
 hero_image: "/assets/story-room/5f549fd2-9f0d-4281-950e-d803840642c4.webp"
 hero_alt: "A hot-air balloon lifts off above a meadow, its untied rope dangling beneath the basket as other balloons drift into the distance."
 published: "2026-12-14"
+updated: "2026-12-28"
+takeaways:
+  - "Your feelings are your own. They don’t depend on someone else’s feelings or actions."
+  - "You can stop rescuing someone and still be kind to them."
+  - "You can walk away from an argument without needing to be right."
 readings: []
 ---
-
-**In this guide**
-
-- [When their life takes over yours](#when-their-life-takes-over-yours)
-- [What detachment means](#what-detachment-with-love-means)
-- [Practicing detachment](#practicing-detachment)
-- [Caring without taking over](#caring-without-taking-over)
-- [When guilt, fear, or pressure returns](#when-guilt-fear-or-pressure-returns)
-- [When they are sober](#when-they-are-sober)
-- [Detachment and safety](#detachment-and-safety)
 
 ## When their life takes over yours
 
@@ -39,6 +34,8 @@ Distance alone doesn't settle the problem. You can hang up the phone and spend t
 
 With detachment, you begin to give that attention back to your own life. You can care about someone without supervising them. You can understand that alcoholism is an illness and still refuse harmful behavior. You can keep your plans even when they are unhappy.
 
+When you detach, your feelings are your own. Someone can come home angry, or stay out drinking, and you can still enjoy your evening.
+
 “With love” includes respect for another person's right to make choices you would not make for them. In Al-Anon, this also means learning to trust a Higher Power with what you cannot control and seeking guidance for what you can do. Their recovery cannot be your assignment.
 
 ## Practicing detachment
@@ -57,7 +54,7 @@ You have explained your point several times. Now you are correcting each accusat
 
 “We are going in circles. I'm stopping this conversation for now.” End the call or step away when it is safe. An issue that needs resolving can be addressed later; you don't have to keep arguing until the other person agrees to stop.
 
-> “You don’t have to convince someone you’re right before you walk away from an argument.”
+You don’t have to convince someone you’re right before you walk away from an argument.
 
 ### Leave consequences where they belong
 
@@ -92,29 +89,19 @@ The response from the group helped her see another possibility: that was detachm
 
 The next time, she still didn't lift him back into bed. But before getting into bed herself, she covered him with a blanket.
 
-She had found a way to stop rescuing him while still showing care.
+She had found a way to stop rescuing him while still showing care. The blanket asked her to give neither her back nor her night's rest—just a little kindness.
 :::
-
-> “The blanket asked her to give neither her back nor her night's rest—just a little kindness.”
 
 You might decline another loan and still invite your sibling to lunch. You might sit beside your adult child while they make a difficult call, leaving them to speak. Help becomes taking over when you arrange the appointment, make the call, and check afterward to see whether they followed through.
 
-::: illustration
-image: /assets/story-room/a15e9e33-eb6d-4625-8111-70cfe42d7259.webp
-alt: Five questions to consider before offering help: the request, your motives, their next step, the cost to you, and the limits of your offer.
-name: before-you-step-in
+::: story
+### Before you step in
 
-Before you step in
-
-What have they actually asked for, and what am I adding on my own?
-
-Am I offering help freely, or trying to relieve fear, guilt, or pressure?
-
-Does this help them take their next step, or take that step for them?
-
-What will I set aside if I say yes—sleep, work, money, or plans of my own?
-
-What help can I freely offer, with a clear beginning and end?
+- What have they actually asked for, and what am I adding on my own?
+- Am I offering help freely, or trying to relieve fear, guilt, or pressure?
+- Does this help them take their next step, or take that step for them?
+- What will I set aside if I say yes—sleep, work, money, or plans of my own?
+- What help can I freely offer, with a clear beginning and end?
 
 You can take time to consider a request.
 :::

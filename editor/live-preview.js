@@ -75,12 +75,20 @@
     ['/guides/boundaries/', 'Setting Boundaries', 'Decide, explain, follow through'],
   ];
 
+  function longDate(value) {
+    if (!value) return '';
+    var d = value instanceof Date ? value : new Date(String(value).slice(0, 10) + 'T00:00:00Z');
+    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
   // Same as the <main> part of renderContentPage() in helpers/content-files.mjs.
   function renderMain(item) {
     var isGuide = item.content_type === 'guide';
     var style = (isGuide && GUIDE_STYLE[item.slug]) || {};
     var body = renderBody(item.body);
-    var article = '<article class="rd-article tg-article' + (style.article ? ' ' + style.article : '') + '">' + (item.author ? '<p class="story-byline">By ' + esc(item.author) + '</p>' : '') + '<div class="' + (style.body || 'tg-section prose-reading') + '">\n' + body + '\n</div></article>';
+    var takeaways = isGuide ? (item.takeaways || []).filter(Boolean) : [];
+    var newLayout = takeaways.length > 0;
+    var article = '<article class="rd-article tg-article' + (style.article ? ' ' + style.article : '') + '">' + (item.author && !newLayout ? '<p class="story-byline">By ' + esc(item.author) + '</p>' : '') + '<div class="' + (style.body || 'tg-section prose-reading') + '">\n' + body + '\n</div></article>';
     var sections = [];
     body.replace(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi, function (_, id, t) { if (plain(t).trim()) sections.push([id, t]); });
     var contents = isGuide && sections.length >= 4
@@ -95,15 +103,22 @@
       box(isGuide ? 'Other guides' : 'Guides for this', guides),
       side.length ? box(topic ? 'Readings on ' + esc(topic) : 'Related readings', side.map(function (r) { return [r.path, r.title, r.date]; })) : '',
     ].filter(Boolean).join('\n        ');
+    var byline = newLayout ? [item.author && 'By ' + esc(item.author), longDate(item.updated) && 'Updated ' + longDate(item.updated)].filter(Boolean).join(' &nbsp;·&nbsp; ') : '';
     var crumb = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];
     var main = '\n  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">\n' +
       '    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="' + crumb[1] + '">' + crumb[0] + '</a></p>\n' +
       '    <h1 id="page-title">' + esc(item.title) + '</h1>\n' +
       (item.subtitle ? '    <p class="dp-sub">' + esc(item.subtitle) + '</p>\n' : '') +
+      (byline ? '    <p class="dp-by">' + byline + '</p>\n' : '') +
       '  </div></section>\n' +
-      '  <section class="dp-page dp-cms"><div class="dp-wrap">\n    <div class="dp-col">\n' +
+      (newLayout ? '  <section class="dp-page dp-cms dp-guide"><div class="dp-wrap">\n' +
+      '    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">Main takeaways</h2><ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>\n' +
+      '    <aside class="dp-side" aria-label="Contents">\n        ' + contents + '\n    </aside>\n    <div class="dp-col">\n      ' + article + '\n' +
+      '      <p class="dp-guide-about">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery.</p>\n' +
+      '      <div class="dp-guide-next">' + box('Other guides', guides) + (side.length ? box(topic ? 'Readings on ' + esc(topic) : 'Related readings', side.map(function (r) { return [r.path, r.title, r.date]; })) : '') + '</div>\n    </div>\n  </div></section>\n'
+      : '  <section class="dp-page dp-cms"><div class="dp-wrap">\n    <div class="dp-col">\n' +
       (item.hero_url && !isGuide ? '      <figure class="dp-hero-img"><img data-cms-hero="" src="' + esc(item.hero_url) + '" alt="' + esc(item.hero_alt) + '"></figure>\n' : '') +
-      '      ' + article + '\n    </div>\n    <aside class="dp-side" aria-label="Go deeper">\n        ' + sidebar + '\n    </aside>\n  </div></section>\n' +
+      '      ' + article + '\n    </div>\n    <aside class="dp-side" aria-label="Go deeper">\n        ' + sidebar + '\n    </aside>\n  </div></section>\n') +
       (more.length ? '  <section class="dp-related" aria-labelledby="more-readings"><div class="dp-wrap"><h2 id="more-readings">' + (topic ? 'More daily reflections on ' + esc(topic) : 'More daily reflections') + '</h2><div class="dp-cards">' + more.map(function (r) { return '<a href="' + esc(r.path) + '"><span class="dp-d">' + esc(r.date) + '</span><span class="dp-t">' + esc(r.title) + '</span></a>'; }).join('') + '</div></div></section>\n' : '');
     // On the live site an article's first pull quote gets the larger style.
     if (!isGuide) main = main.replace('class="tg-thesis"', 'class="tg-thesis type-thesis-quote"');
@@ -165,6 +180,8 @@
           title: get('title') || '',
           subtitle: get('subtitle') || '',
           author: get('author') || '',
+          updated: get('updated') || '',
+          takeaways: get('takeaways') || [],
           hero_url: picture ? picture.toString() : '',
           hero_alt: get('hero_alt') || '',
           readings: get('readings') || [],

@@ -198,6 +198,24 @@ collections:
     time_format: false
     picker_utc: true
     required: false
+  - label: Updated (optional; shown under the title when the guide has main takeaways)
+    name: updated
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: MMMM D, YYYY
+    time_format: false
+    picker_utc: true
+    default: ''
+    required: false
+  - label: Main takeaways (optional; two or three short sentences)
+    name: takeaways
+    widget: list
+    required: false
+    hint: Adding these gives the guide the newer layout, with the takeaways in a box at the top.
+    field:
+      label: Takeaway
+      name: takeaway
+      widget: string
   - label: Related daily readings
     name: readings
     widget: list
