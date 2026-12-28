@@ -58,16 +58,16 @@ function buildEmail(r: { title: string; date: string; thought: string; slug: str
     + `<td valign="middle" style="padding-right:10px;"><img src="${SITE}/assets/app-icon.png" width="32" height="32" alt="" border="0" style="display:block;border-radius:7px;"></td>`
     + `<td valign="middle" style="font-family:${serif};font-weight:700;font-size:21px;line-height:28px;letter-spacing:-0.2px;color:#1c2826;">Daily Paths</td></tr></table></td></tr>`
     + `<tr><td style="padding:30px 0 0 0;font-family:${sans};font-weight:600;font-size:16px;line-height:22px;color:#366662;">${esc(r.date)}</td></tr>`
-    + `<tr><td style="padding:8px 0 0 0;font-family:${serif};font-weight:600;font-size:38px;line-height:42px;letter-spacing:-0.7px;color:#1c2826;">${esc(r.title)}</td></tr>`
+    + `<tr><td style="padding:8px 0 0 0;font-family:${serif};font-weight:600;font-size:30px;line-height:36px;letter-spacing:-0.4px;color:#1c2826;">${esc(r.title)}</td></tr>`
     + `<tr><td style="padding:26px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#eef4f2" style="background-color:#eef4f2;border:1px solid #dde7e4;padding:20px 22px;">`
       + `<div style="${label}color:#1c2826;">Thought for the Day</div>`
-      + `<div style="padding-top:8px;font-family:${serif};font-size:22px;line-height:32px;color:#1c2826;">${esc(r.thought)}</div></td></tr></table></td></tr>`
-    + (excerpt ? `<tr><td style="padding:26px 0 0 0;font-family:${serif};font-size:19px;line-height:32px;color:#1c2826;">${esc(excerpt)}</td></tr>` : '')
+      + `<div style="padding-top:8px;font-family:${serif};font-size:19px;line-height:28px;color:#1c2826;">${esc(r.thought)}</div></td></tr></table></td></tr>`
+    + (excerpt ? `<tr><td style="padding:26px 0 0 0;font-family:${serif};font-size:17px;line-height:27px;color:#1c2826;">${esc(excerpt)}</td></tr>` : '')
     + `<tr><td style="padding:26px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#366662" style="background-color:#366662;border-radius:4px;"><a href="${esc(link)}" style="display:inline-block;padding:14px 22px;font-family:${sans};font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">Read today&rsquo;s reflection</a></td></tr></table></td></tr>`
     + (featured ? `<tr><td style="padding:40px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:24px;">`
       + `<div style="${label}color:#4d5a58;">Worth reading</div>`
-      + `<div style="padding-top:8px;font-family:${serif};font-weight:600;font-size:24px;line-height:30px;letter-spacing:-0.2px;color:#1c2826;">${esc(featured.title)}</div>`
-      + `<div style="padding-top:6px;font-family:${sans};font-size:16px;line-height:25px;color:#4d5a58;">${esc(featured.description)}</div>`
+      + `<div style="padding-top:8px;font-family:${serif};font-weight:600;font-size:20px;line-height:26px;letter-spacing:-0.2px;color:#1c2826;">${esc(featured.title)}</div>`
+      + `<div style="padding-top:6px;font-family:${sans};font-size:15px;line-height:23px;color:#4d5a58;">${esc(featured.description)}</div>`
       + `<div style="padding-top:12px;font-family:${sans};font-size:16px;line-height:22px;font-weight:600;"><a href="${esc(featuredLink)}" style="color:#114e52;text-decoration:underline;">${featuredCta}</a></div>`
       + `</td></tr></table></td></tr>` : '')
     + `<tr><td style="padding:36px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:16px;font-family:${sans};font-size:14px;line-height:22px;color:#4d5a58;">`
