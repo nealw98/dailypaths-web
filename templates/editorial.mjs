@@ -213,9 +213,9 @@ export function renderGuidesPage() {
   return wrapInLayout({ title:'Guides — Daily Paths', description:'Practical help with boundaries, detachment, surrender, and finding support.', canonicalPath:'/guides/', bodyClass:'page-editorial page-guides-hub dp-only', navSection:'guides',
     bodyContent:`${hubBand('Guides', 'Practical help with boundaries, detachment, surrender, and finding support.')}
 <section class="dp-hub"><div class="dp-wrap">
-  ${hubPart('guides-help', 'Finding help', 'Whether Al-Anon might be for you, and how to find a meeting.', findingHelp)}
-  ${hubPart('guides-skills', 'Working the program', 'Skills most of us come back to again and again.', skills)}
   ${hubPart('guides-steps', 'The Twelve Steps', 'A short guide to every Step.', steps)}
+  ${hubPart('guides-skills', 'Working the program', 'Skills most of us come back to again and again.', skills)}
+  ${hubPart('guides-help', 'Finding help', 'Whether Al-Anon might be for you, and how to find a meeting.', findingHelp)}
   ${hubPart('guides-related', 'Related reading', 'Articles that pair well with these guides.', related)}
 </div></section>`});
 }
