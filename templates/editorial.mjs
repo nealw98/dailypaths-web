@@ -92,8 +92,9 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
           <a class="dp-link" href="${bp('/reflections/')}">All reflections</a>
         </div>
       </div>
-      <aside class="dp-side" aria-label="Readers’ favorites">
-        ${favoriteReadings.length ? `<h2>${favoritesHeading}</h2>
+      <aside class="dp-side" aria-label="The Twelve Steps and readers’ favorites">
+        <a class="dp-steps-callout" href="${bp('/guides/twelve-steps/')}"><b>The Twelve Steps of Al-Anon</b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        ${favoriteReadings.length ? `<h2 class="dp-side-next">${favoritesHeading}</h2>
         <ul class="dp-week">
           ${favoriteReadings.map(r => `<li><a href="${bp(`/${readingSlug(r.day_of_year, r.title)}/`)}"><span class="dp-t">${esc(r.title)}</span><span class="dp-d">${esc(shortDate(r.display_date))}</span></a></li>`).join('\n          ')}
         </ul>
@@ -105,11 +106,10 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
   <section class="dp-section" id="steps" aria-labelledby="steps-heading">
     <div class="dp-wrap">
       <h2 class="dp-sec" id="steps-heading">A reading for every day of the year</h2>
-      <p class="dp-lede">Each month follows one of the Twelve Steps. Pick a Step to read that month’s reflections.</p>
+      <p class="dp-lede">Each month follows one of the <a href="${bp('/guides/twelve-steps/')}">Twelve Steps</a>, with readings on the <a href="${bp('/traditions/')}">Traditions</a> and <a href="${bp('/concepts/')}">Concepts</a> too. Pick a Step to read that month’s reflections.</p>
       <ul class="dp-rack">
         ${rack}
       </ul>
-      <p class="dp-rack-foot"><a href="${bp('/reflections/')}">All reflections</a><a href="${bp('/traditions/')}">The Traditions</a><a href="${bp('/concepts/')}">The Concepts</a><a href="${bp('/reflections/favorites/')}">Readers’ favorites</a></p>
     </div>
   </section>
 
