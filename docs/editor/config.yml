@@ -149,6 +149,24 @@ collections:
     name: subtitle
     widget: string
     required: false
+  - label: Title of the box at the top
+    name: takeaways_heading
+    widget: string
+    required: false
+    hint: For example “Key principles” or “Main takeaways”. Leave it empty for a box with no title.
+  - label: Points in the box at the top
+    label_singular: point
+    name: takeaways
+    widget: list
+    required: false
+    collapsed: false
+    minimize_collapsed: false
+    summary: '{{fields.takeaway}}'
+    hint: One short sentence each. Remove them all and the guide has no box.
+    field:
+      label: Point
+      name: takeaway
+      widget: string
   - label: Summary (shown on cards and in search results)
     name: summary
     widget: text
@@ -198,7 +216,7 @@ collections:
     time_format: false
     picker_utc: true
     required: false
-  - label: Updated (optional; shown under the title when the guide has main takeaways)
+  - label: Updated (shown under the title when the guide has a box at the top)
     name: updated
     widget: datetime
     format: YYYY-MM-DD
@@ -207,19 +225,6 @@ collections:
     picker_utc: true
     default: ''
     required: false
-  - label: Heading for the takeaways box (optional; “Main takeaways” if left empty)
-    name: takeaways_heading
-    widget: string
-    required: false
-  - label: Main takeaways (optional; two or three short sentences)
-    name: takeaways
-    widget: list
-    required: false
-    hint: Adding these gives the guide the newer layout, with the takeaways in a box at the top.
-    field:
-      label: Takeaway
-      name: takeaway
-      widget: string
   - label: Related daily readings
     name: readings
     widget: list

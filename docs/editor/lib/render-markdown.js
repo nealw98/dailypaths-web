@@ -99,8 +99,9 @@ export function contentMain(item) {
     side.length ? box(topic ? `Readings on ${esc(topic)}` : 'Related readings', side.map(r => [r.path, r.title, r.date])) : '',
   ].filter(Boolean).join('\n        ');
   const byline = newLayout ? [item.author && `By ${esc(item.author)}`, item.updated && longDate(item.updated) && `Updated ${longDate(item.updated)}`].filter(Boolean).join(' &nbsp;·&nbsp; ') : '';
+  const boxTitle = String(item.takeaways_heading || '').trim(); // optional: no title, no heading
   const columns = newLayout ? `
-    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">${esc(item.takeaways_heading || 'Main takeaways')}</h2><ul>${takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+    <section class="dp-text-panel dp-takeaways" ${boxTitle ? `aria-labelledby="main-takeaways"><h2 id="main-takeaways">${esc(boxTitle)}</h2>` : 'aria-label="Main points">'}<ul>${takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
     <aside class="dp-side" aria-label="Contents">
         ${contents}
     </aside>
