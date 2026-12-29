@@ -1,6 +1,6 @@
 ## December 28 — New guide layout, first used on Detachment with Love
 
-A guide whose file has `takeaways` (short sentences, with an optional `takeaways_heading`) gets the newer layout:
+A guide whose file has `takeaways` (short sentences, with an optional `takeaways_heading`; left empty, the box has no title) gets the newer layout:
 byline and `updated` date under the title, takeaways in a box at the top, one contents list
 that marks the section being read (`js/guide-contents.js`), plain tinted boxes, and the
 other guides at the end. Guides without `takeaways` are unchanged. The rules are in

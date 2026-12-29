@@ -9,6 +9,7 @@ hero_image: "/assets/story-room/5f549fd2-9f0d-4281-950e-d803840642c4.webp"
 hero_alt: "A hot-air balloon lifts off above a meadow, its untied rope dangling beneath the basket as other balloons drift into the distance."
 published: "2026-12-14"
 updated: "2026-12-28"
+takeaways_heading: "Main takeaways"
 takeaways:
   - "Your feelings are your own. They don’t depend on someone else’s feelings or actions."
   - "You can stop rescuing someone and still be kind to them."

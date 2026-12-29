@@ -103,6 +103,7 @@
       side.length ? box(topic ? 'Readings on ' + esc(topic) : 'Related readings', side.map(function (r) { return [r.path, r.title, r.date]; })) : '',
     ].filter(Boolean).join('\n        ');
     var byline = newLayout ? [item.author && 'By ' + esc(item.author), longDate(item.updated) && 'Updated ' + longDate(item.updated)].filter(Boolean).join(' &nbsp;·&nbsp; ') : '';
+    var boxTitle = String(item.takeaways_heading || '').trim(); // optional: no title, no heading
     var crumb = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];
     var main = '\n  <section class="dp-band dp-band--light" aria-labelledby="page-title"><div class="dp-wrap">\n' +
       '    <p class="dp-crumbs"><a href="/">Daily Paths</a> &nbsp;/&nbsp; <a href="' + crumb[1] + '">' + crumb[0] + '</a></p>\n' +
@@ -111,7 +112,7 @@
       (byline ? '    <p class="dp-by">' + byline + '</p>\n' : '') +
       '  </div></section>\n' +
       (newLayout ? '  <section class="dp-page dp-cms dp-guide"><div class="dp-wrap">\n' +
-      '    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">' + esc(item.takeaways_heading || 'Main takeaways') + '</h2><ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>\n' +
+      '    <section class="dp-text-panel dp-takeaways" ' + (boxTitle ? 'aria-labelledby="main-takeaways"><h2 id="main-takeaways">' + esc(boxTitle) + '</h2>' : 'aria-label="Main points">') + '<ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>\n' +
       '    <aside class="dp-side" aria-label="Contents">\n        ' + contents + '\n    </aside>\n    <div class="dp-col">\n      ' + article + '\n' +
       '      <p class="dp-guide-about">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery.</p>\n' +
       '      <div class="dp-guide-next">' + box('Other guides', guides) + (side.length ? box(topic ? 'Readings on ' + esc(topic) : 'Related readings', side.map(function (r) { return [r.path, r.title, r.date]; })) : '') + '</div>\n    </div>\n  </div></section>\n'
