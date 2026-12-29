@@ -581,6 +581,37 @@ collections:
       name: subtitle
       widget: text
       required: false
+    - label: Title of the box at the top
+      name: takeaways_heading
+      widget: string
+      required: false
+      hint: Leave it empty for a box with no title.
+    - label: Points in the box at the top
+      label_singular: point
+      name: takeaways
+      widget: list
+      required: false
+      collapsed: false
+      minimize_collapsed: false
+      summary: '{{fields.takeaway}}'
+      hint: One short sentence each. Remove them all and the guide has no box.
+      field:
+        label: Point
+        name: takeaway
+        widget: string
+    - label: Author
+      name: author
+      widget: string
+      required: false
+    - label: Updated (shown under the title)
+      name: updated
+      widget: datetime
+      format: YYYY-MM-DD
+      date_format: MMMM D, YYYY
+      time_format: false
+      picker_utc: true
+      default: ''
+      required: false
     - label: Google title (optional; if different from the page title)
       name: seo_title
       widget: string

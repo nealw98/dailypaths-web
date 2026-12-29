@@ -552,7 +552,8 @@ body.dp .dp-cms .boundary-insert--preparation li p{margin:0}
 .dp-guide .dp-takeaways,.dp-guide .dp-col{grid-column:1}
 .dp-guide .dp-side{grid-column:2;grid-row:1/3}
 body.dp .dp-guide .dp-text-panel{border:0;margin:32px 0;padding:24px 28px}
-body.dp .dp-guide .dp-takeaways{margin:0}
+body.dp .dp-guide .dp-takeaways{margin:0;background:var(--dp-tint);border-radius:4px}
+.dp-ts-page .dp-takeaways~.dp-col{padding-top:32px}
 body.dp .dp-guide .dp-text-panel :is(h2,h3){font:600 20px/1.3 var(--dp-serif);margin:0 0 10px}
 body.dp .dp-guide .dp-text-panel :is(p,li){font:400 17px/1.55 var(--dp-serif)}
 body.dp .dp-guide .dp-text-panel ul{margin:0 0 .8em;padding-left:1.15em;list-style:disc}
