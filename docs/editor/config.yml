@@ -207,6 +207,10 @@ collections:
     picker_utc: true
     default: ''
     required: false
+  - label: Heading for the takeaways box (optional; “Main takeaways” if left empty)
+    name: takeaways_heading
+    widget: string
+    required: false
   - label: Main takeaways (optional; two or three short sentences)
     name: takeaways
     widget: list

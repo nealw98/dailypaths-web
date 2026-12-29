@@ -59,9 +59,8 @@ export function renderBody(markdown) {
   return md.parse(text).replace(/<!--block:(\d+)-->/g, (_, n) => blocks[n]).trim();
 }
 
-// Page design for a piece. Two guides keep the extra styling they were written with.
+// Page design for a piece. One guide keeps the extra styling it was written with.
 export const GUIDE_STYLE = {
-  boundaries: { article: 'boundaries-guide', css: ['/css/boundaries.css'] },
   surrender: { article: 'boundaries-guide surrender-guide', body: 'prose-reading boundary-body surrender-body', css: ['/css/boundaries.css', '/css/surrender.css'] },
 };
 const OTHER_GUIDES = [
@@ -101,7 +100,7 @@ export function contentMain(item) {
   ].filter(Boolean).join('\n        ');
   const byline = newLayout ? [item.author && `By ${esc(item.author)}`, item.updated && longDate(item.updated) && `Updated ${longDate(item.updated)}`].filter(Boolean).join(' &nbsp;·&nbsp; ') : '';
   const columns = newLayout ? `
-    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">Main takeaways</h2><ul>${takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">${esc(item.takeaways_heading || 'Main takeaways')}</h2><ul>${takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
     <aside class="dp-side" aria-label="Contents">
         ${contents}
     </aside>

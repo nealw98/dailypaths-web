@@ -65,7 +65,6 @@
   }
 
   var GUIDE_STYLE = {
-    boundaries: { article: 'boundaries-guide' },
     surrender: { article: 'boundaries-guide surrender-guide', body: 'prose-reading boundary-body surrender-body' },
   };
   var OTHER_GUIDES = [
@@ -112,7 +111,7 @@
       (byline ? '    <p class="dp-by">' + byline + '</p>\n' : '') +
       '  </div></section>\n' +
       (newLayout ? '  <section class="dp-page dp-cms dp-guide"><div class="dp-wrap">\n' +
-      '    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">Main takeaways</h2><ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>\n' +
+      '    <section class="dp-text-panel dp-takeaways" aria-labelledby="main-takeaways"><h2 id="main-takeaways">' + esc(item.takeaways_heading || 'Main takeaways') + '</h2><ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section>\n' +
       '    <aside class="dp-side" aria-label="Contents">\n        ' + contents + '\n    </aside>\n    <div class="dp-col">\n      ' + article + '\n' +
       '      <p class="dp-guide-about">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery.</p>\n' +
       '      <div class="dp-guide-next">' + box('Other guides', guides) + (side.length ? box(topic ? 'Readings on ' + esc(topic) : 'Related readings', side.map(function (r) { return [r.path, r.title, r.date]; })) : '') + '</div>\n    </div>\n  </div></section>\n'
@@ -182,6 +181,7 @@
           author: get('author') || '',
           updated: get('updated') || '',
           takeaways: get('takeaways') || [],
+          takeaways_heading: get('takeaways_heading'),
           hero_url: picture ? picture.toString() : '',
           hero_alt: get('hero_alt') || '',
           readings: get('readings') || [],
