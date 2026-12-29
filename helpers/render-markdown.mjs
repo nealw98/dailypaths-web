@@ -75,6 +75,25 @@ const longDate = value => {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 };
 
+const listBox = (heading, rows) => `<div class="dp-box"><h2>${heading}</h2><ul>${rows.map(r => `<li><a href="${esc(r[0])}">${esc(r[1])}</a><span>${esc(r[2])}</span></li>`).join('')}</ul></div>`;
+
+// ---- Parts of the newer guide layout, shared with the Twelve Steps guide ----
+
+/** The box at the top of a guide, or nothing when it has no points. The title is optional. */
+export function guideBox(item) {
+  const points = Array.isArray(item.takeaways) ? item.takeaways.filter(Boolean) : [];
+  if (!points.length) return '';
+  const title = String(item.takeaways_heading || '').trim();
+  return `<section class="dp-text-panel dp-takeaways" ${title ? `aria-labelledby="main-takeaways"><h2 id="main-takeaways">${esc(title)}</h2>` : 'aria-label="Main points">'}<ul>${points.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
+}
+/** "By Daily Paths · Updated December 28, 2026" */
+export function guideByline(item) {
+  return [item.author && `By ${esc(item.author)}`, item.updated && longDate(item.updated) && `Updated ${longDate(item.updated)}`].filter(Boolean).join(' &nbsp;·&nbsp; ');
+}
+export const GUIDE_ABOUT = '<p class="dp-guide-about">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery.</p>';
+/** The list of other guides at the end of a guide. */
+export const otherGuides = path => listBox('Other guides', OTHER_GUIDES.filter(g => g[0] !== path).slice(0, 3));
+
 /** Everything inside <main> for an article or guide.
  *  A guide with "takeaways" gets the newer guide layout: takeaways first, a
  *  contents list that follows the reader, and the other guides at the end. */
@@ -82,15 +101,15 @@ export function contentMain(item) {
   const isGuide = item.content_type === 'guide';
   const style = (isGuide && GUIDE_STYLE[item.slug]) || {};
   const body = renderBody(item.body);
-  const takeaways = isGuide && Array.isArray(item.takeaways) ? item.takeaways.filter(Boolean) : [];
-  const newLayout = takeaways.length > 0;
+  const topBox = isGuide ? guideBox(item) : '';
+  const newLayout = Boolean(topBox);
   const article = `<article class="rd-article tg-article${style.article ? ' ' + style.article : ''}">${item.author && !newLayout ? `<p class="story-byline">By ${esc(item.author)}</p>` : ''}<div class="${style.body || 'tg-section prose-reading'}">\n${body}\n</div></article>`;
 
   const sections = [...body.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => [m[1], m[2]]).filter(([, t]) => plain(t).trim());
   const contents = isGuide && sections.length >= 4
     ? `<div class="dp-box dp-contents"><nav class="boundary-contents" aria-label="In this guide"><h2>In this guide</h2><ul>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav></div>` : '';
   const guides = OTHER_GUIDES.filter(g => g[0] !== item.path).slice(isGuide ? 0 : 1, 3);
-  const box = (heading, rows) => `<div class="dp-box"><h2>${heading}</h2><ul>${rows.map(r => `<li><a href="${esc(r[0])}">${esc(r[1])}</a><span>${esc(r[2])}</span></li>`).join('')}</ul></div>`;
+  const box = listBox;
   const topic = item.readings_topic ? String(item.readings_topic).toLowerCase() : '';
   const side = item.readings.slice(0, 5), more = item.readings.slice(5, 11);
   const sidebar = [
@@ -98,16 +117,15 @@ export function contentMain(item) {
     box(isGuide ? 'Other guides' : 'Guides for this', guides),
     side.length ? box(topic ? `Readings on ${esc(topic)}` : 'Related readings', side.map(r => [r.path, r.title, r.date])) : '',
   ].filter(Boolean).join('\n        ');
-  const byline = newLayout ? [item.author && `By ${esc(item.author)}`, item.updated && longDate(item.updated) && `Updated ${longDate(item.updated)}`].filter(Boolean).join(' &nbsp;·&nbsp; ') : '';
-  const boxTitle = String(item.takeaways_heading || '').trim(); // optional: no title, no heading
+  const byline = newLayout ? guideByline(item) : '';
   const columns = newLayout ? `
-    <section class="dp-text-panel dp-takeaways" ${boxTitle ? `aria-labelledby="main-takeaways"><h2 id="main-takeaways">${esc(boxTitle)}</h2>` : 'aria-label="Main points">'}<ul>${takeaways.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+    ${topBox}
     <aside class="dp-side" aria-label="Contents">
         ${contents}
     </aside>
     <div class="dp-col">
       ${article}
-      <p class="dp-guide-about">Written by people with lived experience of someone else’s drinking who practice the Twelve Step program of recovery.</p>
+      ${GUIDE_ABOUT}
       <div class="dp-guide-next">${box('Other guides', guides)}${side.length ? box(topic ? `Readings on ${esc(topic)}` : 'Related readings', side.map(r => [r.path, r.title, r.date])) : ''}</div>
     </div>` : '';
   const crumb = isGuide ? ['Guides', '/guides/'] : ['Articles', '/articles/'];

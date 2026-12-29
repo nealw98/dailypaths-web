@@ -5,6 +5,7 @@ const WORDS = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','T
 import { bp } from '../../helpers/config.mjs';
 import { stepRecordSlug } from '../../helpers/slug-utils.mjs';
 import { loadPage } from '../../helpers/page-files.mjs';
+import { guideBox, guideByline, otherGuides, GUIDE_ABOUT } from '../../helpers/render-markdown.mjs';
 
 export const TWELVE_STEPS_PATH = '/guides/twelve-steps/';
 // The words (title, introduction, and each Step's takeaways) are in
@@ -30,20 +31,25 @@ function section(item) {
 
 export function renderTwelveStepsGuide() {
   const contents = glance.map(i => `<li><a href="#step-${i.number}">Step ${WORDS[i.number - 1]}: ${esc(i.title)}</a></li>`).join('');
+  const byline = guideByline(page);
   const bodyContent = `
   <section class="dp-band dp-band--light" aria-labelledby="twelve-steps-title"><div class="dp-wrap">
     <p class="dp-crumbs"><a href="${bp('/')}">Daily Paths</a> &nbsp;/&nbsp; <a href="${bp('/guides/')}">Guides</a></p>
     <h1 id="twelve-steps-title">${esc(page.title)}</h1>
-    <p class="dp-sub">${esc(page.subtitle)}</p>
+    <p class="dp-sub">${esc(page.subtitle)}</p>${byline ? `
+    <p class="dp-by">${byline}</p>` : ''}
   </div></section>
-  <section class="dp-page dp-ts-page"><div class="dp-wrap">
+  <section class="dp-page dp-guide dp-ts-page"><div class="dp-wrap">
+    ${guideBox(page)}
+    <aside class="dp-side" aria-label="Contents">
+      <div class="dp-box dp-contents dp-ts-contents"><nav class="boundary-contents" aria-label="In this guide"><h2>In this guide</h2><ul>${contents}</ul></nav></div>
+    </aside>
     <div class="dp-col dp-prose">
       ${new Marked({ gfm: true }).parse(page.body.trim()).trim()}
       ${glance.map(section).join('\n      ')}
+      ${GUIDE_ABOUT}
+      <div class="dp-guide-next">${otherGuides(TWELVE_STEPS_PATH)}</div>
     </div>
-    <aside class="dp-side" aria-label="In this guide">
-      <div class="dp-box dp-contents dp-ts-contents"><h2>The Steps</h2><ul>${contents}</ul></div>
-    </aside>
   </div></section>`;
   const html = wrapInLayout({
     title: `${page.seo_title || page.title} | Daily Paths`,
@@ -56,5 +62,5 @@ export function renderTwelveStepsGuide() {
     navSection: 'guides',
     hasAppPanel: true,
   });
-  return html.replace('</body>', () => '<script defer src="/js/edit-link.js" data-entry="pages/twelve-steps"></script>\n</body>');
+  return html.replace('</body>', () => '<script src="/js/guide-contents.js" defer></script>\n<script defer src="/js/edit-link.js" data-entry="pages/twelve-steps"></script>\n</body>');
 }

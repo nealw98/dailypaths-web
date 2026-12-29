@@ -5,7 +5,7 @@
 // edited, rendered by the same code the site build uses
 // (helpers/render-markdown.mjs, copied here as lib/render-markdown.js).
 import { Marked } from 'marked';
-import { esc, renderBody, contentMain, pageContent, keepAlAnonTogetherIn } from './lib/render-markdown.js';
+import { esc, renderBody, contentMain, pageContent, guideBox, guideByline, keepAlAnonTogetherIn } from './lib/render-markdown.js';
 
 const CMS = window.CMS, h = window.h, createClass = window.createClass;
 const ROOT = new URL('../', location.href);           // the site's home, wherever the editor is served
@@ -105,6 +105,17 @@ function fill(doc, kind, name, data, getAsset) {
   } else if (name === 'twelve-steps') {
     setText(main.querySelector('.dp-band h1'), data.title || '');
     setSub(doc, data.subtitle || '');
+    const byline = guideByline(data);
+    let by = main.querySelector('.dp-band .dp-by');
+    if (by && !byline) by.remove();
+    else if (byline) {
+      if (!by) { by = doc.createElement('p'); by.className = 'dp-by'; main.querySelector('.dp-band .dp-wrap').append(by); }
+      by.innerHTML = byline;
+    }
+    const oldBox = main.querySelector('.dp-takeaways');
+    if (oldBox) oldBox.remove();
+    const wrap = main.querySelector('.dp-page .dp-wrap');
+    if (wrap) wrap.insertAdjacentHTML('afterbegin', guideBox(data));
     const col = main.querySelector('.dp-col.dp-prose');
     setIntro(col, md.parse(String(data.body || '').trim()));
     const sections = col ? col.querySelectorAll(':scope > section.dp-ts') : [];
