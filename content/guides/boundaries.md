@@ -9,7 +9,7 @@ hero_image: "/assets/themes/detachment-with-love.jpg"
 hero_alt: "A woman holding a cup on a sunlit porch, with a book and plants beside her."
 published: "2026-12-17"
 updated: "2026-12-28"
-takeaways_heading: "Principles for setting boundaries"
+takeaways_heading: "Key principles"
 takeaways:
   - "A boundary says what you will do, not what the other person must do."
   - "You don’t need their agreement to keep your boundary."
