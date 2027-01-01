@@ -60,9 +60,7 @@ The alcoholic isn’t always the one we resent, either. It might be the mother-i
 
 ## Why we need to recognize it
 
-A resentment is hard to spot because it feels like being right, and we may well be right about the facts at least.
-
-We get so caught up in the story that we can’t see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
+A resentment we don’t recognize keeps hurting us. It uses up our time, it comes out at people who did nothing wrong, and it keeps us tied to the person we’re angry with. Once we see it, we can start to let it go.
 
 Resentments often come out sideways. We’re furious with one person and then short with the child who asked what’s for dinner.
 
@@ -73,6 +71,10 @@ It can keep us stuck in victimhood, too. In every version of the story, somethin
 The hours we spend on what they did are hours we don’t spend taking care of ourselves, or with the friends we haven’t called back.
 
 We can learn something from a resentment, too. Maybe we were hurt and never said so. Maybe we said yes and meant no.
+
+A resentment is hard to spot because it feels like being right, and we may well be right about the facts at least.
+
+We get so caught up in the story that we can’t see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
 
 > “We can’t let go of something we can’t see we’re holding.”
 
