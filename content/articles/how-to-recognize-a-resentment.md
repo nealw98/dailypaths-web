@@ -4,9 +4,9 @@ subtitle: They’re often hiding in plain sight.
 summary: Resentment feels like being right, which makes it hard to see. Five
   signs you’re carrying one, and a first step toward letting it go.
 seo_title: 5 Signs You’re Carrying a Resentment
-description: Resentment can be hiding in plain sight. You might have one
-  without knowing it. Five signs you’re carrying one, and a first step toward
-  letting it go.
+description: Resentment can be hiding in plain sight. You might have one without
+  knowing it. Five signs you’re carrying one, and a first step toward letting it
+  go.
 author: Neal W.
 published: 2027-01-01
 readings:
@@ -52,7 +52,7 @@ Ask us whether we’re holding a resentment and many of us will say no. We’re 
 
 Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out.
 
-When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which literally means to “feel again.” The dinner they missed was one night in March. We may have sat through it forty times since.
+When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which means to “feel again.” The dinner they missed was one night in March. We may have sat through it forty times since.
 
 Living with someone’s drinking gives people plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Many people never say how angry they are, because it would start a fight or because the drinker won’t remember it in the morning. So they swallow it and get the kids ready for school.
 
@@ -123,6 +123,7 @@ Sarcasm lets us say we’re angry without having to admit it. When the same pers
 We can keep score of almost anything: who apologized last, who forgot the birthday, who always does the dishes. We know exactly what we’ve done for them and exactly what they haven’t done for us. They may not know anyone is counting.
 
 ::: story
+
 ### What if the resentment is justified?
 
 It may be. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to take any of that back to admit we’re carrying a resentment.
