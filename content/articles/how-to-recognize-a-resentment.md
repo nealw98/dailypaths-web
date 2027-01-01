@@ -4,7 +4,7 @@ subtitle: They’re often hiding in plain sight.
 summary: Resentment feels like being right, which makes it hard to see. Five
   signs you’re carrying one, and a first step toward letting it go.
 seo_title: 5 Signs You’re Carrying a Resentment
-description: Resentment can be hiding in plain sight. You might be have   one
+description: Resentment can be hiding in plain sight. You might have one
   without knowing it. Five signs you’re carrying one, and a first step toward
   letting it go.
 author: Neal W.
@@ -46,23 +46,23 @@ readings:
 readings_topic: resentment
 ---
 
-Ask us whether we’re holding a resentment and many of us will say no. We’re over it. We’re fine. But resentments can be hidden, and you might be harboring one without being aware of it. Here are five signs you’re carrying a resentment: anger on a loop, blaming and complaining, going quiet, sarcasm, and holding unspoken expectations.
+Ask us whether we’re holding a resentment and many of us will say no. We’re over it. We’re fine. But resentments can be hidden, and you might be harboring one without being aware of it. Here are five signs you’re carrying a resentment: anger on a loop, blaming and complaining, going quiet, sarcasm, and keeping score.
 
 ## What is a resentment?
 
 Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out.
 
-When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which literally means to "feel again." The dinner they missed was one night in March. We may have sat through it forty times since.
+When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which literally means to “feel again.” The dinner they missed was one night in March. We may have sat through it forty times since.
 
-Living with someone’s drinking gives us plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Often we didn’t say how angry we were because it would have started a fight or because they wouldn’t remember it in the morning. So we swallowed it and got the kids ready for school.
+Living with someone’s drinking gives people plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Many people never say how angry they are, because it would start a fight or because the drinker won’t remember it in the morning. So they swallow it and get the kids ready for school.
 
-The alcoholic isn’t always the one we resent, either. It might be the mother-in-law who made excuses for them, or the friend who stopped calling. It might be God. Quite often we’re on the list ourselves, for staying, or for not seeing it sooner.
+The alcoholic isn’t always the one we resent, either. It might be the mother-in-law who made excuses for them, or the friend who stopped calling. It might be God. Many people are on their own list, for staying, or for not seeing it sooner.
 
 ## Why we need to recognize it
 
 A resentment is hard to spot because it feels like being right, and we may well be right about the facts at least.
 
-We get so caught up in the story that we can't see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
+We get so caught up in the story that we can’t see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
 
 Resentments often come out sideways. We’re furious with one person and then short with the child who asked what’s for dinner.
 
@@ -74,7 +74,7 @@ The hours we spend on what they did are hours we don’t spend taking care of ou
 
 We can learn something from a resentment, too. Maybe we were hurt and never said so. Maybe we said yes and meant no.
 
-> “We can’t let go of something we can't see we're holding.”
+> “We can’t let go of something we can’t see we’re holding.”
 
 ## Five signs you’re carrying a resentment
 
@@ -116,14 +116,13 @@ They offer to pick up milk on the way home, and you say, “Well, that’d be a 
 
 Sarcasm lets us say we’re angry without having to admit it. When the same person keeps turning up in our jokes, we can ask ourselves what we’d say to them if we weren’t being funny.
 
-### 5. Unspoken expectations
+### 5. Keeping score
 
-“The phone works both ways, you know.” We’ve decided it’s their turn to call, but we haven’t told them. So we wait, and every time we think about reaching out, we’re hurt and angry all over again. We can spend years waiting for an apology the same way, from someone who has no idea they owe us one.
+“The phone works both ways, you know.” We called last time, so now it’s their turn, but we don’t tell them that. We wait, and every time we think about reaching out, we’re hurt and angry all over again.
 
-The writer of *[Expecting Too Much](/august-17-expecting-too-much/)* calls these “detailed scripts I wrote for others to perform.”
+We can keep score of almost anything: who apologized last, who forgot the birthday, who always does the dishes. We know exactly what we’ve done for them and exactly what they haven’t done for us. They may not know anyone is counting.
 
 ::: story
-
 ### What if the resentment is justified?
 
 It may be. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to take any of that back to admit we’re carrying a resentment.
@@ -143,7 +142,7 @@ We may have settled long ago whether we’re right. We can still ask what holdin
 
 ## Putting out the fire
 
-The anger on a loop, the complaining, the silence, the sarcasm, and the expectations we never mentioned are all smoke. The resentment is the fire. We can become mesmerized watching it, and we might even feel warmed by it, but it’s still destructive if it continues to burn.
+The anger on a loop, the complaining, the silence, the sarcasm, and the scorekeeping are all smoke. The resentment is the fire. We can become mesmerized watching it, and we might even feel warmed by it, but it’s still destructive if it continues to burn.
 
 One way firefighters put out a fire is to find the fuel and remove it. We can want a resentment to go out, but it will keep burning until we do the same.
 
@@ -151,7 +150,9 @@ You don’t have to forgive anyone today. Start by looking for the fuel. Write d
 
 *I resent \_\_\_\_\_\_ because \_\_\_\_\_\_.*
 
-The first answer is usually about what they did. If we stay with it a little longer, there’s often a second one, about what we needed or what we were afraid of. That’s the fuel, and a sponsor can help us find it.
+The first answer is usually about what they did. If we stay with it a little longer, there’s often a second one, about what we needed, what we were afraid of, or what we expected and never said. That’s the fuel, and a sponsor can help us find it.
+
+In *[Expecting Too Much](/august-17-expecting-too-much/)*, the writer goes back over resentments toward a daughter, a friend, and a sponsor, and finds expectations under all three: “detailed scripts I wrote for others to perform.” The friend was supposed to read the writer’s mind.
 
 Recognizing a resentment is the first step toward learning its lesson and letting it go. That’s where we find freedom and real peace of mind, and we don’t need an apology or a phone call to begin. One morning we’ll notice that we drove all the way to work without arguing with anyone.
 
