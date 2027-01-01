@@ -45,9 +45,7 @@ readings:
 readings_topic: resentment
 ---
 
-Ask us whether we’re holding a resentment and many of us will say no. We’re over it. Then we’ll explain, in some detail, exactly what they did.
-
-Resentments can stay hidden, even from the people carrying them. Here are five signs that help us spot one: anger on a loop, blaming and complaining, going quiet, sarcasm, and unspoken expectations.
+Ask us whether we’re holding a resentment and many of us will say no. We’re over it. But resentments can stay hidden, even from the people carrying them. Here are five signs that help us spot one: anger on a loop, blaming and complaining, going quiet, sarcasm, and unspoken expectations.
 
 ## What is a resentment?
 
