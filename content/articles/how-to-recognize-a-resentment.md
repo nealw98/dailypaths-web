@@ -124,24 +124,20 @@ Sarcasm lets us say we’re angry without having to admit it. When the same pers
 
 We can keep score of almost anything: who apologized last, who forgot the birthday, who always does the dishes. We know exactly what we’ve done for them and exactly what they haven’t done for us. Behind the score, there’s often an expectation we never said out loud.
 
-::: story
+## What if the resentment is justified?
 
-### What if the resentment is justified?
+It may be, and it still hurts us. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to approve of something to accept it. Accepting it means we stop arguing with what happened and start looking at how to let the resentment go, so we can be free.
 
-It may be. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to take any of that back to admit we’re carrying a resentment.
-
-Having a good reason for it doesn’t make it any lighter, though. They may be sound asleep while we’re up at two in the morning going over the evidence.
+Having a good reason for a resentment doesn’t make it any lighter. They may be sound asleep while we’re up at two in the morning going over the evidence.
 
 In the August 16 reading, *[Justified But Harmful](/august-16-justified-but-harmful/)*, the writer had a reason every time: the son was disrespectful, the spouse was drinking again. Those reasons were real, and the rage still hurt the son. Weeks of silence still damaged the marriage.
 
 Putting down a justified resentment doesn’t mean:
 
-* saying that what they did was okay
 * trusting them again before they’ve earned it
 * dropping a boundary you still need
 
 We may have settled long ago whether we’re right. We can still ask what holding on to it is doing to us, and to the people we live with.
-:::
 
 ## Putting out the fire
 
