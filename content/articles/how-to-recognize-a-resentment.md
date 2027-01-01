@@ -118,7 +118,11 @@ Sarcasm lets us say we’re angry without having to admit it. When the same pers
 
 “The phone works both ways, you know.” We’ve decided it’s their turn to call, but we haven’t told them. So we wait, and every time we think about reaching out, we’re hurt and angry all over again. We can spend years waiting for an apology the same way, from someone who has no idea they owe us one.
 
-The writer of *[Expecting Too Much](/august-17-expecting-too-much/)* calls these “detailed scripts I wrote for others to perform.”
+In *[Expecting Too Much](/august-17-expecting-too-much/)*, the writer looks at three resentments: a daughter who doesn’t parent the way the writer would, a friend who didn’t show up, and a sponsor who didn’t give enough support. All three trace back to expectations, “detailed scripts I wrote for others to perform.” The friend was supposed to read the writer’s mind.
+
+We do this too. We write a part for someone, never show them the script, and resent them for getting it wrong. Often all they did was act like themselves.
+
+A good clue is the thought “They should have known.” We can ask ourselves whether we ever told them.
 
 ::: story
 ### What if the resentment is justified?
