@@ -47,7 +47,7 @@ readings_topic: resentment
 
 Ask us whether we’re holding a resentment and many of us will say no. We’re over it. Then we’ll explain, in some detail, exactly what they did.
 
-The signs are easier to spot than the resentment itself. Five common ones are anger that plays on a loop, blaming and complaining, going quiet, sarcasm, and expectations we never said out loud.
+Resentments can stay hidden, even from the people carrying them. Here are five signs that help us spot one: anger on a loop, blaming and complaining, going quiet, sarcasm, and unspoken expectations.
 
 ## What is a resentment?
 
