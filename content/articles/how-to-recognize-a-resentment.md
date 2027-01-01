@@ -46,11 +46,11 @@ readings:
 readings_topic: resentment
 ---
 
-Ask us whether we’re holding a resentment and many of us will say no. We’re over it. We’re fine. But resentments can be hidden, and you might be harboring one without being aware of it. Here are five signs you’re carrying a resentment: anger on a loop, blaming and complaining, going quiet, sarcasm, and keeping score.
+If someone you love drinks, ask yourself whether you’re holding a resentment. Many of us will say no. We’re over it. We’re fine. But resentments can be hidden, and you might be harboring one without being aware of it. Here are five signs you’re carrying a resentment: anger on a loop, blaming and complaining, going quiet, sarcasm, and keeping score.
 
 ## What is a resentment?
 
-A resentment is anger we hold on to. The word comes from the French *ressentir*, which means to “feel again,” and that’s what we do. The birthday dinner they missed was one night in March. We may have relived it forty times since.
+A resentment is anger we hold on to. The word comes from the French *ressentir*, and in meetings we often hear that it means to “feel again.” That’s what we do. The birthday dinner they missed was one night in March. We may have relived it forty times since.
 
 Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out. When we can’t, it smolders, and that smoldering ember is the resentment.
 
@@ -60,23 +60,17 @@ The alcoholic isn’t always the one we resent, either. It might be the mother-i
 
 ## Why we need to recognize it
 
-A resentment we don’t recognize keeps hurting us. It uses up our time, it comes out at people who did nothing wrong, and it keeps us tied to the person we’re angry with. Once we see it, we can start to let it go.
+A resentment we don’t recognize keeps hurting us, and we can’t let go of something we can’t see.
 
-Resentments we still hold onto can come out sideways. We’re furious with one person and then short with the child who asked what’s for dinner.
+It can come out sideways. We’re furious with one person and then short with the child who asked what’s for dinner.
 
-A resentment also keeps us tied to the person we’re angry with. In *[Best Served by Forgiving](/august-4-best-served-by-forgiving/)*, the writer sees that years of contempt were meant to punish an ex-husband. He moved on with his life while the writer stayed trapped in the bitterness.
+It also keeps us tied to the person we’re angry with. In the August 4 reading, *[Best Served by Forgiving](/august-4-best-served-by-forgiving/)*, the writer sees that years of contempt were meant to punish an ex-husband. He moved on with his life while the writer stayed trapped in the bitterness.
 
 It can keep us stuck in victimhood, too. In every version of the story, something was done to us, and often it really was. But if that’s the only part we ever play, we end up waiting for someone else to change before our own life can get better.
 
 The hours we spend on what they did are hours we don’t spend taking care of ourselves, or with the friends we haven’t called back.
 
-We can learn something from a resentment, too. Maybe we were hurt and never said so. Maybe we said yes and meant no.
-
-A resentment is hard to spot because it feels like being right, and we may well be right about the facts at least.
-
-We get so caught up in the story that we can’t see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
-
-> “We can’t let go of something we can’t see we’re holding.”
+A resentment is hard to spot because it feels like being right, and we may well be right, about the facts at least. We get so caught up in the story that we can’t see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
 
 ## Five signs you’re carrying a resentment
 
@@ -128,6 +122,8 @@ We can keep score of almost anything: who apologized last, who forgot the birthd
 
 It may be, and it still hurts us. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to approve of something to accept it. Accepting it means we stop arguing with what happened and start looking at how to let the resentment go.
 
+If someone is hurting or threatening you now, that’s different. Please read the note at the end of this page.
+
 Having a good reason for a resentment doesn’t make it any lighter. They may be sound asleep while we’re up at two in the morning going over the evidence.
 
 In the August 16 reading, *[Justified But Harmful](/august-16-justified-but-harmful/)*, the writer had a reason every time: the son was disrespectful, the spouse was drinking again. Those reasons were real, and the rage still hurt the son. Weeks of silence still damaged the marriage.
@@ -141,7 +137,7 @@ We may have settled long ago whether we’re right. We can still ask what holdin
 
 ## Putting out the fire
 
-The anger on a loop, the complaining, the silence, the sarcasm, and the scorekeeping are all smoke. The resentment is the fire. We can become mesmerized watching it, and we might even feel warmed by it, but it’s still destructive if it continues to burn.
+All five signs are smoke. The resentment is the fire. We can become mesmerized watching it, and we might even feel warmed by it, but it’s still destructive if it continues to burn.
 
 One way firefighters put out a fire is to find the fuel and remove it. We can want a resentment to go out, but it will keep burning until we do the same.
 
@@ -153,7 +149,7 @@ The first answer is usually about what they did. If we stay with it a little lon
 
 In *[Expecting Too Much](/august-17-expecting-too-much/)*, the writer goes back over resentments toward a daughter, a friend, and a sponsor, and finds expectations under all three: “detailed scripts I wrote for others to perform.” The friend was supposed to read the writer’s mind.
 
-Recognizing a resentment is the first step toward learning its lesson and letting it go. That’s where we find freedom and real peace of mind, and we don’t need an apology or a phone call to begin. One morning we’ll notice that we drove all the way to work without arguing with anyone.
+Recognizing a resentment is the first step toward releasing it, learning its lesson and letting it go. When we do, the argument in our heads goes quiet, and we have real peace of mind. One morning we’ll notice that we drove all the way to work without arguing with anyone.
 
 ::: safety
 ### If it’s still happening
