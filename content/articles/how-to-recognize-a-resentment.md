@@ -50,9 +50,9 @@ Ask us whether we’re holding a resentment and many of us will say no. We’re 
 
 ## What is a resentment?
 
-Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out.
+A resentment is anger we hold on to about something someone did or didn’t do. The word comes from the French *ressentir*, which means to “feel again,” and that’s what we do. The dinner they missed was one night in March. We may have sat through it forty times since.
 
-When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which means to “feel again.” The dinner they missed was one night in March. We may have sat through it forty times since.
+Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out. When we can’t, it smolders, and that smoldering ember is the resentment.
 
 Living with someone’s drinking gives people plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Many people never say how angry they are, because it would start a fight or because the drinker won’t remember it in the morning. So they swallow it and get the kids ready for school.
 
