@@ -1,45 +1,45 @@
 ---
 title: How to Recognize a Resentment
 subtitle: You can be right about what happened and still be carrying it.
-summary: Resentment feels like being right, which makes it hard to see. Five signs
-  you’re carrying one, and a first step toward letting it go.
+summary: Resentment feels like being right, which makes it hard to see. Five
+  signs you’re carrying one, and a first step toward letting it go.
 seo_title: 5 Signs You’re Carrying a Resentment
-description: Resentment feels like being right, which makes it hard to see. Five signs
-  you’re carrying one, and a first step toward letting it go.
-author: Daily Paths
+description: Resentment feels like being right, which makes it hard to see. Five
+  signs you’re carrying one, and a first step toward letting it go.
+author: Neal W.
 published: 2027-01-01
 readings:
-  - title: "The Warm Bath of Victimhood"
+  - title: The Warm Bath of Victimhood
     path: /january-28-the-warm-bath-of-victimhood/
     date: January 28
-  - title: "Justified But Harmful"
+  - title: Justified But Harmful
     path: /august-16-justified-but-harmful/
     date: August 16
-  - title: "Expecting Too Much"
+  - title: Expecting Too Much
     path: /august-17-expecting-too-much/
     date: August 17
-  - title: "The Softening of Resentment"
+  - title: The Softening of Resentment
     path: /september-14-the-softening-of-resentment/
     date: September 14
-  - title: "The Question That Changed Everything"
+  - title: The Question That Changed Everything
     path: /december-19-the-question-that-changed-everything/
     date: December 19
-  - title: "Saved from Resentment"
+  - title: Saved from Resentment
     path: /october-22-saved-from-resentment/
     date: October 22
-  - title: "Best Served by Forgiving"
+  - title: Best Served by Forgiving
     path: /august-4-best-served-by-forgiving/
     date: August 4
-  - title: "Courteous, Accepting, Respectful"
+  - title: Courteous, Accepting, Respectful
     path: /september-13-courteous-accepting-respectful/
     date: September 13
-  - title: "Without Dumping the Garbage"
+  - title: Without Dumping the Garbage
     path: /august-10-without-dumping-the-garbage/
     date: August 10
-  - title: "The Spiritual Expansion of Forgiveness"
+  - title: The Spiritual Expansion of Forgiveness
     path: /october-13-the-spiritual-expansion-of-forgiveness/
     date: October 13
-  - title: "The Fresh Starting Point"
+  - title: The Fresh Starting Point
     path: /august-2-the-fresh-starting-point/
     date: August 2
 readings_topic: resentment
