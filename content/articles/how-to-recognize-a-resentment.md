@@ -1,11 +1,10 @@
 ---
 title: How to Recognize a Resentment
-subtitle: You can be right about what happened and still be carrying it.
+subtitle: They’re often hiding in plain sight.
 summary: Resentment feels like being right, which makes it hard to see. Five
   signs you’re carrying one, and a first step toward letting it go.
 seo_title: 5 Signs You’re Carrying a Resentment
-description: Resentment feels like being right, which makes it hard to see. Five
-  signs you’re carrying one, and a first step toward letting it go.
+description: Resentment can be hiding in plain sight. You might have one without knowing it. Five signs you’re carrying one, and a first step toward letting it go.
 author: Neal W.
 published: 2027-01-01
 readings:
