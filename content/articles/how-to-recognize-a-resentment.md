@@ -120,9 +120,9 @@ Sarcasm lets us say we’re angry without having to admit it. When the same pers
 
 ### 5. Keeping score
 
-“The phone works both ways, you know.” We called last time, so now it’s their turn, but we don’t tell them that. We wait, and every time we think about reaching out, we’re hurt and angry all over again.
+“The phone works both ways, you know.” We called last time, so now it’s their turn. But they don’t know there’s a rule about taking turns, and they don’t know we’re keeping score. So we wait, and every time we think about reaching out, we’re hurt and angry all over again.
 
-We can keep score of almost anything: who apologized last, who forgot the birthday, who always does the dishes. We know exactly what we’ve done for them and exactly what they haven’t done for us. They may not know anyone is counting.
+We can keep score of almost anything: who apologized last, who forgot the birthday, who always does the dishes. We know exactly what we’ve done for them and exactly what they haven’t done for us. Behind the score, there’s often an expectation we never said out loud.
 
 ::: story
 
