@@ -62,9 +62,9 @@ The alcoholic isn’t always the one we resent, either. It might be the mother-i
 
 A resentment we don’t recognize keeps hurting us. It uses up our time, it comes out at people who did nothing wrong, and it keeps us tied to the person we’re angry with. Once we see it, we can start to let it go.
 
-Resentments often come out sideways. We’re furious with one person and then short with the child who asked what’s for dinner.
+Resentments we still hold onto can come out sideways. We’re furious with one person and then short with the child who asked what’s for dinner.
 
-A resentment keeps us tied to the person we’re angry with. In *[Best Served by Forgiving](/august-4-best-served-by-forgiving/)*, the writer sees that years of contempt were meant to punish an ex-husband. He moved on with his life while the writer stayed trapped in the bitterness.
+A resentment also keeps us tied to the person we’re angry with. In *[Best Served by Forgiving](/august-4-best-served-by-forgiving/)*, the writer sees that years of contempt were meant to punish an ex-husband. He moved on with his life while the writer stayed trapped in the bitterness.
 
 It can keep us stuck in victimhood, too. In every version of the story, something was done to us, and often it really was. But if that’s the only part we ever play, we end up waiting for someone else to change before our own life can get better.
 
