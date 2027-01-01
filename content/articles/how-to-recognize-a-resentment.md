@@ -52,9 +52,9 @@ Anger can flare up or it can smolder. It flares up when someone breaks a promise
 
 When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which is built on the verb “to feel,” and we do keep feeling it. The dinner they missed was one night in March. We may have sat through it forty times since.
 
-Living with someone’s drinking gives us plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Often we didn’t say how angry we were, because it would have started a fight or because they wouldn’t remember it in the morning. So we swallowed it and got the kids ready for school.
+Living with someone’s drinking gives people plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Many people never say how angry they are, because it would start a fight or because the drinker won’t remember it in the morning. So they swallow it and get the kids ready for school.
 
-The alcoholic isn’t always the one we resent, either. It might be the mother-in-law who made excuses for them, or the friend who stopped calling. It might be God. Quite often we’re on the list ourselves, for staying, or for not seeing it sooner.
+The alcoholic isn’t always the one we resent, either. It might be the mother-in-law who made excuses for them, or the friend who stopped calling. It might be God. Many people are on their own list, for staying, or for not seeing it sooner.
 
 ## Why we need to recognize it
 
