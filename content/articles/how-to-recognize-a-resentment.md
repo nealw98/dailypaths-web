@@ -1,0 +1,160 @@
+---
+title: How to Recognize a Resentment
+subtitle: You can be right about what happened and still be carrying it.
+summary: Resentment feels like being right, which makes it hard to see. Five signs
+  you’re carrying one, and a first step toward letting it go.
+seo_title: 5 Signs You’re Carrying a Resentment
+description: Resentment feels like being right, which makes it hard to see. Five signs
+  you’re carrying one, and a first step toward letting it go.
+author: Daily Paths
+published: 2027-01-01
+readings:
+  - title: "The Warm Bath of Victimhood"
+    path: /january-28-the-warm-bath-of-victimhood/
+    date: January 28
+  - title: "Justified But Harmful"
+    path: /august-16-justified-but-harmful/
+    date: August 16
+  - title: "Expecting Too Much"
+    path: /august-17-expecting-too-much/
+    date: August 17
+  - title: "The Softening of Resentment"
+    path: /september-14-the-softening-of-resentment/
+    date: September 14
+  - title: "The Question That Changed Everything"
+    path: /december-19-the-question-that-changed-everything/
+    date: December 19
+  - title: "Saved from Resentment"
+    path: /october-22-saved-from-resentment/
+    date: October 22
+  - title: "Best Served by Forgiving"
+    path: /august-4-best-served-by-forgiving/
+    date: August 4
+  - title: "Courteous, Accepting, Respectful"
+    path: /september-13-courteous-accepting-respectful/
+    date: September 13
+  - title: "Without Dumping the Garbage"
+    path: /august-10-without-dumping-the-garbage/
+    date: August 10
+  - title: "The Spiritual Expansion of Forgiveness"
+    path: /october-13-the-spiritual-expansion-of-forgiveness/
+    date: October 13
+  - title: "The Fresh Starting Point"
+    path: /august-2-the-fresh-starting-point/
+    date: August 2
+readings_topic: resentment
+---
+
+Ask us whether we’re holding a resentment and many of us will say no. We’re over it. Then we’ll explain, in some detail, exactly what they did.
+
+## What is a resentment?
+
+Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out.
+
+When we can’t, it smolders. That smoldering ember of anger is resentment. The word comes from the French *ressentir*, which is built on the verb “to feel,” and we do keep feeling it. The dinner they missed was one night in March. We may have sat through it forty times since.
+
+Living with someone’s drinking gives us plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Often we didn’t say how angry we were, because it would have started a fight or because they wouldn’t remember it in the morning. So we swallowed it and got the kids ready for school.
+
+The alcoholic isn’t always the one we resent, either. It might be the mother-in-law who made excuses for them, or the friend who stopped calling. It might be God. Quite often we’re on the list ourselves, for staying, or for not seeing it sooner.
+
+## Why we need to recognize it
+
+A resentment is hard to spot because it feels like being right, and we may well be right about the facts.
+
+We get so caught up in the story that we don’t see the resentment underneath it. So it keeps coming out, in story after story. Last week it was what they said in the car. This week it’s how they loaded the dishwasher.
+
+We’re furious with one person and short with the child who asked what’s for dinner.
+
+A resentment keeps us tied to the person we’re angry with. In *[Best Served by Forgiving](/august-4-best-served-by-forgiving/)*, the writer sees that years of contempt were meant to punish an ex-husband. He moved on with his life while the writer stayed trapped in the bitterness.
+
+It can keep us stuck in victimhood, too. In every version of the story, something was done to us, and often it really was. But if that’s the only part we ever play, we end up waiting for someone else to change before our own life can get better.
+
+The hours we spend on what they did are hours we don’t spend resting, or with the friends we haven’t called back.
+
+We can learn something from a resentment, too. Maybe we were hurt and never said so. Maybe we said yes and meant no.
+
+> “We can’t let go of something we insist we aren’t holding.”
+
+## Five signs you’re carrying a resentment
+
+Few of us have all five. Most of us have a favorite.
+
+### 1. Anger on a loop
+
+You’re driving to work and you’re back in that conversation. This time you say the perfect thing, and they have no answer. By the time you park, you’ve won an argument nobody else attended, and you’re angrier than when you left the house.
+
+*[Saved from Resentment](/october-22-saved-from-resentment/)* describes countless hours spent this way, reliving old incidents and rehearsing arguments that hadn’t happened yet.
+
+It’s like we’re re-prosecuting the past. We re-examine the evidence and try new arguments, hoping for a different outcome.
+
+### 2. Blaming and complaining
+
+I look at the cups and other trash left behind at meetings and think, why can’t people just pick up after themselves? I get mad. Then I start monitoring who the “offenders” are, and I complain to someone about the people who don’t clean.
+
+My sponsor said there was an underlying resentment, something like, *Why should it be **my** job?*
+
+It’s a fair question, and we can answer it. If it isn’t our job, we can leave the cups where they are. If we want to pick them up, we can do that without keeping a list of who didn’t. And if we keep saying yes when we mean no, we may need a [boundary](/guides/boundaries/).
+
+Talking about a hurt can help us move through it. Complaining usually goes to someone who can’t do anything about it, and it rarely settles anything. In *[The Warm Bath of Victimhood](/january-28-the-warm-bath-of-victimhood/)*, a parent tells a partner, and then a friend, about a frustrating talk with a daughter. Around what feels like the tenth telling, the parent begins to wonder what all this retelling is for.
+
+### 3. Going quiet
+
+“Is something wrong?”
+
+“No. I’m fine.”
+
+Then you close the cupboard a little harder than you need to.
+
+This is silent scorn. We won’t say what we’re angry about, but we make sure it shows, with clipped answers and a look at the clock when they walk in.
+
+We may tell ourselves we’re keeping the peace, or even that we’re [detaching](/guides/detachment-with-love/). But detachment lets us get on with our day. Silent scorn is a form of punishment. We want the other person to feel it, and we keep checking to see if they do.
+
+### 4. Sarcasm
+
+They offer to pick up milk on the way home, and you say, “Well, that’d be a first.” Everyone laughs except the person you said it to. If they look hurt, you were only kidding.
+
+Sarcasm lets us say we’re angry without having to admit it. When the same person keeps turning up in our jokes, we can ask ourselves what we’d say to them if we weren’t being funny.
+
+### 5. Unspoken expectations
+
+“The phone works both ways, you know.” We’ve decided it’s their turn to call, but we haven’t told them. So we wait, and every time we think about reaching out, we’re hurt and angry all over again. We can spend years waiting for an apology the same way, from someone who has no idea they owe us one.
+
+The writer of *[Expecting Too Much](/august-17-expecting-too-much/)* calls these “detailed scripts I wrote for others to perform.”
+
+::: story
+### What if the resentment is justified?
+
+It may be. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to take any of that back to admit we’re carrying a resentment.
+
+Having a good reason for it doesn’t make it any lighter, though. They may be sound asleep while we’re up at two in the morning going over the evidence.
+
+In the August 16 reading, *[Justified But Harmful](/august-16-justified-but-harmful/)*, the writer had a reason every time: the son was disrespectful, the spouse was drinking again. Those reasons were real, and the rage still hurt the son. Weeks of silence still damaged the marriage.
+
+Putting down a justified resentment doesn’t mean:
+
+- saying that what they did was okay
+- trusting them again before they’ve earned it
+- dropping a boundary you still need
+
+We may have settled long ago whether we’re right. We can still ask what holding on to it is doing to us, and to the people we live with.
+:::
+
+## Putting out the fire
+
+The anger on a loop, the complaining, the silence, the sarcasm, and the expectations we never mentioned are all smoke. The resentment is the fire. We can become mesmerized watching it, and we might even feel warmed by it, but it’s still destructive if it continues to burn.
+
+One way firefighters put out a fire is to find the fuel and remove it. We can want a resentment to go out, but it will keep burning until we do the same.
+
+You don’t have to forgive anyone today. Start by looking for the fuel. Write down who you resent, and why, as many times as you need to:
+
+*I resent \_\_\_\_\_\_ because \_\_\_\_\_\_.*
+
+The first answer is usually about what they did. If we stay with it a little longer, there’s often a second one, about what we needed or what we were afraid of. That’s the fuel, and a sponsor can help us find it.
+
+Recognizing a resentment is the first step toward learning its lesson and letting it go. That’s where we find freedom and real peace of mind, and we don’t need an apology or a phone call to begin. One morning we’ll notice that we drove all the way to work without arguing with anyone.
+
+::: safety
+### If it’s still happening
+
+Anger can also be an accurate response to something that isn’t over. If someone is threatening you, hurting you, or making you afraid, you don’t need to treat that as a resentment to work through. In the U.S., the National Domestic Violence Hotline is [800-799-7233](tel:8007997233) or [thehotline.org](https://www.thehotline.org/).
+:::
