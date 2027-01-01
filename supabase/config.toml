@@ -15,5 +15,8 @@ verify_jwt = true
 [functions.newsletter-manage]
 verify_jwt = false
 
+[functions.newsletter-remind]
+verify_jwt = false
+
 [functions.article-submit]
 verify_jwt = true

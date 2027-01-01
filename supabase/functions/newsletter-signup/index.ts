@@ -5,7 +5,7 @@ const sendingConfigured=()=>!!(resendKey()&&fromAddress());
 const messageText=()=>sendingConfigured()?"Almost done. Check your email and tap the link to confirm your signup.":"You're on the list. We'll email you when updates begin.";
 async function sendConfirmation(email:string,token:string,site:string){
  const link=site+'/email/confirm/?token='+token;
- const text='Thanks for signing up for Daily Paths.\n\nPlease confirm your email address by opening this link:\n'+link+'\n\nIf you did not sign up, you can ignore this message and nothing more will be sent.\n\nDaily Paths';
+ const text='Thanks for signing up for Daily Paths.\n\nPlease confirm your email address by opening this link:\n'+link+'\n\nIf you did not sign up, you can ignore this message. We may send one reminder, and nothing after that.\n\nDaily Paths';
  // Matches the website (css/paths.css): white page, teal #366662, Source Serif 4 and Public Sans (web fonts load in Apple Mail; others use the fallbacks).
  const serif="'Source Serif 4',Georgia,'Times New Roman',serif", sans="'Public Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
  const face=(family:string,weight:string,file:string)=>'@font-face{font-family:'+family+';font-style:normal;font-weight:'+weight+';src:url(https://dailypaths.org/assets/fonts/'+file+') format("woff2");}';
@@ -21,7 +21,7 @@ async function sendConfirmation(email:string,token:string,site:string){
   +'<tr><td style="padding:14px 0 0 0;font-family:'+serif+';font-size:17px;line-height:27px;color:#1c2826;">Thanks for signing up. Confirm your address, and we&rsquo;ll send you a short note with each new daily reflection, with a link to read it on the site.</td></tr>'
   +'<tr><td style="padding:26px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#366662" style="background-color:#366662;border-radius:4px;"><a href="'+link+'" style="display:inline-block;padding:14px 22px;font-family:'+sans+';font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;">Confirm my email address</a></td></tr></table></td></tr>'
   +'<tr><td style="padding:26px 0 0 0;font-family:'+sans+';font-size:14px;line-height:22px;color:#4d5a58;">If the button doesn&rsquo;t work, copy this link into your browser:<br><a href="'+link+'" style="color:#114e52;text-decoration:underline;word-break:break-all;">'+link+'</a></td></tr>'
-  +'<tr><td style="padding:28px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:16px;font-family:'+sans+';font-size:14px;line-height:22px;color:#4d5a58;">If you didn&rsquo;t sign up, you can ignore this message. Nothing more will be sent.</td></tr></table></td></tr>'
+  +'<tr><td style="padding:28px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #dde7e4;padding-top:16px;font-family:'+sans+';font-size:14px;line-height:22px;color:#4d5a58;">If you didn&rsquo;t sign up, you can ignore this message. We may send one reminder, and nothing after that.</td></tr></table></td></tr>'
   +'</table></td></tr></table></body></html>';
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+resendKey(),'Content-Type':'application/json'},body:JSON.stringify({from:fromAddress(),reply_to:[Deno.env.get('NEWSLETTER_REPLY_TO')||'support@dailypaths.org'],to:[email],subject:'Please confirm your Daily Paths email updates',text,html})});
  return r.ok;

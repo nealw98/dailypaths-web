@@ -14,7 +14,7 @@ Sign-up now uses double opt-in:
 4. Unsubscribe works the same way from `/email/unsubscribe/?token=…`, and the function also accepts mail clients' one-click unsubscribe (POST to `newsletter-manage?action=unsubscribe&token=…`, no login).
 5. Someone who has unsubscribed can rejoin by signing up again: the address goes back to `pending` with a **new** confirmation token (old links stop working) and they must confirm the new email. Nothing is sent to them until they do. A `suppressed` address (bounce or complaint) never rejoins. A still-`pending` address that signs up again gets a fresh link at most once an hour. An old confirm link cannot re-subscribe an unsubscribed address.
 
-Status meanings: `pending` signed up, not confirmed, never emailed beyond the confirmation; `subscribed` confirmed, may receive daily emails; `unsubscribed` opted out; `suppressed` blocked (bounces/complaints), never mailed.
+Status meanings: `pending` signed up, not confirmed, never emailed beyond the confirmation and one reminder; `subscribed` confirmed, may receive daily emails; `unsubscribed` opted out; `suppressed` blocked (bounces/complaints), never mailed.
 
 Done October 2: migration `20261002180000_newsletter_tokens.sql` applied; `newsletter-signup` (v3) and `newsletter-manage` (v1, `verify_jwt` false) deployed; `dailypaths.org` is verified for sending in Resend. Replies to the confirmation go to `support@dailypaths.org` (override with the optional secret `NEWSLETTER_REPLY_TO`). The live site (`main`) has no signup form, so secrets can be added before launch without sending anything public. **Remaining to switch on:** add Resend secrets `RESEND_API_KEY` and `NEWSLETTER_FROM` (for example `Daily Paths <hello@dailypaths.org>`) in Supabase → Edge Functions → Secrets; verify the sending domain in Resend (DNS records). Confirmation links point at dailypaths.org, so enable sending only once the new site is live there.
 
@@ -37,6 +37,17 @@ Done October 2: migration `20261002180000_newsletter_tokens.sql` applied; `newsl
 - **Modes:** `{"mode":"preview"}` returns the email without sending; `{"mode":"test","to":"you@example.com"}` sends one copy marked [Test].
 - **Postal address — decided October 2:** the footer deliberately has **no** postal address, because the only address available is Neal's home. US commercial-email law (CAN-SPAM) expects a physical or PO box address; Neal accepted that until a business PO box exists. When one does, add it as one line in the footer of `buildEmail` in `supabase/functions/newsletter-daily/index.ts` (and the confirmation email in `newsletter-signup` if wanted).
 - **Scale:** sends in batches of 100 about every 0.6 seconds; fine for several thousand subscribers per day.
+
+## Confirmation reminder (written January 1, 2027; not deployed, switched OFF)
+
+`newsletter-remind` sends one reminder to a `pending` address 48 hours after its confirmation email. The database job `newsletter-remind` calls it at 20 minutes past each hour.
+
+- **Once only:** `newsletter_subscribers.reminder_sent_at` is filled in before the email goes out and is never cleared after a send, so an address gets one reminder ever, even if it unsubscribes and rejoins. If Resend plainly refuses the request (bad key or too many requests) the mark is removed and a later run tries again; if the result is unclear it stays.
+- **Who is skipped:** confirmed, unsubscribed and suppressed addresses, development sign-ups, and anyone reminded before. Addresses that bounced are on Resend's own suppression list, and Resend will not deliver to them.
+- **Older sign-ups:** `newsletter_config` row `reminder_since` is a date. Only confirmation emails sent on or after it are followed up.
+- **Switch on:** apply `20270101180000_newsletter_reminder.sql`, deploy `newsletter-remind` (`verify_jwt` false) and `newsletter-signup` (its last line now mentions the reminder), merge the privacy page line, then set the date, then the switch: `update public.newsletter_config set value='2027-01-01T00:00:00-07:00' where key='reminder_since';` and `update public.newsletter_config set value='true' where key='reminder_enabled';`
+- **Switch off:** `update public.newsletter_config set value='false' where key='reminder_enabled';`
+- **Look without sending:** call it with `{"mode":"preview"}`; `{"mode":"test","to":"you@example.com"}` sends one copy marked [Test].
 
 ## Delivery setup (original notes)
 

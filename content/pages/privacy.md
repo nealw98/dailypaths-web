@@ -40,7 +40,7 @@ Like any website, our hosting provider (GitHub Pages) receives your internet add
 
 If you join our email list, we store your email address and the date and version of your consent. We use it only to send the reflections and article updates you asked for. We do not sell the list.
 
-Addresses are stored in Supabase. Emails are sent through Resend, which receives your address for that purpose. We send a confirmation email when you sign up, and every message includes an unsubscribe link. You can also contact us through the [Support](/support/) page to ask for your address to be removed. We keep your address until you unsubscribe or ask us to remove it. Signup protection uses a temporary hash of your network address; we do not store the raw address in the subscriber list.
+Addresses are stored in Supabase. Emails are sent through Resend, which receives your address for that purpose. We send a confirmation email when you sign up, and one reminder if you haven't confirmed after two days. Every message includes an unsubscribe link. You can also contact us through the [Support](/support/) page to ask for your address to be removed. We keep your address until you unsubscribe or ask us to remove it. Signup protection uses a temporary hash of your network address; we do not store the raw address in the subscriber list.
 
 ### What we do not collect on the website
 
