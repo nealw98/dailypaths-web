@@ -126,7 +126,7 @@ We can keep score of almost anything: who apologized last, who forgot the birthd
 
 ## What if the resentment is justified?
 
-It may be, and it still hurts us. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to approve of something to accept it. Accepting it means we stop arguing with what happened and start looking at how to let the resentment go, so we can be free.
+It may be, and it still hurts us. They did spend the rent money. They did miss the recital, and then they lied about it. We don’t have to approve of something to accept it. Accepting it means we stop arguing with what happened and start looking at how to let the resentment go.
 
 Having a good reason for a resentment doesn’t make it any lighter. They may be sound asleep while we’re up at two in the morning going over the evidence.
 
