@@ -50,7 +50,7 @@ Ask us whether we’re holding a resentment and many of us will say no. We’re 
 
 ## What is a resentment?
 
-A resentment is anger we hold on to. The word comes from the French *ressentir*, which means to “feel again,” and that’s what we do. The dinner they missed was one night in March. We may have sat through it forty times since.
+A resentment is anger we hold on to. The word comes from the French *ressentir*, which means to “feel again,” and that’s what we do. The birthday dinner they missed was one night in March. We may have relived it forty times since.
 
 Anger can flare up or it can smolder. It flares up when someone breaks a promise, and if we can say so, or do something about it, it usually burns itself out. When we can’t, it smolders, and that smoldering ember is the resentment.
 
