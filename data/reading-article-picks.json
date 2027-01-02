@@ -1,0 +1,19 @@
+{
+  "about": "Readings whose 'Related guide' box points to a hand-picked article or guide instead of the one their theme word points to. Keyed by day of the year. The 'More on…' cards are not affected.",
+  "picks": {
+    "/articles/signs-of-a-resentment/": {
+      "28": "The Warm Bath of Victimhood",
+      "106": "No Longer Acceptable",
+      "176": "When Pain Exceeds Fear",
+      "217": "Best Served by Forgiving",
+      "229": "Justified But Harmful",
+      "230": "Expecting Too Much",
+      "257": "Courteous, Accepting, Respectful",
+      "258": "The Softening of Resentment",
+      "278": "Keeping the Slate Clean",
+      "293": "Fewer and Farther Between",
+      "296": "Saved from Resentment",
+      "354": "The Question That Changed Everything"
+    }
+  }
+}

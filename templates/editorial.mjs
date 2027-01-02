@@ -37,7 +37,12 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
   const guides = launchItems(GUIDES, IS_PREVIEW);
   const articles = launchItems(ARTICLES, IS_PREVIEW);
   const featuredGuides = [themePath('powerlessness'), themePath('boundaries'), themePath('detachment')].map(path => guides.find(g => g.path === path)).filter(Boolean);
-  const featuredArticles = [themePath('letting-go'), '/articles/the-line-i-kept-moving/', '/articles/the-stories-we-tell-ourselves/'].map(path => articles.find(a => a.path === path)).filter(Boolean);
+  // The newest article gets the feature box for its first 30 days, then moves to
+  // the top of the list below it. The other places in the list are chosen by hand.
+  const newest = articles.filter(a => addedOn(a)).sort((a, b) => addedOn(b).localeCompare(addedOn(a)))[0];
+  const feature = newest && isNew(newest) && newest.image ? newest : null;
+  const featuredArticles = [feature ? null : newest?.path, themePath('letting-go'), '/articles/the-line-i-kept-moving/', '/articles/the-stories-we-tell-ourselves/']
+    .map(path => path && articles.find(a => a.path === path)).filter(Boolean).slice(0, 3);
   const slug = readingSlug(reading.day_of_year, reading.title);
   const monthIdx = dayToMonthIndex(reading.day_of_year);
 
@@ -116,7 +121,8 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
   <section class="dp-section" id="read" aria-labelledby="read-heading">
     <div class="dp-wrap">
       <h2 class="dp-sec" id="read-heading">Articles and guides</h2>
-      <p class="dp-lede">Longer pieces on letting go, boundaries, detachment and your first meeting.</p>
+      <p class="dp-lede">Longer pieces on resentment, letting go, boundaries, detachment and your first meeting.</p>
+      ${feature ? featureBox(feature) : ''}
       <div class="dp-two">
         <div>
           <h3>Articles</h3>
@@ -171,14 +177,34 @@ function hubPart(id, heading, line, rows, numbered = false) {
   if (!rows.length) return '';
   const tag = numbered ? 'ol' : 'ul';
   return `<section class="dp-part" aria-labelledby="${id}"><header><h2 id="${id}">${heading}</h2><p>${line}</p></header>
-    <${tag} class="dp-toc${numbered ? '' : ' dp-nonum'}">${rows.map((r, i) => `<li${r.path ? ` data-cms-path="${esc(r.path)}"` : ''}${r.thumb ? ' class="dp-has-thumb"' : ''}>${numbered ? `<span class="dp-num">${i + 1}</span>` : ''}${r.thumb ? `<img class="dp-thumb" src="${esc(r.thumb)}" alt="" width="480" height="320" loading="lazy" decoding="async">` : ''}<div><a class="dp-t" href="${bp(r.href || r.path)}">${esc(r.title)}</a><p class="dp-d">${esc(r.description)}</p></div><span class="dp-meta">${r.meta || ''}</span></li>`).join('\n')}</${tag}></section>`;
+    <${tag} class="dp-toc${numbered ? '' : ' dp-nonum'}">${rows.map((r, i) => `<li${r.path ? ` data-cms-path="${esc(r.path)}"` : ''}${r.thumb ? ' class="dp-has-thumb"' : ''}>${numbered ? `<span class="dp-num">${i + 1}</span>` : ''}${r.thumb ? `<img class="dp-thumb" src="${esc(r.thumb)}" alt="" width="480" height="320" loading="lazy" decoding="async">` : ''}<div><a class="dp-t" href="${bp(r.href || r.path)}">${esc(r.title)}</a>${r.isNew ? ' <span class="dp-new">New</span>' : ''}<p class="dp-d">${esc(r.description)}</p></div><span class="dp-meta">${r.meta || ''}</span></li>`).join('\n')}</${tag}></section>`;
 }
 
 // Dec 17 (Neal): small square photo beside each article in the Articles list.
 // The image is the article's Story Room hero (localized to /assets/story-room/ at build).
 const thumbSrc = img => !img ? '' : /^https?:/.test(img) ? img : bp(img.startsWith('/') ? img : `/assets/${img}`);
 
+// Home page: the newest article with its photo and opening lines.
+const featureBox = a => `<article class="dp-feature" data-cms-path="${esc(a.path)}">
+        <img src="${esc(thumbSrc(a.image))}" alt="${esc(a.alt)}" width="960" height="640" loading="lazy" decoding="async">
+        <div>
+          <span class="dp-new">New</span>
+          <h3><a href="${bp(a.path)}">${esc(a.title)}</a></h3>
+          ${byline(a) ? `<p class="dp-by">${byline(a)}</p>` : ''}
+          <p>${esc(a.opening || a.description)}</p>
+          <a class="dp-btn" href="${bp(a.path)}" aria-label="Read more: ${esc(a.title)}">Read more</a>
+        </div>
+      </article>`;
+
 const byline = item => item.author && item.author !== 'Daily Paths' ? `By ${esc(String(item.author).replace(/\.+$/, ''))}` : '';
+
+// The articles the redesign launched with keep their hand-set order. Anything
+// published after that goes above them, newest first, and carries a "New" badge
+// for its first 30 days. The nightly rebuild takes the badge off by itself.
+const LAUNCH_ARTICLES_THROUGH = '2026-12-31';
+const NEW_FOR_DAYS = 30;
+const addedOn = a => (a.published || '') > LAUNCH_ARTICLES_THROUGH ? a.published : '';
+const isNew = (a, now = Date.now()) => !!addedOn(a) && now - Date.parse(addedOn(a)) < NEW_FOR_DAYS * 86400000;
 
 export function renderArticlesPage() {
   const articles = launchItems(ARTICLES, IS_PREVIEW);
@@ -187,12 +213,13 @@ export function renderArticlesPage() {
   // simply the first of the basics, with no "start here" box.
   const basics = ['/articles/your-first-al-anon-meeting/', '/articles/understanding-the-disease/'];
   const understanding = basics.map(p => articles.find(a => a.path === p)).filter(Boolean);
-  const stories = articles.filter(a => !basics.includes(a.path));
+  const stories = articles.filter(a => !basics.includes(a.path))
+    .sort((a, b) => addedOn(b).localeCompare(addedOn(a)));
   return wrapInLayout({ title:'Articles — Daily Paths', description:'Personal stories and articles about living with the effects of someone else’s drinking.', canonicalPath:'/articles/', bodyClass:'page-editorial page-articles-hub dp-only', navSection:'articles',
     bodyContent:`${hubBand('Articles', 'Personal stories and articles about living with the effects of someone else’s drinking.')}
 <section class="dp-hub"><div class="dp-wrap">
   ${hubPart('articles-basics', 'Understanding Al-Anon', 'The basics, in plain words.', understanding.map(a => ({ ...a, meta: byline(a), thumb: thumbSrc(a.image) })))}
-  ${hubPart('articles-stories', 'Stories and reflections', 'Members writing about what changed for them.', stories.map(a => ({ ...a, meta: byline(a), thumb: thumbSrc(a.image) })))}
+  ${hubPart('articles-stories', 'Stories and reflections', 'Members writing about what changed for them.', stories.map(a => ({ ...a, meta: byline(a), thumb: thumbSrc(a.image), isNew: isNew(a) })))}
   ${hubPart('articles-share', 'Share your experience', 'Members write most of these articles. You can send yours privately.', [{ title: 'Send us an article', href: '/submit/', description: 'We read every submission and will let you know if we’d like to publish it.' }])}
   ${hubPart('articles-guides', 'Looking for practical help?', 'Guides walk through one skill, step by step.', [{ title: 'See all guides', href: '/guides/', description: 'Surrender, detachment with love, setting boundaries, and finding help.', meta: `${guides.length} guides` }])}
 </div></section>`});
