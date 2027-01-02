@@ -48,7 +48,7 @@ readings:
 readings_topic: resentment
 ---
 
-If someone you love drinks, ask yourself whether you’re holding a resentment. Many of us will say no. We’re over it. We’re fine. But resentments can be hidden, and you might be harboring one without being aware of it. Here are five signs you’re carrying a resentment: anger on a loop, blaming and complaining, going quiet, sarcasm, and keeping score.
+If someone you love drinks, ask yourself whether you’re holding a resentment. Many of us will say no. We’re over it. We’re fine. But resentments can be hidden, and you might be harboring one without being aware of it. Here are five signs you’re carrying a resentment: replaying anger on a loop, complaining, going quiet, using sarcasm, and keeping score.
 
 ## What is a resentment?
 
