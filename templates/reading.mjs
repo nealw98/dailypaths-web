@@ -4,8 +4,8 @@ import { dayToIsoDate, dayToMonthIndex, readingSlug, DAYS_IN_MONTH } from '../he
 import { readingStructuredData, breadcrumbStructuredData } from '../helpers/seo.mjs';
 import { bp } from '../helpers/config.mjs';
 import { THEME_TO_TOPIC, TOPICS } from '../helpers/theme-data.mjs';
-import { themeDestination, pickSiblings, readingGroup, groupingTheme } from '../helpers/theme-destinations.mjs';
-import { destinationMeta } from '../helpers/destination-catalog.mjs';
+import { pickSiblings, readingGroup } from '../helpers/theme-destinations.mjs';
+import { readingLink, GENERAL_LINK } from '../helpers/reading-links.mjs';
 import { STEPS, STEP_HOOKS } from './steps.mjs';
 import { TYPOGRAPHY_REVIEW_PATH } from '../helpers/typography-review.mjs';
 import { themePath } from '../helpers/theme-pages.mjs';
@@ -78,12 +78,6 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   // Theme destinations support the discovery sections below the reading.
   const theme = reading.secondary_theme;
   const topicMatch = theme ? THEME_TO_TOPIC[theme] : null;
-  // Resolved once, for the Go deeper card and the grouping alike, so a
-  // theme assigned in the table cannot reach one of them and not the others.
-  // The grouping theme owns the destination once it is populated, since the table
-  // is keyed to that vocabulary; secondary_theme answers until then.
-  const destinationPath = themeDestination(groupingTheme(reading) || theme);
-  const destination = destinationMeta(destinationPath);
   const stepData = stepNum ? STEPS.find(s => s.number === stepNum) : null;
   const stepPath = stepData ? `/months/${stepData.monthSlug}/` : null;
 
@@ -161,15 +155,14 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
     }
   }
 
-  // Go deeper — the piece this reflection's theme points at, labelled by what it
-  // is, beside the collection the reflection belongs to. This replaces the
-  // related-topics scaffolding, which offered two cards from a topic-adjacency
-  // map and fell back to the same generic pair on every untagged reading.
+  // What this reflection belongs to. A Step box opens the essay that explains the
+  // Step, with that month's readings one tap further; Traditions and Concepts
+  // open their own section of the collection.
   const programCard = stepData
     ? {
       label: 'Reflections', title: `Step ${stepWord}: ${stepData.principle}`,
-      description: `${STEP_HOOKS[stepData.number]} Read every ${stepData.month} reflection on this Step.`,
-      cta: 'Explore the collection', path: stepPath,
+      description: `${STEP_HOOKS[stepData.number]} <a href="${bp(stepPath)}">Read every ${stepData.month} reflection on this Step.</a>`,
+      cta: 'Read about this Step', path: `/steps/${stepData.pathSlug}/`,
     }
     : collectionPage
       ? {
@@ -185,11 +178,14 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   const readingTag = reading.step_theme ? reading.step_theme.replace(/\b(\d+)\b/, m => NUMBER_WORDS[Number(m) - 1] || m) : '';
   const tagLink = readingTag && programPath ? `<a href="${bp(programPath)}">${readingTag}</a>` : readingTag;
 
-  // Sidebar: the reading's own Step (or Tradition/Concept), the guide or article
-  // its theme points to, and a way in for newcomers.
+  // Sidebar: the reading's own Step (or Tradition/Concept), then the piece chosen
+  // for this reading. When nothing extends it, or the piece is the Step essay
+  // already in the box above, the general link shows instead.
+  const chosenLink = readingLink(reading.day_of_year);
+  const nextLink = chosenLink && chosenLink.path !== programCard?.path ? chosenLink : GENERAL_LINK;
   const sideBoxes = [];
   if (programCard) sideBoxes.push(`<div class="dp-box"><h2>${stepData ? 'This reading’s Step' : collectionMatch ? `This reading’s ${collectionMatch[1]}` : 'Reflections'}</h2><a class="dp-big" href="${bp(programCard.path)}">${programCard.title}</a><p>${programCard.description}</p></div>`);
-  if (destination && destinationPath && destinationPath !== programCard?.path) sideBoxes.push(`<div class="dp-box"><h2>Related guide</h2><a class="dp-big" href="${bp(destinationPath)}">${destination.title}</a><p>${destination.description}</p></div>`);
+  sideBoxes.push(`<div class="dp-box"><h2>Read next</h2><a class="dp-big" href="${bp(nextLink.path)}">${nextLink.title}</a><p>${nextLink.description}</p></div>`);
 
   const quoteBox = quoteParas.length
     ? `<figure class="dp-quote"><blockquote>${quoteParas.map((p, i, all) => `<p>${i === 0 && !/^[“"]/.test(p.trim()) ? '“' : ''}${p}${i === all.length - 1 && !/[”"]$/.test(p.trim()) ? '”' : ''}</p>`).join('')}</blockquote>${citation ? `<figcaption>${citation}</figcaption>` : ''}</figure>`

@@ -28,6 +28,7 @@ import { fetchAdjustedFavoriteScores } from './helpers/monthly-favorites.mjs';
 import { dayToSlug, readingSlug, stepRecordSlug, useFrozenReadingSlugs } from './helpers/slug-utils.mjs';
 import { loadReadingSlugs, createSlugResolver } from './helpers/reading-slugs.mjs';
 import { generateSitemap, generateRobotsTxt } from './helpers/seo.mjs';
+import { readingLinksFeed } from './helpers/reading-links.mjs';
 import { createLastmodIndex } from './helpers/lastmod.mjs';
 import { loadFavoritesSnapshot, saveFavoritesSnapshot } from './helpers/favorites-snapshot.mjs';
 import { generateOgImage } from './helpers/og-image.mjs';
@@ -424,6 +425,9 @@ const manifest = readings.map(r => ({
   slug: readingSlug(r.day_of_year, r.title),
 }));
 writeFileSync(join(outDir, 'readings-manifest.json'), JSON.stringify(manifest), 'utf-8');
+
+// The piece each reading recommends, for the app's link on the reading page.
+writeFileSync(join(outDir, 'reading-links.json'), JSON.stringify(readingLinksFeed()), 'utf-8');
 
 // The reflection hub searches the actual published readings, including their
 // full text and editorial theme labels. Keep this separate from the small
