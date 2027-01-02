@@ -116,6 +116,15 @@ export function applyContent(outDir, items, { origin } = {}) {
 /** A date field as YYYY-MM-DD, whether or not the editor put quotes around it. */
 const dateOnly = d => !d ? '' : d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10);
 
+/** The first paragraph as plain text, cut at a sentence end, for the home page feature. */
+function openingLines(body, max = 280) {
+  const first = String(body || '').split(/\r?\n\s*\r?\n/).map(p => p.trim()).find(p => p && !/^(#|>|!|<|:::|[-*] |---)/.test(p)) || '';
+  const text = first.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]*>/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ');
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max), end = Math.max(...['. ', '? ', '! '].map(s => cut.lastIndexOf(s)));
+  return end > 80 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…';
+}
+
 /** Article and guide hubs list each piece with its card title, summary and picture. */
 export const REDIRECTS = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'content-redirects.json'), 'utf8')).redirects;
 export function syncCatalog(items, articles, guides) {
@@ -129,7 +138,7 @@ export function syncCatalog(items, articles, guides) {
     const other = item.content_type === 'guide' ? articles : guides;
     const old = other.findIndex(x => x.path === item.path);
     if (old >= 0) other.splice(old, 1);
-    const data = { title: item.card_title, path: item.path, description: LAUNCH_REVIEW.metadata[item.path]?.description || item.summary, image: item.hero_url, alt: item.hero_alt, category: 'Article', author: LAUNCH_REVIEW.metadata[item.path]?.author || item.author, published: dateOnly(item.published), cms: true };
+    const data = { title: item.card_title, path: item.path, description: LAUNCH_REVIEW.metadata[item.path]?.description || item.summary, image: item.hero_url, alt: item.hero_alt, category: 'Article', author: LAUNCH_REVIEW.metadata[item.path]?.author || item.author, published: dateOnly(item.published), opening: openingLines(item.body), cms: true };
     const existing = wanted.find(x => x.path === item.path);
     if (existing) { data.category = existing.category; Object.assign(existing, data); } else wanted.push(data);
   }

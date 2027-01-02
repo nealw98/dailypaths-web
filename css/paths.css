@@ -182,6 +182,15 @@ body.dp .sr-only,body.dp .visually-hidden{position:absolute!important;width:1px;
 .dp-links a:hover{text-decoration:underline}
 .dp-two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .dp-two h3{font:600 20px/1.3 var(--dp-serif);margin:0 0 12px}
+/* Home page: the newest article, with its photo, for its first 30 days */
+.dp-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:28px 0 44px;border:1px solid var(--dp-rule);border-radius:4px;background:var(--dp-tint);overflow:hidden}
+.dp-feature img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.dp-feature > div{padding:32px 36px;align-self:center}
+.dp-feature h3{font:600 28px/1.2 var(--dp-serif);margin:12px 0 6px;padding:0;border:0}
+.dp-feature h3 a{text-decoration:none}.dp-feature h3 a:hover{text-decoration:underline}
+.dp-feature p{margin:0 0 20px;font-size:17px;max-width:60ch}
+.dp-feature .dp-by{margin-bottom:12px;font-size:15px;color:var(--dp-ink-2)}
+@media (max-width:760px){.dp-feature{grid-template-columns:minmax(0,1fr)}.dp-feature img{height:auto;min-height:0;aspect-ratio:3/2}.dp-feature > div{padding:22px}.dp-feature h3{font-size:25px}}
 .dp-entry{padding:14px 0;border-top:1px solid var(--dp-rule)}
 .dp-entry a{font-weight:600;text-decoration:none}
 .dp-entry a:hover{text-decoration:underline}
@@ -505,7 +514,8 @@ body.dp .dp-cms .boundary-insert--preparation li p{margin:0}
 .dp-toc .dp-thumb{width:240px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block;background:var(--dp-tint);grid-row:span 2}
 .dp-toc li.dp-has-thumb .dp-t{font-size:22px}
 /* "New" beside a recently published article's title */
-.dp-toc .dp-new{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:4px;background:var(--dp-brand);color:#fff;font:600 14px/1.3 var(--dp-sans);vertical-align:3px}
+.dp-new{display:inline-block;padding:3px 9px;border-radius:4px;background:var(--dp-brand);color:#fff;font:600 14px/1.3 var(--dp-sans)}
+.dp-toc .dp-new{margin-left:6px;vertical-align:3px}
 .dp-toc li.dp-has-thumb .dp-d{font-size:16px;margin-top:6px}
 .dp-toc li.dp-has-thumb .dp-meta{grid-column:2;margin-top:8px;padding-top:0}
 @media (max-width:860px){.dp-toc li.dp-has-thumb{grid-template-columns:200px minmax(0,1fr);gap:0 20px}.dp-toc .dp-thumb{width:200px}}

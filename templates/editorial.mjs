@@ -37,7 +37,12 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
   const guides = launchItems(GUIDES, IS_PREVIEW);
   const articles = launchItems(ARTICLES, IS_PREVIEW);
   const featuredGuides = [themePath('powerlessness'), themePath('boundaries'), themePath('detachment')].map(path => guides.find(g => g.path === path)).filter(Boolean);
-  const featuredArticles = ['/articles/signs-of-a-resentment/', themePath('letting-go'), '/articles/the-line-i-kept-moving/'].map(path => articles.find(a => a.path === path)).filter(Boolean);
+  // The newest article gets the feature box for its first 30 days, then moves to
+  // the top of the list below it. The other places in the list are chosen by hand.
+  const newest = articles.filter(a => addedOn(a)).sort((a, b) => addedOn(b).localeCompare(addedOn(a)))[0];
+  const feature = newest && isNew(newest) && newest.image ? newest : null;
+  const featuredArticles = [feature ? null : newest?.path, themePath('letting-go'), '/articles/the-line-i-kept-moving/', '/articles/the-stories-we-tell-ourselves/']
+    .map(path => path && articles.find(a => a.path === path)).filter(Boolean).slice(0, 3);
   const slug = readingSlug(reading.day_of_year, reading.title);
   const monthIdx = dayToMonthIndex(reading.day_of_year);
 
@@ -117,6 +122,7 @@ export function renderHomePage(reading, allReadings = [], favoriteScores = new M
     <div class="dp-wrap">
       <h2 class="dp-sec" id="read-heading">Articles and guides</h2>
       <p class="dp-lede">Longer pieces on resentment, letting go, boundaries, detachment and your first meeting.</p>
+      ${feature ? featureBox(feature) : ''}
       <div class="dp-two">
         <div>
           <h3>Articles</h3>
@@ -177,6 +183,18 @@ function hubPart(id, heading, line, rows, numbered = false) {
 // Dec 17 (Neal): small square photo beside each article in the Articles list.
 // The image is the article's Story Room hero (localized to /assets/story-room/ at build).
 const thumbSrc = img => !img ? '' : /^https?:/.test(img) ? img : bp(img.startsWith('/') ? img : `/assets/${img}`);
+
+// Home page: the newest article with its photo and opening lines.
+const featureBox = a => `<article class="dp-feature" data-cms-path="${esc(a.path)}">
+        <img src="${esc(thumbSrc(a.image))}" alt="${esc(a.alt)}" width="960" height="640" loading="lazy" decoding="async">
+        <div>
+          <span class="dp-new">New</span>
+          <h3><a href="${bp(a.path)}">${esc(a.title)}</a></h3>
+          ${byline(a) ? `<p class="dp-by">${byline(a)}</p>` : ''}
+          <p>${esc(a.opening || a.description)}</p>
+          <a class="dp-btn" href="${bp(a.path)}" aria-label="Read more: ${esc(a.title)}">Read more</a>
+        </div>
+      </article>`;
 
 const byline = item => item.author && item.author !== 'Daily Paths' ? `By ${esc(String(item.author).replace(/\.+$/, ''))}` : '';
 
