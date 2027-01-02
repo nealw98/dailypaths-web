@@ -52,7 +52,7 @@ If someone you love drinks, ask yourself whether you’re holding a resentment. 
 
 ## What is a resentment?
 
-A resentment is anger we hold on to. The word comes from the French *ressentir*, and in meetings we often hear that it means to “feel again.” That’s what we do. The birthday dinner they missed was one night in March. We may have relived it forty times since.
+A resentment is anger we hold on to. The word’s Latin roots mean “feel again,” and that’s what we do. The birthday dinner they missed was one night in March. We may have relived it forty times since.
 
 Living with someone’s drinking gives people plenty to resent. Money disappears. An apology is followed by the same thing the next weekend. Many people never say how angry they are, because it would start a fight or because the drinker won’t remember it in the morning. So they swallow it and get the kids ready for school.
 
