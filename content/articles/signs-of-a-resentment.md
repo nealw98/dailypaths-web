@@ -1,8 +1,8 @@
 ---
 title: 5 Signs You’re Carrying a Resentment
 subtitle: They’re often hiding in plain sight.
-summary: Resentments can hide in plain sight. Five signs you’re carrying one, and
-  what to do when you see them.
+summary: Resentments can hide in plain sight. Five signs you’re carrying one,
+  and what to do when you see them.
 seo_title: 5 Signs You’re Carrying a Resentment
 description: Resentment can be hiding in plain sight. You might have one without
   knowing it. Five signs you’re carrying one, and what to do when you see them.
@@ -76,7 +76,7 @@ You’re driving to work and you’re back in that conversation. This time you s
 
 It’s like we’re re-prosecuting the past. We re-examine the evidence and try new arguments, hoping for a different outcome.
 
-### 2. Blaming and complaining
+### 2. Complaining
 
 I look at the cups and other trash left behind at meetings and think, why can’t people just pick up after themselves? I get mad. Then I start monitoring who the “offenders” are, and I complain to someone about the people who don’t clean.
 
