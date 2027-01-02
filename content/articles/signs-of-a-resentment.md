@@ -116,4 +116,4 @@ We look for the resentment underneath the behavior, write it down, talk it over 
 
 Writing it down helps us understand the causes and see the patterns. The person we talk to can often see what we can’t. The action depends on the resentment. Sometimes we need to accept things as they are. Sometimes we need to give up trying to control something that was never ours to control. Other times we need to forgive the other person or ourselves.
 
-Recognizing a resentment is the first step toward releasing it, learning its lesson and letting it go. When we do, the argument in our heads goes quiet, and we have real peace of mind. One morning we’ll notice that we drove all the way to work without arguing with anyone.
+Recognizing a resentment is the first step toward releasing it, learning its lesson and letting it go. One morning we’ll notice that we drove all the way to work without arguing with someone who isn’t there. The arguments in our heads have been replaced by real peace of mind.
