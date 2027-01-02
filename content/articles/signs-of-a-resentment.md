@@ -1,5 +1,5 @@
 ---
-title: How to Recognize a Resentment
+title: 5 Signs You’re Carrying a Resentment
 subtitle: They’re often hiding in plain sight.
 summary: Resentments can hide in plain sight. Five signs you’re carrying one, and
   what to do when you see them.
@@ -7,6 +7,9 @@ seo_title: 5 Signs You’re Carrying a Resentment
 description: Resentment can be hiding in plain sight. You might have one without
   knowing it. Five signs you’re carrying one, and what to do when you see them.
 author: Neal W.
+hero_image: /assets/uploads/signs-of-a-resentment-cup.webp
+hero_alt: A used styrofoam coffee cup with lipstick on the rim, left on a blue
+  folding chair in an empty meeting room.
 published: 2027-01-01
 readings:
   - title: The Warm Bath of Victimhood
