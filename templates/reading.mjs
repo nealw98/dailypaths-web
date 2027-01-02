@@ -6,6 +6,7 @@ import { bp } from '../helpers/config.mjs';
 import { THEME_TO_TOPIC, TOPICS } from '../helpers/theme-data.mjs';
 import { themeDestination, pickSiblings, readingGroup, groupingTheme } from '../helpers/theme-destinations.mjs';
 import { destinationMeta } from '../helpers/destination-catalog.mjs';
+import { pickedDestination } from '../helpers/reading-article-picks.mjs';
 import { STEPS, STEP_HOOKS } from './steps.mjs';
 import { TYPOGRAPHY_REVIEW_PATH } from '../helpers/typography-review.mjs';
 import { themePath } from '../helpers/theme-pages.mjs';
@@ -82,7 +83,9 @@ export function renderReadingPage(reading, prevReading, nextReading, allReadings
   // theme assigned in the table cannot reach one of them and not the others.
   // The grouping theme owns the destination once it is populated, since the table
   // is keyed to that vocabulary; secondary_theme answers until then.
-  const destinationPath = themeDestination(groupingTheme(reading) || theme);
+  // A page picked by hand for this reading comes first, if that page is published.
+  const picked = pickedDestination(reading);
+  const destinationPath = picked && destinationMeta(picked) ? picked : themeDestination(groupingTheme(reading) || theme);
   const destination = destinationMeta(destinationPath);
   const stepData = stepNum ? STEPS.find(s => s.number === stepNum) : null;
   const stepPath = stepData ? `/months/${stepData.monthSlug}/` : null;

@@ -113,6 +113,9 @@ export function applyContent(outDir, items, { origin } = {}) {
   }
 }
 
+/** A date field as YYYY-MM-DD, whether or not the editor put quotes around it. */
+const dateOnly = d => !d ? '' : d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10);
+
 /** Article and guide hubs list each piece with its card title, summary and picture. */
 export const REDIRECTS = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'content-redirects.json'), 'utf8')).redirects;
 export function syncCatalog(items, articles, guides) {
@@ -126,7 +129,7 @@ export function syncCatalog(items, articles, guides) {
     const other = item.content_type === 'guide' ? articles : guides;
     const old = other.findIndex(x => x.path === item.path);
     if (old >= 0) other.splice(old, 1);
-    const data = { title: item.card_title, path: item.path, description: LAUNCH_REVIEW.metadata[item.path]?.description || item.summary, image: item.hero_url, alt: item.hero_alt, category: 'Article', author: LAUNCH_REVIEW.metadata[item.path]?.author || item.author, cms: true };
+    const data = { title: item.card_title, path: item.path, description: LAUNCH_REVIEW.metadata[item.path]?.description || item.summary, image: item.hero_url, alt: item.hero_alt, category: 'Article', author: LAUNCH_REVIEW.metadata[item.path]?.author || item.author, published: dateOnly(item.published), cms: true };
     const existing = wanted.find(x => x.path === item.path);
     if (existing) { data.category = existing.category; Object.assign(existing, data); } else wanted.push(data);
   }
