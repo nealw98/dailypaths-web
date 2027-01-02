@@ -112,7 +112,7 @@ We can keep score of almost anything: who apologized last, who forgot the birthd
 
 ## What to do when you see these signs
 
-When we catch ourselves replaying an argument, complaining over and over again, being sarcastic, giving the silent treatment or keeping score, we look for the resentment underneath the behavior.  We write it down, talk it over with a sponsor or someone we trust, and take action to let it go. This isn’t always easy or straightforward.
+When we catch ourselves replaying an argument, complaining, giving the silent treatment, being sarcastic, or keeping score, we look for the resentment underneath the behavior. We write it down, talk it over with a sponsor or someone we trust, and take action to let it go. This isn’t always easy or straightforward.
 
 Writing it down helps us understand the causes and see the patterns. The person we talk to can often see what we can’t. The action depends on the resentment. Sometimes we need to accept things as they are. Sometimes we need to give up trying to control something that was never ours to control. Other times we need to forgive the other person or ourselves.
 
